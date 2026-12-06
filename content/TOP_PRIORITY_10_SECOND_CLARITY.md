@@ -1,92 +1,134 @@
-# TOP PRIORITY: make the site clear in 10 seconds
+# Website clarity: consolidated wording and presentation brief
 
-**Date:** December 5, 2026
-**Source:** visitor feedback Jo heard in person
-**Requested by:** Jo Tingling
+**Updated:** 2026-12-06 10:06 CST (America/Chicago; UTC-06:00)
+**Editor:** Chamlin (ChatGPT / Codex), review and analysis
+**Contributors:** Jo Tingling (requirements and brand decisions); Duet (Claude Opus 5.5, original note and copy options); Chamlin (copy review and sourced design guidance).
+**Status:** consolidated proposal, not live-site changes. Jo authorized consolidation into one file. This replaces COPY_OPTIONS_10_SECOND_CLARITY.md; earlier drafts remain in git history.
 
-## The feedback
+## 1. Decisions from Jo
 
-A visitor said the Hugonomy Business site "looks AI" and she couldn't tell what it was about.
+- **Hugonomy Business:** umbrella business brand for this offering. Do not attribute SEBANORI to Hugonomy Systems.
+- **SEBANORI:** product name.
+- **Know My Business:** slogan, not a second product or an app behind another app.
+- This records intended branding, not a conclusion about registration, legal ownership, or incorporation.
+- Preserve the current colors, visual design, logos, imagery and overall identity. Change wording, information order, and presentation. No wholesale redesign or unapproved replacement of imagery.
+- Explain explicitly that SEBANORI is software, who it serves, and what people do with it. Intended devices: PC, Android phone and tablet. Verify browser/platform support before public compatibility claims.
+- Visitors, including AI skeptics, should be able to judge practical usefulness without first embracing AI.
+- Be honest about AI assistance without making repeated disclosures the dominant message.
 
-## What to do
+## 2. Problem and evidence
 
-1. **Say plainly that the site is built with AI.** We can't hide it, so own it, for example with a line in the footer. Jo has no human web designer.
-2. **Make it clear in 10 seconds.** Any visitor, customer or investor, should know within 10 seconds what Hugonomy Business and SEBANORI are and what's for sale.
+A visitor told Jo that the Business site looked AI-generated and its offering was unclear even after 10–30 seconds.
 
-## Where this applies (pointers only)
+Review of the current branch's HTML, not a rendered visual audit, found:
+- Home leads with "Human possibility. Practical AI." and abstract divisions.
+- Business leads with a time-saving slogan, a lengthy qualification, and "frontier AI, adaptive learning and human mentorship" before clearly calling the product an app.
+- The SEBANORI page puts brand layers, a slogan and concept imagery ahead of its detailed explanation and demo action.
+- Multiple names make one product sound like several offerings.
 
-- `business/index.html`: the Hugonomy Business hero and its footer
-- `business/sebanori/`: the SEBANORI pages
-- `index.html`: the home page hero
-- `footer.css`: shared footer styles (header and footer bands updated in PRs #18 to #22, merged Dec 5, 2026)
+The primary issue is information hierarchy and concrete wording. The colors have not been shown to cause the problem. Retain them.
 
-## Chamlin addendum — explicit product explanation
+## 3. Recommended Business-page opening
 
-**Recorded:** 2026-12-06 09:46 CST (America/Chicago; UTC-06:00)
-**Identifier:** Chamlin (ChatGPT / Codex), review and analysis
-**Source:** Jo's clarification in the current conversation.
-**Status:** copy and design requirements for review; this note does not change the live website or establish product availability.
-
-### What Jo wants visitors to understand
-
-The opening screen must explicitly say this is a software app, who uses it, what they do with it, and which devices it supports. Do not rely on a product name, slogan, or the word AI to explain the offer. Use short everyday sentences with concrete actions.
-
-Jo specifically requested PC and Android phone wording. Before publishing, verify device support and the delivery method: a browser-based app should be described as working in a browser on supported devices, not as a native Windows or Android download unless those downloads actually exist. Clearly distinguish the available demo from a released product, pilot, or planned feature.
-
-### Suggested copy direction (draft, subject to capability verification)
-
-"SEBANORI is a workplace training app that helps experienced staff teach new employees how to do the job."
-
-"Mentors organize the tasks to learn, add instructions, and confirm when someone can do each task independently. New staff can see what to learn next and review their mentor's guidance."
-
-Add a short, verified device line directly beside this explanation. For example, only if confirmed: "Use it in your web browser on a PC or Android phone."
-
-The first screen should pair this explanation with one readable example from the working demo and a clear "Try the training demo" action. Explain Hugonomy Business as the offering's business division and SEBANORI as the named app. On the home page, give each division an equally concrete description.
-
-### AI disclosure and writing quality
-
-Jo wants honest disclosure without making repeated AI labels dominate the page. Keep a concise general footer disclosure explaining AI assistance and generated concept imagery/video. Preserve nearby clarification wherever realistic fictional people, testimonials, or illustrative product screens could otherwise be mistaken for actual customers, endorsements, or working features.
-
-The "looks AI-written" criticism also calls for editing: use specific product actions, remove vague promises and repetitive slogans, and retain Jo's direct voice. Moving disclosure alone does not fix unclear copy.
-
-### Acceptance check
-
-Test the home page and Business page separately with unfamiliar visitors, including on a phone. After ten seconds, hide the page and ask: "What is being offered? Who is it for? What can you do with it? What would you click next?" Separately check that visitors understand supported devices and whether they are seeing a demo or an available product. Revise based on their actual answers; do not claim the test has passed before conducting it.
-
-## Chamlin follow-up — tablet support, draft copy, and design research
-
-**Recorded:** 2026-12-06 09:48 CST (America/Chicago; UTC-06:00)
-**Identifier:** Chamlin (ChatGPT / Codex), review and analysis
-**Status:** proposal for Jo and Claude Web to review; no live-page changes.
-
-### Jo's additional direction
-
-Include tablets alongside PC and Android phones in the intended device description. Verify the supported browsers and tablet operating systems before publishing a compatibility claim. Make the practical benefit understandable even to visitors who are skeptical of AI. Jo will ask Claude Web to review this proposal.
-
-### Draft heard by Jo, retained for review
+**Brand:** Hugonomy Business
+**Product lockup:** SEBANORI
+**Slogan:** Know My Business
 
 **Headline:** Help new staff learn the job.
 
-**Description:** SEBANORI is a workplace training app for small businesses. Mentors organize what needs to be learned, add instructions, and confirm when someone can do each task independently. New staff see what to learn next and where they still need help.
+**Description:** SEBANORI is a workplace training app for small businesses. Experienced staff set out the tasks to learn, add instructions, and confirm when a new worker can do each task independently. New staff can see what to practise next and where they still need help.
 
-**Device line, conditional on verification:** Use it in your web browser on a PC, Android phone, or supported tablet.
+**Device line — publish after testing:** Use it in your web browser on a PC, Android phone or supported tablet.
 
-**Primary action:** Try the training demo.
+**Primary button:** Try the training demo
+**Secondary text link:** Talk to the founder
+**Short visible status:** Prototype · Explore a demo with fictional examples
 
-These statements require matching against the actual demo and product status before publication. Recording devices here is a requirement, not completed compatibility testing.
+This is draft copy to check against working functionality. It does not assert a commercial release, native downloads or completed pilot validation. The immediate offer is a demo and a conversation about a future pilot, not a purchase with invented pricing.
 
-### Online design guidance checked December 6, 2026
+## 4. Presentation within the existing design
 
-1. Nielsen Norman Group, "Homepage Design: 5 Fundamental Principles" (March 15, 2024): explain what the organization does, use a concise descriptive tagline, reveal offerings through examples, provide clear actions, and keep the homepage simple. Informative visuals should help explain the offer.
-   Source: https://www.nngroup.com/articles/homepage-design-principles/
-2. GOV.UK, "Create a clear structure for your content": put important information first, follow with progressively finer detail, and use descriptive headings and short lists to help scanning.
-   Source: https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-structure/
+Keep the palette, typography, header/footer bands, established components and visual motifs. Use layout changes only to make the meaning easier to find.
 
-### Proposed application to these pages (our design judgment)
+- Put the app explanation and primary action before a large image or slideshow in the reading order, especially on phones.
+- Keep existing concept imagery; it should accompany rather than delay the explanation.
+- Keep the product lockup compact. Avoid stacking multiple slogans above the concrete description.
+- Make the headline, short description and button the strongest text hierarchy. Status should be readable but secondary, not tiny fine print.
+- Retain films as optional supporting content. A visitor must not need to play one to understand the offer.
+- Show one readable example from the current demo immediately below the opening, using existing demo components where feasible. A screenshot is optional, subject to review; do not replace current artwork without Jo's agreement.
+- Check text wrapping, keyboard access, contrast and button visibility on desktop, phone and tablet. Do not shrink the entire desktop interface into unreadable mobile text.
 
-- First screen: identify the app and audience, explain its purpose, and show one clear demo action. Do not make a visitor watch a video or scroll to discover what is offered.
-- Desktop: concise copy beside one readable screenshot from the real demo. Phone/tablet: put the explanation and action first, then the example; avoid shrinking a desktop dashboard into unreadable text.
-- Next section: three concrete steps — mentor sets out the tasks; trainee practices with guidance; mentor confirms progress. Verify each against current functionality.
-- Use a specific, clearly fictional sample training task rather than abstract graphics. Label demo data. Do not imply measured time savings or proven training outcomes.
-- Keep the general AI disclosure concise; retain contextual labels when an image or film could be mistaken for real customers or working software.
-- Treat ten seconds as our proposed comprehension-test duration, not a scientific guarantee from these sources. Test home and Business pages independently with unfamiliar visitors, including AI-skeptical people, and revise from their unaided explanations.
+## 5. Page sequence and wording
+
+### Business page: explain the offer
+
+1. Opening above.
+2. **How it works**
+   - **Set out the job.** An experienced team member organizes the skills and instructions.
+   - **Practise with guidance.** The new worker sees what to learn next and works alongside their mentor.
+   - **Confirm progress.** The mentor records whether the worker needs help or can perform the task independently.
+3. One fictional demo task showing those steps.
+4. **People make the decisions.** Explain mentor approval and what trainees can see using verified, specific functionality.
+5. **Where AI helps.** Explain supported drafting assistance plainly and retain human review. Distinguish the scripted public walkthrough from any private AI-enabled prototype.
+6. Short prototype/pilot status and founder contact.
+7. General AI disclosure and existing detailed notices.
+
+Do not claim measured savings, guaranteed independence or workplace results. Remove untested "one minute," "two to three minutes," and "in a couple of minutes" promises. Avoid "best worker" and generic "keeps track" wording. Use the actual interface labels consistently: verify whether the current demo says "Independent" rather than substituting "On your own."
+
+### SEBANORI page: demonstrate the same product
+
+Use the same product name, slogan and app description. Opening action: **Build a sample training plan**, if that accurately describes the existing demo. Introduce the interactive area with:
+
+"Explore SEBANORI with a fictional small-business example. Set up a training plan, then see how a mentor records progress."
+
+Do not say "SEBANORI is the app behind Know My Business." Avoid duplicating the full Business-page sales explanation before the demo.
+
+### Home page: make both routes concrete
+
+Retain the two-division design.
+
+**Suggested headline:** Software for learning at work and thinking with AI.
+
+**Business card:** "SEBANORI is a workplace training app for small businesses. Help experienced staff guide new workers through the job."
+**Business action:** Explore the training app
+**Business status:** Prototype demo
+
+**Systems card:** "Explore VibeAI FoldSpace, a browser extension with tools for reflection while using AI, alongside Hugonomy's research and ideas."
+**Systems action:** Explore FoldSpace
+
+Verify the extension description against released capabilities. Do not imply proven cognitive benefits. Keep "Human possibility. Practical AI." as supporting brand language rather than the only explanation of the offer.
+
+## 6. AI disclosure and trust
+
+**Proposed general footer line:** "This website was created with AI assistance. Concept images and videos are AI-generated."
+
+Use concise nearby labels for realistic fictional scenes or illustrative software screens: "AI-generated concept scene · fictional people" or "Concept film · illustrative screens." Keep broader explanations in the existing notices. Do not bury information needed to distinguish a concept from a real customer or working feature.
+
+Avoid an absolute promise that workers see "everything the app knows." Describe specific visible records after verification. Do not equate a mentor's learning mark with safety certification or an employment evaluation.
+
+Clear writing means naming actions, people and software; removing jargon, repeated abstractions and unsupported promises. It is possible to improve AI-assisted writing without concealing AI use.
+
+## 7. Review and acceptance
+
+Before implementation:
+- Check advertised actions against the current demo and distinguish public scripted examples from private app features.
+- Verify PC, Android and tablet browser support, and which tablet operating systems were tested.
+- Update page titles and descriptions to match the single product identity.
+- Preserve existing privacy, accessibility and necessary disclosures.
+
+After a draft preview:
+- Test home, Business and SEBANORI entry pages independently with unfamiliar visitors, including AI-skeptical people and small-business staff.
+- Show each for ten seconds, hide it, then ask without hints: What is offered? Who is it for? What can you do with it? What would you click?
+- Suggested practical target: at least four of five can identify software for workplace training on the Business page; on home, distinguish the two offerings. This is a formative target, not statistical proof or a universal research standard.
+- Separately check that people understand prototype status and supported devices.
+- Revise recurring misunderstandings. Test task completion in the demo separately from first-impression comprehension.
+
+## 8. Sources and provenance
+
+- Nielsen Norman Group, "Homepage Design: 5 Fundamental Principles," March 15, 2024: communicate purpose, use meaningful examples, clarify actions, keep the page simple.
+  https://www.nngroup.com/articles/homepage-design-principles/
+- GOV.UK, "Create a clear structure for your content": important information first, progressively finer detail, descriptive headings.
+  https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-structure/
+- Sources checked December 6, 2026. Layout recommendations here are our application of the guidance, not findings from testing this website.
+- Duet cited know-my-business/docs/colin-packet/03_PLAIN_LANGUAGE_OVERVIEW.md and docs/app/UI_BRIEF.md as background for the original copy draft. Those background files were not independently re-audited for this consolidation.
+- Jo's latest naming and preserve-the-design directions supersede earlier conflicting options. Existing color choices remain unchanged.
