@@ -1,0 +1,23 @@
+/* Phone tidy-up for the shared header menu and footer (Jo, 2026-12-06, from Android screenshots).
+   Loaded last on pages with the shared .nav header and/or .unified-footer. Phones and small tablets only.
+   One rule set replaces three different ad-hoc mobile layouts: every menu item is an equal chip in a
+   two-column grid, the current page is filled, and footer links sit in an even grid. */
+@media (max-width:760px){
+  /* Header menu: equal chips, two columns */
+  html body .nav nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;flex-basis:100%;order:3;padding-top:12px;margin:0;border-top:1px solid var(--line)}
+  html body .nav nav>a:nth-child(n),html body .nav nav>.current-section:nth-child(n){grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:48px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;box-shadow:none;color:inherit;font-size:14px;font-weight:600;line-height:1.3;text-align:left;text-decoration:none}
+  html body.dark .nav nav>a{color:#dfe5e6}
+  html body .nav nav>a[href="/business/"]:nth-child(n){background:transparent;border-color:var(--line);box-shadow:none;color:inherit;padding:8px 12px;justify-content:center}
+  html body.dark .nav nav>a[href="/business/"]{color:#dfe5e6}
+  html body .nav nav>[aria-current]{border-color:currentColor;background:#ffffff1f}
+  html body.dark .nav nav>[aria-current]{color:var(--gold)}
+  html body.light .nav nav>[aria-current]{background:#ffffff8c}
+  html body .nav nav>.current-section small{font-size:11px;font-weight:400;opacity:.85}
+  html body .nav nav>:last-child:nth-child(odd):nth-child(n){grid-column:1/-1}
+  /* Footer links: even two-column grid, long links full width, Analytics choices full width */
+  html body .unified-footer .uf-top nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:center;justify-content:stretch}
+  html body .unified-footer .uf-top nav>a,html body .unified-footer .uf-top nav>.current-section{justify-self:start;min-height:44px;padding:8px 0;margin:0;font-size:14px}
+  html body .unified-footer .uf-top nav>.uf-business{padding:8px 0!important;border:0;background:transparent;color:inherit;text-decoration:underline}
+  html body .unified-footer .uf-top nav>a[href="/website-notices.html"],html body .unified-footer .uf-top nav>a[href*="/privacy"]{grid-column:1/-1}
+  html body .unified-footer .uf-top nav>.analytics-settings{grid-column:1/-1;justify-self:stretch;margin-top:8px}
+}
