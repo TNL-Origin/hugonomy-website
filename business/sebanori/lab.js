@@ -113,3 +113,11 @@ $('#interactive-lab').addEventListener('click',event=>{
 $('#interactive-lab').addEventListener('change',event=>{if(event.target.matches('[data-document]')){s.selected=[...document.querySelectorAll('[data-document]:checked')].map(e=>e.value);s.sharing=false;s.notice='Selection changed; preview and approve again before using a different selection.';const selectedId=event.target.value;render();document.querySelector(`[data-document][value="${selectedId}"]`)?.focus({preventScroll:true});}});
 $('#interactive-lab').addEventListener('submit',event=>{if(event.target.id!=='add-skill')return;event.preventDefault();const text=$('#new-skill').value.trim().slice(0,80);if(!text)return;if(s.skills.length>=8){$('#lab-feedback').textContent='This short example supports up to eight skills.';return;}s.skills.push(skill(text));s.approved=false;s.notice='Skill added to the draft. Approval is required again.';render();$('#new-skill').focus({preventScroll:true});});
 render();
+// "Start here" cue (2026-12-06): arriving from a "Try the training demo" link (?start) or pressing the hero button
+// shows one line telling the visitor they are the mentor, and focuses the demo. It hides once they move on.
+(()=>{const cue=document.getElementById('lab-cue'),ex=document.getElementById('example');if(!cue||!ex)return;
+const show=()=>{cue.hidden=false;ex.scrollIntoView({block:'start'});ex.focus({preventScroll:true});};
+const hide=()=>{cue.hidden=true;};
+document.querySelectorAll('[data-lab-start]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#example');show();}));
+document.getElementById('interactive-lab').addEventListener('click',e=>{if(e.target.closest('#next-stage,.lab-steps button,.lab-nav button,#reset-example'))hide();});
+if(new URLSearchParams(location.search).has('start'))requestAnimationFrame(show);})();
