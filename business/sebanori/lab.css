@@ -101,3 +101,6 @@
 @media(min-width:1101px){.lab-trainee-grid .lab-orb-strip{grid-template-columns:auto minmax(0,1fr)}}
 @media(forced-colors:active){.lab-orb{background:CanvasText}.lab-orb-strip,.lab-orb-path,.lab-stop-pic{border-color:CanvasText}.lab-marks button[aria-pressed=true]{outline:2px solid Highlight}}
 @media(max-width:600px){.lab-tree li>span.lab-tree-pic{min-width:0}.lab-tree li>span:nth-child(3){flex:1 1 calc(100% - 100px);min-width:0}.lab-marks button{padding:4px 8px}}
+/* "Start here" cue (2026-12-06) */
+.lab-cue{margin:0;padding:12px 20px;background:#e6efd9;border-bottom:1px solid #c6d2b3;color:var(--ink);font-size:14px}
+.lab-cue strong{margin-right:6px}
