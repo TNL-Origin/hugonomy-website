@@ -25,3 +25,8 @@
 /* Descenders must clear the Business highlight when this heading wraps. */
 .path-copy h2{line-height:1.32;padding-bottom:.1em;overflow:visible}
 .business-path h2 em{display:inline-block;line-height:1.18;margin-top:.12em;padding:.03em .14em;vertical-align:baseline}
+/* Home and Systems page header and footer band (Jo, 2026-12-05): deep brand green on the navy page, so the frame reads as separate from the content. Full-width without changing .wrap. Text on the band 5.75:1 or better. */
+body.framed .nav,body.framed .unified-footer{background:#1b4a3e;box-shadow:0 0 0 100vmax #1b4a3e;clip-path:inset(0 -100vmax)}
+body.framed .nav{border-bottom-color:#2f6656}
+body.framed .unified-footer{border-top-color:#2f6656}body.framed .unified-footer .uf-notices{border-top-color:#2f6656}
+@media(forced-colors:active){body.framed .nav,body.framed .unified-footer{box-shadow:none;clip-path:none}}
