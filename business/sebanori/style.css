@@ -17,3 +17,9 @@
 .tm{font-size:.75em;font-weight:400;letter-spacing:0;margin-left:.1em;vertical-align:super;line-height:0}
 
 .home-return{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:12px;font-size:14px}.home-return a{display:inline-block;min-height:24px;text-underline-offset:3px}
+/* Header and footer band (Jo, 2026-12-05): warm sand, the one hue no page section uses, so the frame reads as separate from the content. Full-width without changing the .wrap layout. Ink on sand 9.3:1. */
+.site-header,.home-return,.unified-footer{background:#ecdfc0;box-shadow:0 0 0 100vmax #ecdfc0;clip-path:inset(0 -100vmax)}
+.site-header{border-bottom-color:#d6c597}
+.home-return{margin-top:0;padding-block:4px 14px;border-bottom:1px solid #d6c597}
+.unified-footer{border-top-color:#d6c597}.unified-footer .uf-notices{border-top-color:#d6c597}
+@media(forced-colors:active){.site-header,.home-return,.unified-footer{box-shadow:none;clip-path:none}}
