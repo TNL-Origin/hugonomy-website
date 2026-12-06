@@ -57,3 +57,47 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* App-matched pieces (2026-12-05): the Know My Business Today strip, skill pictures and mentor-confirmed marks.
+   Colours are the app's own: the even twilight-blue orb box, a white picture panel, and the mark colours
+   (purple Not yet, gold With help, teal Independent). */
+.lab-tree li>span:nth-child(3){font-size:13px;flex:1;overflow-wrap:anywhere;min-width:0}
+.lab-tree-pic,.lab-list-pic{display:grid;place-items:center;flex-shrink:0;border-radius:50%;background:#fff;border:2px solid #d8dbce;color:var(--green)}
+.lab-tree li>span.lab-tree-pic{flex:0 0 40px;width:40px;height:40px;font-size:inherit}
+.lab-list-pic{width:28px;height:28px;border-width:1.5px}
+.m-with_help.lab-tree-pic,.m-with_help.lab-list-pic,.m-with_help .lab-stop-pic{border-color:#edc57b}
+.m-independent.lab-tree-pic,.m-independent.lab-list-pic,.m-independent .lab-stop-pic{border-color:#3f8f6f;background:#e1eddb}
+.lab-list-mark{color:#77659a;width:12px;text-align:center}
+.lab-preview-skills>div{align-items:center}
+.lab-marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lab-marks button{min-height:36px;padding:4px 10px;border:1px solid #b9c4b2;border-radius:999px;background:#fff;color:var(--green);font-size:12px;cursor:pointer}
+.lab-marks button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
+.lab-marks button:focus-visible{outline:3px solid #d2a45b;outline-offset:2px}
+
+.lab-orb{--orb-size:96px;position:relative;display:block;width:var(--orb-size);height:var(--orb-size);margin:0 auto;border-radius:50%;
+  background:conic-gradient(#b8a0ff 0 var(--a),#ffc56e var(--a) var(--b),#63e6c1 var(--b) 100%);padding:5px}
+.lab-orb-sphere{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #fff;
+  background:radial-gradient(circle at 28% 22%,#f4ffffd0,transparent 42%),linear-gradient(140deg,#b4bbf2,#8477bd 62%,#464477)}
+.lab-small-orb .lab-orb{margin:22px auto}
+
+.lab-orb-strip{margin:0 14px 14px;padding:12px;border-radius:12px;background:#d5dff2;border:1px solid #bfcbe3;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center}
+.lab-orb-copy small{display:block;font-size:11px;color:#46544f}
+.lab-orb-copy strong{display:block;font-size:14px;margin:2px 0 6px}
+.lab-orb-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+.lab-orb-legend i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;margin-right:5px;font-style:normal;font-size:11px}
+.lab-orb-legend .k-not_yet{background:#efe9ff;color:#5b45a0}
+.lab-orb-legend .k-with_help{background:#fff1d6;color:#7a4f12}
+.lab-orb-legend .k-independent{background:#dff7ee;color:#1d6a4f}
+.lab-orb-legend b{margin-left:4px}
+.lab-orb-path{grid-column:1 / -1;background:#fff;border:1px solid #c9d3cd;border-radius:10px;padding:10px 8px 6px}
+.lab-orb-path ol{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.lab-stop{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:3px;text-align:center;position:relative}
+.lab-stop+.lab-stop:before{content:'';position:absolute;top:21px;right:calc(50% + 26px);width:calc(100% - 46px);border-top:2px dotted #a9b5ae}
+.lab-stop-pic{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #d8dbce;color:var(--green)}
+.lab-stop-pic em{position:absolute;top:-5px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--green);color:#fff;font:600 10px/18px sans-serif;font-style:normal}
+.lab-stop-name{font-size:11.5px;line-height:1.25;overflow-wrap:anywhere}
+.lab-stop-mark{font-size:11px;font-weight:600;white-space:nowrap}
+.lab-ack{margin:8px 4px 2px;padding-top:6px;border-top:1px solid #e1e6e3;font-size:12px;line-height:1.4}
+@media(min-width:1101px){.lab-trainee-grid .lab-orb-strip{grid-template-columns:auto minmax(0,1fr)}}
+@media(forced-colors:active){.lab-orb{background:CanvasText}.lab-orb-strip,.lab-orb-path,.lab-stop-pic{border-color:CanvasText}.lab-marks button[aria-pressed=true]{outline:2px solid Highlight}}
+@media(max-width:600px){.lab-tree li>span.lab-tree-pic{min-width:0}.lab-tree li>span:nth-child(3){flex:1 1 calc(100% - 100px);min-width:0}.lab-marks button{padding:4px 8px}}
