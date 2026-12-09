@@ -1,0 +1,60 @@
+/* Business page languages: switcher, footer list, browser-language offer, CJK typography. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* The sand header band normally uses box-shadow + clip-path, which would clip the open menu.
+   border-image paints the same full-width band (with its bottom rule) without clipping. */
+body.framed-sand header.nav{box-shadow:none;clip-path:none;border-image:linear-gradient(#ecdfc0 calc(100% - 1px),#d6c597 0) fill 0//0 100vmax}
+@media (forced-colors:active){body.framed-sand header.nav{border-image:none}}
+
+.lang-switch{position:relative;font-size:13px;flex-shrink:0}
+.lang-switch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #173b3440;border-radius:22px;white-space:nowrap;color:#395c50}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary::after{content:'▾';font-size:11px}
+.lang-switch summary:focus-visible{outline:3px solid #bd8cfa;outline-offset:3px}
+.lang-icon{font-size:12px;font-weight:700;letter-spacing:0}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);z-index:40;margin:0;padding:6px;list-style:none;background:var(--paper);color:var(--ink);border:1px solid #173b3440;border-radius:6px;box-shadow:0 10px 30px #0000002e;min-width:230px}
+.lang-switch li a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;border-radius:4px;font-size:14px}
+.lang-switch li a:hover{background:#ecdfc0}
+.lang-switch li a[aria-current]{font-weight:700}
+.lang-switch li a[aria-current]::before{content:'✓';margin-right:8px}
+
+.lang-footer{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:16px;border-top:1px solid #d6c597;font-size:13px}
+.lang-footer a,.lang-footer span{min-height:36px;display:inline-flex;align-items:center}
+.lang-footer span{font-weight:700}
+
+.lang-offer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:min(1280px,calc(100% - 96px));margin:14px auto 0;padding:10px 14px 10px 18px;background:#153e34;color:#f5f2e9;border-radius:6px;font-size:14px}
+.lang-offer p{margin:0}
+.lang-offer a{color:#ecc67c;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.lang-offer-close{margin-left:auto;min-width:44px;min-height:44px;background:none;border:1px solid #ffffff40;border-radius:50%;color:inherit;font-size:20px;cursor:pointer}
+
+.i18n-note{display:inline-block;margin-top:16px!important;padding:8px 12px;background:#f6ead0;border-radius:4px;font-size:14px;color:var(--ink)}
+.i18n-extra-en{margin-top:10px!important;font-size:13px;color:#39564a;max-width:540px}
+.i18n-en-tag{font-size:.85em;opacity:.85}
+.i18n-page .contact-panel .founder{margin:0 0 22px}
+.i18n-page .contact-panel .fine{min-height:0}
+
+/* CJK: no fake italics, no negative tracking, sensible line breaks, local serif fallbacks. */
+:lang(ja){--serif:Georgia,'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;line-break:strict}
+:lang(ko){--serif:Georgia,'Batang','Noto Serif KR',serif;word-break:keep-all}
+:lang(zh-Hant){--serif:Georgia,'PMingLiU','Noto Serif TC',serif}
+:lang(zh-Hans){--serif:Georgia,'SimSun','Noto Serif SC',serif}
+:lang(ja) em,:lang(ko) em,:lang(zh) em{font-style:normal}
+:lang(ja) :is(h1,h2,h3),:lang(ko) :is(h1,h2,h3),:lang(zh) :is(h1,h2,h3){letter-spacing:0;line-height:1.3}
+:lang(ja) .eyebrow,:lang(ko) .eyebrow,:lang(zh) .eyebrow{letter-spacing:.06em}
+:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
+:is(:lang(ja),:lang(ko),:lang(zh)) :is(h1,h2){text-wrap:balance}
+:is(:lang(ja),:lang(ko),:lang(zh)) .business-hero h1{font-size:clamp(38px,4.2vw,60px)}
+:is(:lang(ja),:lang(ko),:lang(zh)) .nav nav a,:is(:lang(ja),:lang(ko),:lang(zh)) .nav-cta{word-break:keep-all}
+
+/* Below very wide screens the switcher shows only its icon; the language name stays in the accessible name. */
+@media (max-width:1439px){
+  .lang-switch .lang-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .lang-switch summary{padding:0 12px;gap:6px}
+}
+
+@media (max-width:760px){
+  body header.nav{position:relative}
+  .lang-switch{position:static}
+  .lang-switch ul{left:0;right:0;top:auto;min-width:0;margin-top:6px}
+  .lang-offer{width:calc(100% - 32px)}
+}
