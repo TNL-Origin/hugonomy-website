@@ -21,7 +21,11 @@
     if (/^ms\b/.test(l)) return 'ms';
     if (/^ko\b/.test(l)) return 'ko';
     if (/^(id|in)\b/.test(l)) return 'id';
-    if (/^zh\b/.test(l)) return /hant|-tw\b|-hk\b|-mo\b/.test(l) ? 'zh-hant' : 'zh-hans';
+    if (/^zh\b/.test(l)) {
+      if (/-hant\b/.test(l)) return 'zh-hant'; // an explicit script beats the region
+      if (/-hans\b/.test(l)) return 'zh-hans';
+      return /-(tw|hk|mo)\b/.test(l) ? 'zh-hant' : 'zh-hans';
+    }
     return null;
   };
   const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];

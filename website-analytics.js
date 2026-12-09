@@ -52,9 +52,11 @@
 
   const banner = document.createElement('section');
   banner.className = 'analytics-banner';
+  banner.lang = 'en'; // English text, also on translated pages
   banner.setAttribute('aria-labelledby', 'analytics-banner-title');
   const dialog = document.createElement('dialog');
   dialog.className = 'analytics-dialog';
+  dialog.lang = 'en';
   dialog.setAttribute('aria-labelledby', 'analytics-dialog-title');
   function content(prefix) {
     return '<h2 id="' + prefix + '-title">Your analytics choice</h2>' +

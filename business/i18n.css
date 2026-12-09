@@ -30,6 +30,9 @@ body.framed-sand header.nav{box-shadow:none;clip-path:none;border-image:linear-g
 .i18n-note{display:inline-block;margin-top:16px!important;padding:8px 12px;background:#f6ead0;border-radius:4px;font-size:14px;color:var(--ink)}
 .i18n-extra-en{margin-top:10px!important;font-size:13px;color:#39564a;max-width:540px}
 .i18n-en-tag{font-size:.85em;opacity:.85}
+.nav nav a .i18n-en-small{display:block;font-size:11px;font-weight:400;opacity:.85;line-height:1.2}
+.nav nav a:has(.i18n-en-small){flex-direction:column;align-items:flex-start;justify-content:center}
+.business-hero>div{min-width:0}
 .i18n-page .contact-panel .founder{margin:0 0 22px}
 .i18n-page .contact-panel .fine{min-height:0}
 
@@ -57,4 +60,6 @@ body.framed-sand header.nav{box-shadow:none;clip-path:none;border-image:linear-g
   .lang-switch{position:static}
   .lang-switch ul{left:0;right:0;top:auto;min-width:0;margin-top:6px}
   .lang-offer{width:calc(100% - 32px)}
+  /* Phrase-level breaking can exceed narrow screens (Chamlexx F27-01): fall back to normal breaking. */
+  :lang(ja) :is(h1,h2,h3){word-break:normal}
 }
