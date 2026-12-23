@@ -12,5 +12,74 @@
     "bytes": 5035746,
     "sha256": "c407e5c279eba2cf633c931cd885535276f1dd96dded41a1d8806275efd06e7e",
     "treatment": "Original supplied video bytes, unchanged. Separate caption and transcript files added."
+  },
+  {
+    "file": "stories/flagship.mp4",
+    "bytes": 6414146,
+    "sha256": "b6d17c3c5d9040a819907f3b639940ca26088bf2520c185490e73a11d27419fd",
+    "durationSeconds": 70,
+    "poster": "stories/flagship.jpg",
+    "suppliedSource": "SEBANORI-Flagship-clean.mp4",
+    "treatment": "720p web encode with English closed captions. Includes the founder segment.",
+    "captions": "stories/flagship.en.vtt"
+  },
+  {
+    "file": "stories/law.mp4",
+    "bytes": 5137095,
+    "sha256": "19e3c1d57b63393438f1483000c4f66c809af9fc9338e42c85693cae8d93c82e",
+    "durationSeconds": 70,
+    "poster": "stories/law.jpg",
+    "suppliedSource": "SEBANORI-Law-Firm-clean.mp4",
+    "treatment": "720p web encode with English closed captions.",
+    "captions": "stories/law.en.vtt"
+  },
+  {
+    "file": "stories/analysis.mp4",
+    "bytes": 6119945,
+    "sha256": "bb1b8dcc0b8c8af578f7e1febda636d947c021ddf95a2f0536623da96e7bde1d",
+    "durationSeconds": 70,
+    "poster": "stories/analysis.jpg",
+    "suppliedSource": "SEBANORI-Analysis-clean.mp4",
+    "treatment": "720p web encode with English closed captions.",
+    "captions": "stories/analysis.en.vtt"
+  },
+  {
+    "file": "stories/office.mp4",
+    "bytes": 7613838,
+    "sha256": "18b83d5e04c6f3f70706e8f0c271a9803759312aebe0661f210fcd3106b2e69e",
+    "durationSeconds": 110,
+    "poster": "stories/office.jpg",
+    "suppliedSource": "SEBANORI-Office-clean.mp4",
+    "treatment": "720p web encode with English closed captions.",
+    "captions": "stories/office.en.vtt"
+  },
+  {
+    "file": "stories/lab.mp4",
+    "bytes": 7889416,
+    "sha256": "730179c639d3a40fbeca2dea1a2323dacba93f575369a666cec1463b3e374dd2",
+    "durationSeconds": 110,
+    "poster": "stories/lab.jpg",
+    "suppliedSource": "SEBANORI-Lab-clean.mp4",
+    "treatment": "720p web encode with English closed captions.",
+    "captions": "stories/lab.en.vtt"
+  },
+  {
+    "file": "stories/grocery.mp4",
+    "bytes": 7841558,
+    "sha256": "e96be81dafa6c99cfcaaf096dbad35e704bac714c22d642e0b39058ec832302d",
+    "durationSeconds": 110,
+    "poster": "stories/grocery.jpg",
+    "suppliedSource": "SEBANORI-Grocery-clean.mp4",
+    "treatment": "720p web encode with English closed captions.",
+    "captions": "stories/grocery.en.vtt"
+  },
+  {
+    "file": "stories/preview.mp4",
+    "bytes": 1434803,
+    "sha256": "973ee605d5ae9f0b4f887e2571b718544d262bac1b168fd19e87171373d3bcaa",
+    "durationSeconds": 18,
+    "poster": "stories/preview.jpg",
+    "suppliedSource": "Six SEBANORI workplace films",
+    "treatment": "Silent preview with a text description beside the player."
   }
 ]
