@@ -71,3 +71,12 @@ The grocery training opener uses the existing people-01.jpg image documented abo
 The adjacent media manifest lists the MP4 hashes and durations. English WebVTT
 files accompany the six narrated films and supply the on-page transcripts.
 The posters and thumbnails come from the same production assets.
+
+## Business founder profile
+
+The founder supplied the executive portrait and selected the wolf emblem for
+the Business page. The portrait caption discloses the AI touch-up. Both PNGs
+use the supplied artwork, with framing applied in CSS. The academic links
+identify the training program, the founder’s university profile, an Illinois
+news article and four publication records. They imply no institutional
+endorsement of SEBANORI.

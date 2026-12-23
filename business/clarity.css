@@ -28,3 +28,55 @@
 .photo-note{display:flex;flex-direction:column;gap:4px;margin-top:14px;padding-left:4px}
 .photo-note strong{font:normal 20px/1.35 var(--serif);color:var(--ink)}
 .photo-note span{font-size:13px;color:#39564a}
+
+/* A short introduction after the workplace films. */
+.founder-profile {background:#123d33;color:#fbf8ee;scroll-margin-block-start:36px}
+.founder-intro {
+  display:grid;grid-template-columns:clamp(188px,17.5vw,234px) minmax(0,1fr);
+  align-items:start;gap:clamp(62px,6.5vw,96px);max-width:1000px;padding-block:44px 38px;
+}
+.founder-photo {margin:0;min-width:0}
+.founder-frame {position:relative}
+.founder-headshot {
+  display:block;width:100%;height:auto;aspect-ratio:1199/1312;
+  border-radius:45% 45% 5px 5px / 39% 39% 5px 5px;
+}
+.founder-emblem {
+  position:absolute;width:42%;height:auto;aspect-ratio:1;right:-13%;bottom:-5%;
+  border-radius:50%;border:2px solid #ecca86;box-shadow:0 0 0 5px #123d33;background:white;
+}
+.founder-photo figcaption {color:#d1e0d4;font-size:12px;line-height:1.5;margin-top:12px}
+.founder-copy .eyebrow {color:#f1cd86;display:flex;align-items:center;gap:10px;margin:0 0 13px;letter-spacing:.15em}
+.founder-copy .eyebrow::before {content:"";width:32px;border-top:1px solid}
+.founder-copy h2 {font:normal clamp(36px,3.4vw,52px)/1.1 var(--serif);color:#fbf8ee;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.founder-copy h2 em {display:inline-block;font-size:.62em;letter-spacing:-.015em;color:#efcb84;white-space:nowrap;margin-left:.12em}
+.founder-copy p:not(.eyebrow) {max-width:63ch;color:#e0ebe3;font-size:clamp(16px,1.25vw,18px);line-height:1.63;margin:17px 0 0}
+.founder-copy a {color:#fff7df;text-underline-offset:4px;text-decoration-color:#ecca86}
+.founder-copy a:hover {color:#ffda93}
+.founder-copy :is(a,summary):focus-visible {outline:3px solid #fbf8ee;outline-offset:4px}
+.founder-links {display:flex;align-items:center;gap:0 24px;flex-wrap:wrap;margin-top:14px}
+.founder-links>a,.founder-publications summary {color:#ffda93;cursor:pointer;font-size:15px;line-height:1.35;font-weight:600;min-height:44px;padding:12px 0}
+.founder-links>a {text-decoration:none}
+.founder-links>a:hover,.founder-publications summary:hover {text-decoration:underline;text-underline-offset:4px}
+.founder-links>a span {margin-left:2px}
+.founder-publications {flex-basis:100%}
+.founder-publications summary {width:fit-content}
+.founder-publications ol {font-size:15px;margin:2px 0 0;padding:0 0 0 20px;color:#f2d190}
+/* Keep the trigger in place while the bibliography opens across the whole row. */
+@supports (width:1cqi) {
+  .founder-links {container-type:inline-size;align-items:flex-start}
+  .founder-publications {flex:1 0 11rem;min-width:0}
+  .founder-publications ol {width:100cqi;margin-inline-start:calc(100% - 100cqi)}
+}
+.founder-publications li {padding:13px 0;border-top:1px solid #ffffff40}
+.founder-publications li span {display:block;font-size:14px;color:#c9ded4;line-height:1.5;margin-bottom:5px}
+.founder-publications li a {line-height:1.65}
+@media(max-width:720px) {
+  .founder-intro {display:block;padding-block:36px 28px;max-width:520px}
+  .founder-photo {width:174px;margin:0 auto 24px}
+  .founder-emblem {width:46%;right:-19%;bottom:-4%}
+  .founder-copy .eyebrow {font-size:11px;letter-spacing:.12em;gap:7px;margin-bottom:10px}
+  .founder-copy h2 {font-size:clamp(30px,7.4vw,38px)}
+  .founder-copy h2 em {font-size:21px}
+  .founder-copy p:not(.eyebrow) {margin-top:13px;line-height:1.55}
+}
