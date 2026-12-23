@@ -75,11 +75,12 @@
   },
   {
     "file": "stories/preview.mp4",
-    "bytes": 1434803,
-    "sha256": "973ee605d5ae9f0b4f887e2571b718544d262bac1b168fd19e87171373d3bcaa",
+    "bytes": 1878462,
+    "sha256": "ccf0653f0a7951ba318d1b0d3cc10e910ece351663daa2e8b6b6807d4f5aa30e",
     "durationSeconds": 18,
     "poster": "stories/preview.jpg",
     "suppliedSource": "Six SEBANORI workplace films",
-    "treatment": "Silent preview with a text description beside the player."
+    "treatment": "18-second narrated preview with original music, English closed captions and a text description.",
+    "captions": "stories/preview.en.vtt"
   }
 ]

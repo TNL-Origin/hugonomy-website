@@ -33,8 +33,8 @@
   <div class="sf-strip" role="group" aria-label="Choose a film to play"></div>
   <noscript>
     <div class="sf-fallback">
-      <a href="/assets/video/sebanori/stories/preview.mp4">Watch the 18-second preview</a>
-      <p>Silent preview · A missing box, two drafts, conflicting witness accounts, a choice of research images and a trainee preparing for a review. A mentor marks a skill independent.</p>
+      <a href="/assets/video/sebanori/stories/preview.mp4?v=2">Watch the 18-second preview</a> <a href="/assets/video/sebanori/stories/preview.en.vtt" aria-label="English captions for the 18-second preview">English captions</a>
+      <p>A missing box, two drafts, conflicting witness accounts, a choice of research images and a trainee preparing for a review. A mentor marks a skill independent.</p>
       <ul>
       <li><a href="/assets/video/sebanori/stories/flagship.mp4">Grocery receiving</a> <a href="/assets/video/sebanori/stories/flagship.en.vtt" aria-label="English captions for grocery receiving">English captions</a><p>Theo compares the slip with the boxes. Mira adds a backup to the guide. On the next delivery, Theo uses it. A photo of Hugonomy founder Joseph Tingling, touched up with AI, appears near the end.</p></li>
       <li><a href="/assets/video/sebanori/stories/law.mp4">Law firm</a> <a href="/assets/video/sebanori/stories/law.en.vtt" aria-label="English captions for law firm">English captions</a><p>The case timeline separates shipping from arrival. Two clocks then show different times for the same call. Nina keeps both accounts and flags the difference for Daniel.</p></li>
@@ -101,8 +101,20 @@
  <div class="uf-notices"><p><strong>This website was created with AI assistance. The films use AI-generated illustrations and voices alongside recordings of the prototype.</strong></p><p>© 2026 Joseph D. Tingling. All rights reserved where applicable. Third-party names and marks belong to their respective owners.</p><p>Hugonomy Systems, Hugonomy Business and SEBANORI are projects and brands of Joseph D. Tingling. Hugonomy Business is currently a brand, not a separate incorporated company. Brand names and symbols do not imply trademark registration.</p><p>SEBANORI is a private, working, mentor-led learning prototype in active development. The walkthrough on this website uses fictional examples to introduce the experience. Before the application is used with real workplace records, the necessary security safeguards, permissions and agreements must be in place. AI suggestions require human review and must not be used to certify safety or make employment decisions.</p><p>We welcome conversations with prospective customers, testing partners, vendors and investors. Participation and any commercial or investment arrangement are agreed separately, with the relevant approvals. This website is not an offer of securities or a promise of results.</p></div>
 </footer><dialog class="sf-dialog" aria-labelledby="sf-reel-title">
   <div class="sf-dialog-bar"><h2 id="sf-reel-title">Six films in 18 seconds</h2><button type="button" aria-label="Close preview" autofocus>×</button></div>
-  <video controls playsinline muted preload="none" poster="/assets/video/sebanori/stories/preview.jpg" src="/assets/video/sebanori/stories/preview.mp4" aria-label="Silent preview of six workplace stories" aria-describedby="sf-description"></video>
-  <p id="sf-description">Silent preview · A missing box, two drafts, conflicting witness accounts, a choice of research images and a trainee preparing for a review. A mentor marks a skill independent.</p>
-  <a href="#videos">Browse all six films ↓</a>
+  <video id="sf-preview" controls playsinline preload="none" poster="/assets/video/sebanori/stories/preview.jpg" src="/assets/video/sebanori/stories/preview.mp4?v=2" aria-label="18-second preview of six workplace stories" aria-describedby="sf-description">
+    <track kind="captions" src="/assets/video/sebanori/stories/preview.en.vtt" srclang="en" label="English" default>
+  </video>
+  <div class="sf-preview-actions">
+    <button type="button" class="sf-sound" aria-controls="sf-preview" aria-pressed="true">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="sf-waves" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 5.5a9 9 0 0 1 0 13"/>
+        <path class="sf-cross" d="m16 9 6 6m0-6-6 6"/>
+      </svg>
+      <span>Sound <span aria-hidden="true">on</span></span>
+    </button>
+    <a href="#videos">Browse all six films ↓</a>
+  </div>
+  <p id="sf-description">A missing box, two drafts, conflicting witness accounts, a choice of research images and a trainee preparing for a review. A mentor marks a skill independent.</p>
 </dialog>
 </body></html>

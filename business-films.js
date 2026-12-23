@@ -178,17 +178,41 @@
 
   if (typeof dialog.showModal !== 'function') return;
   const opener = document.querySelector('[data-reel]');
+  const sound = dialog.querySelector('.sf-sound');
+  const soundState = sound.querySelector('span[aria-hidden]');
+  const hasSound = () => !preview.muted && preview.volume > 0;
+  let lastVolume = 1;
+  function syncSound() {
+    if (preview.volume > 0) lastVolume = preview.volume;
+    sound.setAttribute('aria-pressed', String(hasSound()));
+    soundState.textContent = hasSound() ? 'on' : 'off';
+  }
+  preview.addEventListener('volumechange', syncSound);
+  sound.addEventListener('click', () => {
+    const mute = hasSound();
+    if (!mute && preview.volume === 0) preview.volume = lastVolume;
+    preview.muted = mute;
+    syncSound();
+  });
+  syncSound();
+
   opener.hidden = false;
   opener.addEventListener('click', () => {
     player.pause();
     dialog.showModal();
     preview.currentTime = 0;
-    preview.play().catch(() => {}); // Native controls remain available.
+    preview.play().catch(e => {
+      // A browser may require a separate gesture for sound. Keep native play available.
+      if (e.name !== 'NotAllowedError' || !dialog.open || !hasSound()) return;
+      preview.muted = true;
+      syncSound();
+      preview.play().catch(() => {});
+    });
   });
   preview.addEventListener('play', () => player.pause());
-  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.sf-dialog-bar button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => preview.pause());
-  dialog.querySelector('a').addEventListener('click', () => {
+  dialog.querySelector('a[href="#videos"]').addEventListener('click', () => {
     dialog.close();
     shelf.focus({preventScroll: true});
   });
