@@ -34,8 +34,9 @@ analysis, office, in-person lab training and grocery training.
 
 The 720p files derive from local SEBANORI clean masters. The stories combine
 prototype recordings using fictional records, AI-illustrated scenes, graphics,
-original music and synthetic Kokoro voices. The short, silent preview draws only
-from these six stories. The recordings used a development build based on
+original music and synthetic Kokoro voices. The 18-second preview uses footage
+from these six stories, new Kokoro narration and the original grocery score.
+The recordings used a development build based on
 7d10510 with local changes. In grocery receiving, law firm and research, weekly
 review and the new hire preview are browser-only features under development.
 The public training demo omits both. Each prototype workspace supports one
