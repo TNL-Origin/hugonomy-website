@@ -24,3 +24,50 @@ Jo requested the existing product introduction on the Business page and an expla
 These are AI-generated concept films with fictional people and illustrative screens, not verified customer testimonials or recordings of the working app. That distinction is visible beside each player. The store-manager testimonial is not included. The Google-policy review above remains contextual, not asset-specific legal clearance.
 
 English caption tracks and visible transcripts were prepared using local speech recognition on the supplied audio; no film or audio was uploaded for transcription. Normalized the spoken product name to “Know My Business.” Visual descriptions derive from the existing reviewed frames. Caption timing, decoding and display were tested, but a human should listen through the two short films to confirm narration/caption accuracy before merge. No claim of independently verified speaker identity or content-credential signature is made.
+
+## SEBANORI workplace stories — December 23, 2026
+
+The Business, Learning Centre and SEBANORI pages use the six workplace films in
+`assets/video/sebanori/stories/`. The two November source films remain unchanged
+for reference. The new selections are grocery receiving, law firm, research
+analysis, office, in-person lab training and grocery training.
+
+The 720p files derive from local SEBANORI clean masters. The stories combine
+prototype recordings using fictional records, AI-illustrated scenes, graphics,
+original music and synthetic Kokoro voices. The short, silent preview draws only
+from these six stories. The recordings used a development build based on
+7d10510 with local changes. In grocery receiving, law firm and research, weekly
+review and the new hire preview are browser-only features under development.
+The public training demo omits both. Each prototype workspace supports one
+active mentor and one active trainee.
+
+Joseph Tingling confirms that his own photo was the basis of the founder portrait
+in grocery receiving. The supplied file contains ChatGPT and gpt-image metadata.
+The website credits the AI touch-up. Joseph does not voice the film.
+
+### Source footage
+
+The original clips match the hashes recorded in the production edit lists.
+“Google AI” means the source file contains Google Generative AI and SynthID
+metadata. This was a metadata inspection only. It did not authenticate signatures,
+verify watermarks or establish commercial rights. The source audio was removed.
+
+| Source clip | Use | Evidence of origin |
+|---|---|---|
+| `Explainer_video_for_mentor_training_926c2bee_1080p.mp4` | Both grocery films | Google AI, identified as Flow in the November record |
+| `Mentor_training_employee_in_shop_ab51d548.mp4` | Grocery receiving | Google AI, downloaded from flow.google.com |
+| `Mentor_and_learner_discussing_ta…_38312a6e.mp4` | Lab training, mentor | Google AI, downloaded from flow.google.com |
+| `Maya_Ishani_Kenji_looking_up_202606222104.mp4` | Lab training, trainee | Google AI |
+| `Resume_pasted_into_AI_prompt_202607061250.mp4` | Office and law firm | Google AI, downloaded from labs.google |
+| `Worker_editing_resume_on_computer_202606151614.mp4` | Office desk | Google AI, downloaded from labs.google |
+| `Master_Sequence_202605312203.mp4` | Research, principal investigator at 6.92–9.48 seconds | AI illustration per Joseph Tingling, downloaded from labs.google. Original generator unconfirmed. |
+
+Download hosts come from the original Windows file records. A download host alone
+does not establish which tool generated an image or clip.
+The four neuron illustrations were rendered separately in Python as graphics for
+a fictional study. The master sequence supplied only the investigator shot.
+The grocery training opener uses the existing people-01.jpg image documented above.
+
+The adjacent media manifest lists the MP4 hashes and durations. English WebVTT
+files accompany the six narrated films and supply the on-page transcripts.
+The posters and thumbnails come from the same production assets.
