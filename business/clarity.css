@@ -80,3 +80,28 @@
   .founder-copy h2 em {font-size:21px}
   .founder-copy p:not(.eyebrow) {margin-top:13px;line-height:1.55}
 }
+
+.founder-social {
+  display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(18px,2vw,32px);
+  border-top:1px solid #ffffff40;margin-top:14px;padding-top:12px;
+}
+.founder-social>span {
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c7ded2;font-weight:700;
+}
+.founder-social a {
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  font-size:15px;font-weight:600;text-decoration:none;
+}
+.founder-social a:hover {text-decoration:underline}
+.founder-social svg,.founder-social a span {color:#f1cd86}
+.founder-social a span {font-weight:400;font-size:14px;margin-left:-4px}
+@media (max-width:900px) {
+  .founder-social {gap:0 16px}
+  .founder-social>span {flex-basis:100%;margin:3px 0 4px}
+}
+@media (max-width:480px) {
+  .founder-social {justify-content:space-between;gap:0 6px}
+  .founder-social a {gap:5px;font-size:14px}
+  .founder-social svg {width:16px;height:16px}
+  .founder-social a span {display:none}
+}
