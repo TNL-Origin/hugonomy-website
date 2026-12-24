@@ -81,3 +81,10 @@ use the supplied artwork, with framing applied in CSS. The academic links
 identify the training program, the founder’s university profile, an Illinois
 news article and four publication records. They imply no institutional
 endorsement of SEBANORI.
+
+## Hugonomy Radio
+
+The founder supplied the one-minute recording of “Babylon Can’t Download My Soul”
+by Chamlin & The Hugonomy All-Stars. The track was generated with ElevenLabs Music
+via Higgsfield. The site uses the original exported MP3, credits the AI generation
+in the player and loads the audio only after a visitor requests playback.

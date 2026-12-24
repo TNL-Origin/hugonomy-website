@@ -7,6 +7,8 @@ EXTENSIONS = {'.html','.css','.js','.svg','.png','.jpg','.jpeg','.ico','.mp4','.
 def public_files():
     files = [p for p in ROOT.iterdir() if p.is_file() and p.suffix in {'.html','.css','.js','.ico'}]
     files += [ROOT/'robots.txt', ROOT/'sitemap.xml', ROOT/'.well-known/security.txt']
+    # Only the single featured recording belongs on the public site.
+    files.append(ROOT/'assets/audio/babylon-cant-download-my-soul.mp3')
     for directory in ['assets','business']:
         files += [p for p in (ROOT/directory).rglob('*') if p.is_file() and p.suffix.lower() in EXTENSIONS and not any(x.startswith('.') for x in p.relative_to(ROOT).parts)]
     return sorted(files)
