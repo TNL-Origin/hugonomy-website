@@ -1,299 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vision | Hugonomy Systems</title>
+  <meta name="description" content="Explore Joseph D. Tingling’s perspective on human judgment, AI assistance and the research behind Hugonomy Systems.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="Joseph D. Tingling MD/PhD">
-  <meta name="theme-color" content="#050816">
-  <title>Vision — Hugonomy Systems</title>
-  <link rel="stylesheet" href="/website-analytics.css">
-  <script src="/website-analytics.js" defer></script>
-  <meta name="description" content="Hugonomy's vision: human-centered tools that help people stay aware, intentional, and in control while using AI.">
-  <meta property="og:title" content="Vision — Hugonomy Systems">
-  <meta property="og:description" content="Human-centered tools that help people stay aware, intentional, and in control while using AI.">
-  <meta property="og:image" content="https://hugonomy.com/assets/images/hero-lifestyle-hud.jpg">
-  <meta property="og:url" content="https://hugonomy.com/vision.html">
+  <meta name="theme-color" content="#283657">
+  <link rel="canonical" href="https://hugonomy.com/vision">
+  <meta property="og:title" content="Vision | Hugonomy Systems">
+  <meta property="og:description" content="Explore Joseph D. Tingling’s perspective on human judgment, AI assistance and the research behind Hugonomy Systems.">
+  <meta property="og:image" content="https://hugonomy.com/assets/foldspace/chatgpt-mirror.png">
+  <meta property="og:url" content="https://hugonomy.com/vision">
   <meta property="og:site_name" content="Hugonomy Systems">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vision - Hugonomy Systems">
-  <meta name="twitter:description" content="Human-centered tools that help people stay aware, intentional, and in control while using AI.">
-  <meta name="twitter:image" content="https://hugonomy.com/assets/images/hero-lifestyle-hud.jpg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="128x128" href="assets/icons/icon128.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <style>
-    .vision-hero { padding: 140px 24px 80px; text-align: center; position: relative; overflow: hidden; }
-    .vision-hero::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(142,68,173,0.15) 0%, transparent 70%);
-      pointer-events: none; z-index: 1;
-    }
-    .vision-orb-video {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.18; z-index: 0;
-      pointer-events: none;
-    }
-    .vision-hero .container { position: relative; z-index: 2; }
-    .stack-card--logo-right { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
-    .stack-product-logo-right {
-      height: auto; border-radius: 14px;
-      flex-shrink: 0; align-self: center; justify-self: end;
-    }
-    .stack-product-logo-right--lens { width: 175px; }
-    .stack-product-logo-right--council { width: 155px; }
-    .stack-card--logo-right .stack-badge { margin-bottom: 10px; }
-    .vision-hero blockquote {
-      font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 800;
-      line-height: 1.2; letter-spacing: -0.02em;
-      margin: 32px auto; max-width: 700px;
-      border: none; padding: 0;
-    }
-    .vision-hero blockquote em { font-style: normal; }
-    .vision-hero-sub { font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
-    .stack-section { padding: 80px 0; }
-    .stack-intro { max-width: 640px; margin: 0 auto 56px; text-align: center; }
-    .stack-grid { display: grid; gap: 24px; }
-    .stack-card {
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 20px; padding: 36px;
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start;
-    }
-    .stack-card > div { min-width: 0; }
-    .stack-card--live { border-color: rgba(79,172,254,0.35); }
-    .stack-card--next { border-color: rgba(142,68,173,0.3); }
-    .stack-badge {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
-      white-space: nowrap; align-self: start;
-    }
-    .stack-badge--live { background: rgba(79,172,254,0.12); color: var(--brand-blue); border: 1px solid rgba(79,172,254,0.3); }
-    .stack-badge--next { background: rgba(142,68,173,0.12); color: #c77dff; border: 1px solid rgba(142,68,173,0.3); }
-    .stack-badge--horizon { background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.1); }
-    .stack-card h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 10px; }
-    .stack-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
-    .stack-card .stack-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 12px; }
-    @media (max-width: 780px) {
-      .stack-card,
-      .stack-card--logo-right {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 28px 24px;
-      }
-      .stack-card > .stack-badge {
-        order: -1;
-        justify-self: start;
-      }
-      .stack-product-logo-right {
-        justify-self: center;
-        margin-top: 2px;
-      }
-      .stack-product-logo-right--lens { width: min(175px, 48vw); }
-      .stack-product-logo-right--council { width: min(155px, 42vw); }
-      .research-visual--stack { margin-top: 18px; }
-    }
-    /* Position statement (added 2026-05-22) — long-form essay layout with
-       generous reading column + section subheads. Distinct from other vision
-       sections because the body is paragraph-heavy academic prose, not
-       card grids. */
-    .position-statement-section {
-      padding: 80px 0 64px;
-    }
-    .position-statement-body {
-      max-width: 720px;
-      margin: 36px auto 0;
-      color: var(--text-secondary);
-      font-size: 1rem;
-      line-height: 1.75;
-    }
-    .position-statement-body p {
-      margin: 0 0 18px;
-    }
-    .position-statement-body p strong {
-      color: var(--text-primary);
-    }
-    .position-statement-body em {
-      color: var(--text-primary);
-    }
-    .position-statement-preamble {
-      font-size: 1.02rem;
-      color: var(--text-secondary);
-      font-style: italic;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--brand-border);
-      margin-bottom: 32px !important;
-    }
-    .position-statement-subhead {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-      margin: 36px 0 14px;
-    }
-    .position-statement-subhead--refs {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--brand-border);
-    }
-    .position-statement-sig {
-      margin-top: 32px !important;
-      padding-top: 20px;
-      border-top: 1px solid var(--brand-border);
-      text-align: right;
-      color: var(--text-primary);
-      font-size: 0.95rem;
-    }
-    .position-statement-mirror {
-      margin-top: 18px !important;
-      margin-bottom: 28px !important;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      text-align: right;
-      font-style: italic;
-    }
-    .position-statement-mirror a {
-      color: var(--brand-blue);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(108,166,255,0.35);
-      font-style: normal;
-      margin-left: 4px;
-    }
-    .position-statement-mirror a:hover {
-      border-bottom-color: rgba(108,166,255,0.7);
-    }
-    .position-statement-refs-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin: 0 0 4px;
-    }
-    @media (max-width: 720px) {
-      .position-statement-body { padding: 0 12px; font-size: 0.96rem; }
-      .position-statement-subhead { font-size: 1.08rem; }
-    }
-    .doctrine-section { background: var(--brand-mid); padding: 80px 0; }
-    .doctrine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 48px; }
-    .doctrine-card {
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 16px; padding: 28px;
-    }
-    .doctrine-card .layer-num {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--brand-blue); margin-bottom: 10px;
-    }
-    .doctrine-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-    .doctrine-card p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; }
-    .principle-section { padding: 80px 0; text-align: center; }
-    .principle-section .section-sub { margin: 0 auto 48px; }
-    .principle-list { list-style: none; max-width: 640px; margin: 0 auto; display: grid; gap: 16px; }
-    .principle-list li {
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 12px; padding: 20px 24px;
-      font-size: 0.95rem; color: var(--text-secondary);
-      text-align: left; display: flex; gap: 14px; align-items: flex-start;
-    }
-    .principle-list li .p-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
-    .roadmap-section { background: var(--brand-mid); padding: 80px 0; }
-    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 48px; }
-    .roadmap-card {
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 14px; padding: 24px; position: relative;
-    }
-    .roadmap-card .range-label {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
-    }
-    .roadmap-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-    .roadmap-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; }
-    .roadmap-card--active { border-color: rgba(79,172,254,0.35); }
-    .roadmap-card--active .range-label { color: var(--brand-blue); }
-  </style>
-  <link rel="canonical" href="https://hugonomy.com/vision.html">
+  <meta name="twitter:title" content="Vision | Hugonomy Systems">
+  <meta name="twitter:description" content="Explore Joseph D. Tingling’s perspective on human judgment, AI assistance and the research behind Hugonomy Systems.">
+  <meta name="twitter:image" content="https://hugonomy.com/assets/foldspace/chatgpt-mirror.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/systems.css">
+  <link rel="stylesheet" href="/assets/css/systems-vision.css">
+  <link rel="stylesheet" href="/assets/css/systems-layout.css">
+  <link rel="stylesheet" href="/website-analytics.css">
+  <script defer src="/website-analytics.js"></script>
+  <script defer src="/hugonomy-radio.js"></script>
+  <script defer src="/assets/js/systems.js"></script>
 </head>
-<body>
-
+<body data-system-page="vision">
+<div id="page"><div class="document-view">
+<a href="#main-content" class="review-skip">Skip to main content</a>
 <nav aria-label="Site navigation">
-  <div class="nav-inner">
-    <a class='nav-logo' href='/'>
-      <img src="assets/icons/icon128.png" alt="VibeAI FoldSpace icon">
-      <span class="nav-logo-text">Hugonomy Systems</span>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href='/'>Home</a>
-      <a class='nav-active' href='/vision'>Vision</a>
-      <a href='/about'>About</a>
-      <a href='/news'>News &amp; Media</a>
-      <a href='/shape'>Shape</a>
-      <a href='/privacy'>Privacy</a>
-      <a class='btn-nav' href='/#install-actions'>Install Free</a>
-    </div>
-    <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false" onclick="toggleNav()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
+<div class="nav-inner">
+<a aria-label="Hugonomy Systems homepage" class="nav-logo" href="/foldspace">
+<img alt="VibeAI FoldSpace icon" src="/assets/icons/icon128.png" loading="eager" style="aspect-ratio:auto 128/128"/>
+<span class="nav-logo-text">Hugonomy Systems</span>
+</a>
+<div class="nav-links" id="navLinks">
+<a href="/">Home</a>
+<a href="/foldspace">Systems</a>
+<a href="/business/">Business</a>
+<a href="/foldspace#research">Research</a><a aria-current="page" class="nav-active" href="/vision">Vision</a>
+<a href="/about">About</a>
+<a href="/news">News &amp; Media</a>
+<a href="/foldspace#contact">Contact</a>
+<a aria-label="FoldSpace extension privacy policy" href="/privacy">Privacy</a>
+<a class="btn-nav" href="/foldspace#install-actions">Install Free</a>
+</div>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation" class="nav-hamburger" id="navHamburger" type="button">
+<span></span><span></span><span></span>
+</button>
+</div>
 </nav>
 
-<!-- ── Page section nav (in-page jump nav) ─────────────────────────────── -->
-<nav class="section-nav" id="sectionNav" aria-label="Page sections">
-  <button type="button" class="section-nav-toggle" id="sectionNavToggle" aria-expanded="false" aria-controls="sectionNavList" onclick="toggleSectionNav()">
-    <span class="section-nav-toggle-icon" aria-hidden="true">&#9776;</span>
-    <span>Sections</span>
-  </button>
-  <ul class="section-nav-list" id="sectionNavList">
-    <li><a href="#position-statement" data-section="position-statement"><span class="section-nav-dot" aria-hidden="true"></span>Our Stance</a></li>
-    <li><a href="#study" data-section="study"><span class="section-nav-dot" aria-hidden="true"></span>The Study</a></li>
-    <li><a href="#stack" data-section="stack"><span class="section-nav-dot" aria-hidden="true"></span>Products</a></li>
-    <li><a href="#roadmap" data-section="roadmap"><span class="section-nav-dot" aria-hidden="true"></span>Roadmap</a></li>
-  </ul>
-</nav>
-
+<nav aria-label="Page sections" class="section-nav" id="sectionNav">
+<button aria-controls="sectionNavList" aria-expanded="false" class="section-nav-toggle" id="sectionNavToggle" type="button">
+<span aria-hidden="true" class="section-nav-toggle-icon">☰</span>
+<span>Sections</span>
+</button>
+<ul class="section-nav-list" id="sectionNavList">
+<li><a data-section="position-statement" href="#position-statement"><span aria-hidden="true" class="section-nav-dot"></span>Our Stance</a></li>
+<li><a data-section="study" href="#study"><span aria-hidden="true" class="section-nav-dot"></span>The Study</a></li>
+<li><a data-section="stack" href="#stack"><span aria-hidden="true" class="section-nav-dot"></span>Products</a></li>
+<li><a data-section="roadmap" href="#roadmap"><span aria-hidden="true" class="section-nav-dot"></span>Roadmap</a></li>
+</ul>
+</nav><main id="main-content" tabindex="-1">
 <header class="vision-hero">
-  <video class="vision-orb-video" autoplay muted loop playsinline aria-hidden="true">
-    <source src="assets/video/hugonomy-orb.mp4" type="video/mp4">
-  </video>
-  <div class="container">
-    <div class="page-brand-strip">
-      <img src="assets/images/logo-vibeai-foldspace.png" alt="VibeAI FoldSpace by Hugonomy Systems" class="page-brand-logo">
-    </div>
-    <p class="section-label">The vision</p>
-    <blockquote>
-      <span class="gradient-text">Your train of thought<br>should stay yours.</span>
-    </blockquote>
-    <p class="vision-hero-sub">
-      AI is becoming a place where people think, write, decide, and draft.
-      Hugonomy builds tools that help people stay aware while using it —
-      and we want to prove that this kind of feedback actually changes behavior.
-      Scroll to see the question we are trying to test.
-    </p>
-  </div>
+
+<div class="container">
+<div class="page-brand-strip">
+<img alt="VibeAI FoldSpace by Hugonomy Systems" class="page-brand-logo" src="/assets/images/logo-vibeai-foldspace.png" loading="lazy" style="aspect-ratio:auto 900/459"/>
+</div>
+<h1 class="section-label">The vision</h1>
+<blockquote>
+<span class="gradient-text">Your train of thought<br/>should stay yours.</span>
+</blockquote>
+<p class="vision-hero-sub">AI conversations are a place to think, write, decide and draft. We want to test whether a reminder changes what people do next.</p>
+<a class="film-link" href="/assets/video/hugonomy-orb.mp4" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">▷</span> Watch the Hugonomy orb film · MP4 ↗</a></div>
 </header>
 
-<!-- ── Position Statement (added 2026-05-22) — Joseph's formal position on
-     human-AI cognitive governance. Sits before The Open Question because
-     the position establishes the philosophical ground; The Open Question
-     turns it into a testable research question. ──────────────────────── -->
 <section class="position-statement-section" id="position-statement">
-  <div class="container">
-    <p class="section-label">Position statement</p>
-    <h2 class="section-title">Where Hugonomy Stands &mdash; A Position, Not a Conclusion</h2>
-    <div class="position-statement-body">
-      <p class="position-statement-preamble">
+<div class="container">
+<p class="section-label">Position statement</p>
+<h2 class="section-title">Where Hugonomy Stands — A Position, Not a Conclusion</h2>
+<div class="position-statement-body">
+<p class="position-statement-preamble">
         This is a public statement of where my thinking sits at this moment. It is not a
-        manifesto. It is not a finished theory. It is a marker &mdash; so that future versions
+        manifesto. It is not a finished theory. It is a marker — so that future versions
         of this work can be traced back to what I actually believed, and what I did not yet
         know, when I started building.
       </p>
-
-      <h3 class="position-statement-subhead">The observation that motivates this work</h3>
-
-      <p><strong>Human-AI cognition is a coupled system.</strong></p>
-
-      <p>
+<h3 class="position-statement-subhead">The observation that motivates this work</h3>
+<p><strong>Human-AI cognition is a coupled system.</strong></p>
+<p>
         Edwin Hutchins's foundational work on <em>distributed
         cognition</em> (<em>Cognition in the Wild</em>, 1995) showed that complex cognitive
-        tasks &mdash; navigating a Navy ship across an ocean, for instance &mdash; aren't
+        tasks — navigating a Navy ship across an ocean, for instance — aren't
         performed by individual minds working with tools to help. They're performed by the
         whole system: navigator, chart, compass, rangefinder, the bearings being called out,
         the procedures, the other crew members, the ship itself. Remove the compass and you
@@ -302,16 +107,14 @@
         configuration. The unit of analysis is the whole functional system, not the individual
         mind.
       </p>
-
-      <p>
+<p>
         This is what happens when a person works with a generative AI. The thinking is no
         longer happening only inside the person's head. It is distributed across the person,
         the model, and the artifacts they produce together. And the output of that system can
         look indistinguishable whether the person did most of the cognitive work or almost
         none of it. <em>The artifact does not reveal who did the thinking.</em>
-      </p>
-
-      <p>
+</p>
+<p>
         Prior cognitive tools externalized capability <em>visibly</em>. The calculator shows
         you what it computed. The map shows you the route. The compass shows you the bearing,
         but not the destination; the large language model shows you the destination, but hides
@@ -322,11 +125,10 @@
         can accept a confident solution before fully modeling its logic. The user often cannot
         detect, in the moment, when evaluation stopped and acceptance began.
       </p>
-
-      <p>
+<p>
         I want to be clear about what this position is not. It is not anti-offloading.
         Cognitive offloading is inevitable, often beneficial, and frequently the right move
-        &mdash; no one should compute compound interest by hand for the sake of cognitive
+        — no one should compute compound interest by hand for the sake of cognitive
         purity. The concern is not delegation itself. It is <em>unexamined</em> delegation,
         where the boundary between human reasoning and machine reasoning becomes invisible to
         the human inside the loop. This is the cognitive-offloading problem named by
@@ -335,565 +137,405 @@
         whether AI is dangerous. The question is what kind of thinker the human becomes when
         most of their thinking is delegable, <em>and they cannot see, in the moment, that the
         delegation is happening.</em>
-      </p>
-
-      <h3 class="position-statement-subhead">The framework I am operating within</h3>
-
-      <p>
+</p>
+<h3 class="position-statement-subhead">The framework I am operating within</h3>
+<p>
         The cognitive dynamic between a human and an AI falls into one of three states.
-        <em>Negative-sum:</em> the human's capacity atrophies &mdash; the system produces good
+        <em>Negative-sum:</em> the human's capacity atrophies — the system produces good
         output, but the person doing the work loses some of their ability to do it without the
-        AI. <em>Zero-sum:</em> the AI substitutes for the human without growth or loss &mdash;
+        AI. <em>Zero-sum:</em> the AI substitutes for the human without growth or loss —
         the task gets done, but the human doesn't develop. <em>Positive-sum:</em> the AI frees
-        the human into thinking they could not have reached alone &mdash; the human grows by
+        the human into thinking they could not have reached alone — the human grows by
         working with the system.
       </p>
-
-      <p>
+<p>
         Which state any given interaction occupies is set by <em>the human's engagement</em>.
         And engagement is precisely the variable that is invisible to both the user and any
         external system.
       </p>
-
-      <p>
+<p>
         I believe most current AI interactions sit in the zero-sum or negative-sum state by
         default. Not because users are careless, but because nothing in the system makes the
         cognitive distribution visible to them. The ship's navigator can see the compass. The
         AI user cannot see where their thinking ends and the model's begins.
       </p>
-
-      <h3 class="position-statement-subhead">The direction this work is pointed</h3>
-
-      <p>
+<h3 class="position-statement-subhead">The direction this work is pointed</h3>
+<p>
         The dominant response to this problem locates the safeguard inside the AI itself:
         train models to refuse when refusal would protect the user from offloading. This is
         the work serious people are doing, and it matters. But it is incomplete. Refusal
         systems are unreliable, institutional adoption lags, and the user remains the only
         party present in every interaction.
       </p>
-
-      <p>
+<p>
         Beyond the AI-system layer and the institutional layer, I am building toward a third:
         a <em>user-facing reflection layer</em> that makes the user's own cognitive engagement
         visible to them in real time, without forcing judgment from the system itself. The aim
-        is not to police the user. The aim is <em>sovereign awareness</em> &mdash; by which I
+        is not to police the user. The aim is <em>sovereign awareness</em> — by which I
         mean the user's ability to see, evaluate, interrupt, and redirect the thinking
         happening across themselves and the system. The user remains the active, governing
         party in their own cognition, with the AI serving as the instrument rather than the
         agent.
       </p>
-
-      <p>
+<p>
         This is the bet. The instrument exists in early form. Whether it works at scale is an
         empirical question I cannot answer alone. The work, and this statement, are public so
         that the position is on record and the question is examinable.
       </p>
-
-      <p class="position-statement-sig">
-        &mdash; Joseph Tingling, MD/PhD<br>
-        <em>Hugonomy &mdash; May 2026</em>
-      </p>
-
-      <p class="position-statement-mirror">
+<p class="position-statement-sig">
+        — Joseph Tingling, MD/PhD<br/>
+<em>Hugonomy — May 2026</em>
+</p>
+<p class="position-statement-mirror">
         Also published on Substack:
-        <a href="https://open.substack.com/pub/glyphweaveralpha/p/where-hugonomy-stands-a-position?r=26tfql&amp;utm_campaign=post-expanded-share&amp;utm_medium=web"
-           target="_blank" rel="noopener noreferrer">
-          Where Hugonomy Stands &mdash; A Position, Not a Conclusion &rarr;
+        <a href="https://glyphweaveralpha.substack.com/p/where-hugonomy-stands-a-position" rel="noopener noreferrer" target="_blank">
+          Where Hugonomy Stands — A Position, Not a Conclusion →
         </a>
-      </p>
-
-      <h3 class="position-statement-subhead position-statement-subhead--refs">References</h3>
-      <p class="position-statement-refs-note">Click any reference to expand it. Sorted strongest evidence first.</p>
-
-      <div class="ref-stack" id="refStack" role="list" aria-label="References">
-        <div class="ref-stack-item ref-stack-item--open" role="listitem">
-          <button type="button" class="ref-stack-tab" aria-expanded="true">
-            <span class="ref-stack-tab-title">Qazi et al. (2026) &mdash; NEJM AI</span>
-            <span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--t1">T1 &middot; RCT</span><span class="ref-stack-caret">&#x25BE;</span></span>
-          </button>
-          <div class="ref-stack-body">
-            <div class="ref-stack-body-inner">
-              <p class="ref-stack-citation">Qazi, I. A., Ali, A., Khawaja, A. U., Akhtar, M. J., Sheikh, A. Z., &amp; Alizai, M. H. (2026). Automation bias in large language model&ndash;assisted diagnostic reasoning among physicians trained in AI literacy &mdash; A randomized clinical trial. <em>NEJM AI</em>.</p>
-              <p class="ref-stack-why">The only experimental (not correlational) evidence in this list &mdash; 20 hours of AI-literacy training did not prevent automation bias.</p>
-              <a class="ref-stack-doi" href="https://doi.org/10.1056/AIoa2501001" target="_blank" rel="noopener noreferrer">doi.org/10.1056/AIoa2501001 &#x2197;</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="ref-stack-item" role="listitem">
-          <button type="button" class="ref-stack-tab" aria-expanded="false">
-            <span class="ref-stack-tab-title">Gerlich (2025) &mdash; Societies</span>
-            <span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--empirical">T3</span><span class="ref-stack-caret">&#x25BE;</span></span>
-          </button>
-          <div class="ref-stack-body">
-            <div class="ref-stack-body-inner">
-              <p class="ref-stack-citation">Gerlich, M. (2025). AI tools in society: Impacts on cognitive offloading and the future of critical thinking. <em>Societies, 15</em>(1), Article 6.</p>
-              <p class="ref-stack-why">n = 666, r = &minus;0.75 between cognitive offloading and critical-thinking scores. Correlational, not causal &mdash; stated plainly, not hidden.</p>
-              <a class="ref-stack-doi" href="https://doi.org/10.3390/soc15010006" target="_blank" rel="noopener noreferrer">doi.org/10.3390/soc15010006 &#x2197;</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="ref-stack-item" role="listitem">
-          <button type="button" class="ref-stack-tab" aria-expanded="false">
-            <span class="ref-stack-tab-title">Kabashkin (2025) &mdash; Information</span>
-            <span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">T4</span><span class="ref-stack-caret">&#x25BE;</span></span>
-          </button>
-          <div class="ref-stack-body">
-            <div class="ref-stack-body-inner">
-              <p class="ref-stack-citation">Kabashkin, I. (2025). Cognitive atrophy paradox of AI&ndash;human interaction: From cognitive growth and atrophy to balance. <em>Information, 16</em>(11), Article 1009.</p>
-              <p class="ref-stack-why">A theoretical model, not a measurement &mdash; the CSI/CAP framework Hugonomy's internal measurement vocabulary is built on.</p>
-              <a class="ref-stack-doi" href="https://doi.org/10.3390/info16111009" target="_blank" rel="noopener noreferrer">doi.org/10.3390/info16111009 &#x2197;</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="ref-stack-item" role="listitem">
-          <button type="button" class="ref-stack-tab" aria-expanded="false">
-            <span class="ref-stack-tab-title">Hutchins (1995) &mdash; <em>Cognition in the Wild</em></span>
-            <span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">T4</span><span class="ref-stack-caret">&#x25BE;</span></span>
-          </button>
-          <div class="ref-stack-body">
-            <div class="ref-stack-body-inner">
-              <p class="ref-stack-citation">Hutchins, E. (1995). <em>Cognition in the wild.</em> MIT Press.</p>
-              <p class="ref-stack-why">The foundational distributed-cognition text &mdash; thinking has always been partly external. The question is whether the external part stays reflective or goes passive.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="ref-stack-item" role="listitem">
-          <button type="button" class="ref-stack-tab" aria-expanded="false">
-            <span class="ref-stack-tab-title">Zhang et al. (2025) &mdash; arXiv preprint</span>
-            <span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">T4</span><span class="ref-stack-caret">&#x25BE;</span></span>
-          </button>
-          <div class="ref-stack-body">
-            <div class="ref-stack-body-inner">
-              <p class="ref-stack-citation">Zhang, Y., Li, M., Han, W., Yao, Y., Cen, Z., &amp; Zhao, D. (2025). Safety is not only about refusal: Reasoning-enhanced fine-tuning for interpretable LLM safety. <em>arXiv preprint</em> arXiv:2503.05021.</p>
-              <p class="ref-stack-why">Technical grounding on how model-side safety reasoning works &mdash; the model-side layer Hugonomy's reception-layer instrumentation sits alongside, not on top of.</p>
-              <a class="ref-stack-doi" href="https://arxiv.org/abs/2503.05021" target="_blank" rel="noopener noreferrer">arxiv.org/abs/2503.05021 &#x2197;</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="ref-stack-item" role="listitem">
-          <button type="button" class="ref-stack-tab" aria-expanded="false">
-            <span class="ref-stack-tab-title">Arditi et al. (2024) &mdash; NeurIPS</span>
-            <span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">T4</span><span class="ref-stack-caret">&#x25BE;</span></span>
-          </button>
-          <div class="ref-stack-body">
-            <div class="ref-stack-body-inner">
-              <p class="ref-stack-citation">Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W., &amp; Nanda, N. (2024). Refusal in language models is mediated by a single direction. <em>Advances in Neural Information Processing Systems, 38</em>.</p>
-              <p class="ref-stack-why">Mechanistic-interpretability grounding for how models represent refusal internally &mdash; background context, not a claim about users.</p>
-              <a class="ref-stack-doi" href="https://arxiv.org/abs/2406.11717" target="_blank" rel="noopener noreferrer">arxiv.org/abs/2406.11717 &#x2197;</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="ref-stack-item" role="listitem">
-          <button type="button" class="ref-stack-tab" aria-expanded="false">
-            <span class="ref-stack-tab-title">Phillips &amp; Saha (2026) &mdash; The Opinion Pages</span>
-            <span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">T5</span><span class="ref-stack-caret">&#x25BE;</span></span>
-          </button>
-          <div class="ref-stack-body">
-            <div class="ref-stack-body-inner">
-              <p class="ref-stack-citation">Phillips, M. F., &amp; Saha, K. (2026, April 14). Ethical guidelines for AI. <em>The Opinion Pages</em>.</p>
-              <p class="ref-stack-why">Expert commentary, not a study &mdash; included for the ethics framing, not as evidence of an effect.</p>
-              <a class="ref-stack-doi" href="https://theopinionpages.com/2026/04/ethical-guidelines-for-ai/" target="_blank" rel="noopener noreferrer">theopinionpages.com &#x2197;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+</p>
+<h3 class="position-statement-subhead position-statement-subhead--refs">References</h3>
+<p class="position-statement-refs-note">Select a source for its citation and how it relates to the essay.</p>
+<div aria-label="References" class="ref-stack" id="refStack" role="list">
+<div class="ref-stack-item ref-stack-item--open" role="listitem">
+<button aria-expanded="true" class="ref-stack-tab" type="button">
+<span class="ref-stack-tab-title">Qazi et al. (2026) — NEJM AI</span>
+<span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--t1">Trial</span><span class="ref-stack-caret">▾</span></span>
+</button>
+<div class="ref-stack-body">
+<div class="ref-stack-body-inner">
+<p class="ref-stack-citation">Qazi, I. A., Ali, A., Khawaja, A. U., Akhtar, M. J., Sheikh, A. Z., &amp; Alizai, M. H. (2026). Automation bias in large language model–assisted diagnostic reasoning among physicians trained in AI literacy — A randomized clinical trial. <em>NEJM AI</em>.</p>
+<p class="ref-stack-why">After training in AI literacy, physicians received either accurate advice or advice containing errors in simulated cases.</p>
+<a class="ref-stack-doi" href="https://doi.org/10.1056/AIoa2501001" rel="noopener noreferrer" target="_blank">doi.org/10.1056/AIoa2501001 ↗</a>
+</div>
+</div>
+</div>
+<div class="ref-stack-item" role="listitem">
+<button aria-expanded="false" class="ref-stack-tab" type="button">
+<span class="ref-stack-tab-title">Gerlich (2025) — Societies</span>
+<span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--empirical">Survey</span><span class="ref-stack-caret">▾</span></span>
+</button>
+<div class="ref-stack-body">
+<div class="ref-stack-body-inner">
+<p class="ref-stack-citation">Gerlich, M. (2025). AI tools in society: Impacts on cognitive offloading and the future of critical thinking. <em>Societies, 15</em>(1), Article 6.</p>
+<p class="ref-stack-why">Survey evidence of an association. It cannot establish cause and effect.</p>
+<a class="ref-stack-doi" href="https://doi.org/10.3390/soc15010006" rel="noopener noreferrer" target="_blank">doi.org/10.3390/soc15010006 ↗</a>
+</div>
+</div>
+</div>
+<div class="ref-stack-item" role="listitem">
+<button aria-expanded="false" class="ref-stack-tab" type="button">
+<span class="ref-stack-tab-title">Kabashkin (2025) — Information</span>
+<span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">Theory</span><span class="ref-stack-caret">▾</span></span>
+</button>
+<div class="ref-stack-body">
+<div class="ref-stack-body-inner">
+<p class="ref-stack-citation">Kabashkin, I. (2025). Cognitive atrophy paradox of AI–human interaction: From cognitive growth and atrophy to balance. <em>Information, 16</em>(11), Article 1009.</p>
+<p class="ref-stack-why">A theoretical framework for understanding different patterns of reliance on AI.</p>
+<a class="ref-stack-doi" href="https://doi.org/10.3390/info16111009" rel="noopener noreferrer" target="_blank">doi.org/10.3390/info16111009 ↗</a>
+</div>
+</div>
+</div>
+<div class="ref-stack-item" role="listitem">
+<button aria-expanded="false" class="ref-stack-tab" type="button">
+<span class="ref-stack-tab-title">Hutchins (1995) — <em>Cognition in the Wild</em></span>
+<span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">Book</span><span class="ref-stack-caret">▾</span></span>
+</button>
+<div class="ref-stack-body">
+<div class="ref-stack-body-inner">
+<p class="ref-stack-citation">Hutchins, E. (1995). <em>Cognition in the wild.</em> MIT Press.</p>
+<p class="ref-stack-why">Hutchins describes how a ship’s crew uses instruments and shared routines to navigate.</p>
+</div>
+</div>
+</div>
+<div class="ref-stack-item" role="listitem">
+<button aria-expanded="false" class="ref-stack-tab" type="button">
+<span class="ref-stack-tab-title">Zhang et al. (2025) — Findings of ACL</span>
+<span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">Paper</span><span class="ref-stack-caret">▾</span></span>
+</button>
+<div class="ref-stack-body">
+<div class="ref-stack-body-inner">
+<p class="ref-stack-citation">Zhang, Y., Li, M., Han, W., Yao, Y., Cen, Z., &amp; Zhao, D. (2025). Safety is not only about refusal: Reasoning-enhanced fine-tuning for interpretable LLM safety. <em>Findings of the Association for Computational Linguistics: ACL 2025</em>, 18727–18746.</p>
+<p class="ref-stack-why">This paper examines how language models explain their decisions about whether to answer a request.</p>
+<a class="ref-stack-doi" href="https://aclanthology.org/2025.findings-acl.960/" rel="noopener noreferrer" target="_blank">ACL Anthology ↗</a>
+</div>
+</div>
+</div>
+<div class="ref-stack-item" role="listitem">
+<button aria-expanded="false" class="ref-stack-tab" type="button">
+<span class="ref-stack-tab-title">Arditi et al. (2024) — NeurIPS</span>
+<span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">Paper</span><span class="ref-stack-caret">▾</span></span>
+</button>
+<div class="ref-stack-body">
+<div class="ref-stack-body-inner">
+<p class="ref-stack-citation">Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W., &amp; Nanda, N. (2024). Refusal in language models is mediated by a single direction. <em>Advances in Neural Information Processing Systems, 37</em>.</p>
+<p class="ref-stack-why">The researchers studied what happens inside a language model when it refuses a request.</p>
+<a class="ref-stack-doi" href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html" rel="noopener noreferrer" target="_blank">NeurIPS proceedings ↗</a>
+</div>
+</div>
+</div>
+<div class="ref-stack-item" role="listitem">
+<button aria-expanded="false" class="ref-stack-tab" type="button">
+<span class="ref-stack-tab-title">Phillips &amp; Saha (2026) — The Opinion Pages</span>
+<span class="ref-stack-tab-meta"><span class="evidence-tier evidence-tier--framework">Opinion</span><span class="ref-stack-caret">▾</span></span>
+</button>
+<div class="ref-stack-body">
+<div class="ref-stack-body-inner">
+<p class="ref-stack-citation">Phillips, M. F., &amp; Saha, K. (2026, April 14). Ethical guidelines for AI. <em>The Opinion Pages</em>.</p>
+<p class="ref-stack-why">An opinion piece about ethical guidelines for working with AI.</p>
+<a class="ref-stack-doi" href="https://theopinionpages.com/2026/04/ethical-guidelines-for-ai/" rel="noopener noreferrer" target="_blank">theopinionpages.com ↗</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 
-<!-- ── The Open Question ─────────────────────────────────────────────── -->
 <section class="study-section" id="study">
-  <div class="container">
-    <p class="section-label">The open question</p>
-    <h2 class="section-title">We built the tool.<br>Now we want to test it.</h2>
-    <p class="section-sub">
-      Early research shows a consistent signal: passive AI use correlates with cognitive decline.
-      But all of that research measures outcomes <em>after</em> the fact — surveys, post-hoc scores, theoretical models.
-      Nobody has tested whether real-time awareness feedback actually changes how people engage with AI
-      <em>while it's happening</em>. We want to be the ones who find out — honestly, rigorously, in public.
-      And if the answer is no, the world deserves to know that too.
-    </p>
-
-    <div class="study-gap">
-      <p class="study-gap-label">The gap in the current science</p>
-      <p>"What's missing is a tool that observes how people actually engage with AI while the conversation is happening. Today there is no real-time feedback about how someone is interacting with AI." — Hugonomy advisor pitch, UIUC EIR, March 2026</p>
-    </div>
-
-    <div class="study-hypothesis">
-      <p class="study-hypothesis-label">The hypothesis</p>
-      <h3>If you can see your own thinking engagement in real time — does it change how you think?</h3>
-      <p>We believe the answer is yes. Real-time awareness of passive acceptance should interrupt the drift before it becomes a habit. But belief isn't science. We want to measure it.</p>
-    </div>
-
-    <a href="https://youtu.be/uxwuIazVryw?si=ux_K1OH48KqRxkx3"
-       target="_blank" rel="noopener noreferrer"
-       class="video-image-link video-image-link--study"
-       aria-label="Watch the research wedge explainer on YouTube">
-      <img src="assets/images/research-wedge-study.jpg"
-           alt="Study design: 2-week randomized pilot testing whether real-time cognitive awareness changes AI engagement behavior"
-           class="study-visual">
-    </a>
-    <p class="video-link-note">
-      <a href="https://youtu.be/uxwuIazVryw?si=ux_K1OH48KqRxkx3" target="_blank" rel="noopener noreferrer">Watch the explainer on YouTube &#x2197;</a>
-    </p>
-
-    <div class="study-design-grid">
-      <div class="study-design-card">
-        <h4>Study Design</h4>
-        <p><strong>2-week randomized pilot.</strong> Treatment group sees live Vibe<span class="vibe-ai">AI</span> FoldSpace cognitive feedback during AI conversations. Control group uses the same AI tools with no engagement feedback shown. Pre/post behavioral mapping.</p>
-      </div>
-      <div class="study-design-card">
-        <h4>Participants</h4>
-        <p><strong>n ≈ 50 students.</strong> Target: university cohort using AI tools for coursework. Mixed AI usage frequency. Diverse academic backgrounds. Minimal risk — all data stays on device, local-first architecture.</p>
-      </div>
-      <div class="study-design-card">
-        <h4>What We Measure</h4>
-        <p><strong>Behavioral:</strong> active vs. passive engagement ratio, session persistence, message depth, reflection frequency.<br><br><strong>Self-reported:</strong> pre/post survey on AI overreliance, mindfulness, and <a class='glossary-inline' href='/about#metacognition'>metacognition</a> — your awareness of your own thinking as it happens.</p>
-      </div>
-      <div class="study-design-card">
-        <h4>The Grounded Hypothesis</h4>
-        <p>Users who see a real-time <strong>"Thinking Engagement"</strong> signal will display meaningfully different interaction patterns compared to users without feedback — moving from passive acceptance toward active inquiry.</p>
-      </div>
-    </div>
-
-    <div class="study-honest-note">
-      <p>
-        <strong>We are not claiming this works.</strong> <strong><em>We are claiming it's worth testing</em></strong> — with enough scientific rigor that the result, positive or negative, adds something real to the field.
-        If real-time cognitive awareness doesn't change behavior, that finding matters just as much.
-        The AI era needs honest instruments, not just optimistic ones.
-      </p>
-    </div>
-
-    <div class="study-cta">
-      <h3>If this question matters to you — we want to hear from you.</h3>
-      <p>We're looking for academic partners, researchers, and institutions willing to help design and run a rigorous pilot. IRB-ready. Local-first architecture. Consent-gated from day one.</p>
-      <div class="study-cta-roles">
-        <span class="study-cta-role">University researchers</span>
-        <span class="study-cta-role">Cognitive scientists</span>
-        <span class="study-cta-role">Education technologists</span>
-        <span class="study-cta-role">IRB coordinators</span>
-        <span class="study-cta-role">Curious institutions</span>
-      </div>
-      <a href="https://discord.gg/B8AVMPwrdY" target="_blank" rel="noopener noreferrer" class="btn-primary">Start the conversation on Discord &rarr;</a>
-    </div>
-  </div>
+<div class="container">
+<p class="section-label">Proposed research</p>
+<h2 class="section-title">Does the reminder change what people ask next?</h2>
+<p class="section-sub">We’d like to test FoldSpace with students using AI for coursework. This is a proposal. We don’t have results yet.</p>
+<div class="study-hypothesis"><p class="study-hypothesis-label">What we’d compare</p><h3>How often do students ask a follow-up question?</h3><p>We’d compare students who see the reminder with students who use the same AI tools without it.</p></div>
+<a aria-label="Watch the research wedge explainer on YouTube" class="video-image-link video-image-link--study" href="https://youtu.be/uxwuIazVryw" rel="noopener noreferrer" target="_blank">
+<img alt="Study design: 2-week randomized pilot testing whether real-time cognitive awareness changes AI engagement behavior" class="study-visual" src="/assets/images/research-wedge-study.jpg" loading="lazy" style="aspect-ratio:auto 1408/768"/>
+</a>
+<p class="video-link-note">
+<a href="https://youtu.be/uxwuIazVryw" rel="noopener noreferrer" target="_blank">Watch the explainer on YouTube ↗</a>
+</p>
+<div class="study-design-grid">
+<div class="study-design-card">
+<h4>Study Design</h4>
+<p>A proposed two-week randomized pilot. One group would see the FoldSpace reminder. The comparison group would use the same AI tools without it.</p>
+</div>
+<div class="study-design-card">
+<h4>Participants</h4>
+<p>Approximately 50 university students who use AI for coursework. This is a recruitment target.</p>
+</div>
+<div class="study-design-card">
+<h4>What we’d measure</h4>
+<p>We’d count follow-up questions and ask students how they checked the answers. We’d also ask about <a class="glossary-inline" href="/about#metacognition">metacognition</a> before and after the study.</p>
+</div>
+<div class="study-design-card">
+<h4>What the numbers can tell us</h4>
+<p>A follow-up question tells us someone continued the exchange. We’d need other evidence to know whether they understood the answer.</p>
+</div>
+</div>
+<div class="study-honest-note"><p><strong>More questions aren’t always better.</strong> A student may have checked the answer already. A reminder can also interrupt someone who’s ready to move on.</p></div>
+<div class="study-cta">
+<h3>Interested in helping design the study?</h3>
+<p>We’re looking for academic partners, researchers and institutions to help design and run a rigorous pilot with appropriate oversight and consent.</p>
+<div class="study-cta-roles">
+<span class="study-cta-role">University researchers</span>
+<span class="study-cta-role">Cognitive scientists</span>
+<span class="study-cta-role">Education technologists</span>
+<span class="study-cta-role">IRB coordinators</span>
+<span class="study-cta-role">Potential study sites</span>
+</div>
+<a class="btn-primary" href="https://discord.gg/B8AVMPwrdY" rel="noopener noreferrer" target="_blank">Start the conversation on Discord →</a>
+</div>
+</div>
 </section>
 
-<!-- ── The Product Stack ─────────────────────────────────────────────── -->
 <section class="stack-section" id="stack">
-  <div class="container">
-    <p class="section-label">The stack</p>
-    <div class="stack-intro">
-      <h2 class="section-title">Three products. Three horizons.</h2>
-      <p class="section-sub">
-        What exists now, what comes next, and what stays longer-term —
-        all built around the same rule: notice first, understand second, automate last.
+<div class="container">
+<p class="section-label">The stack</p>
+<div class="stack-intro">
+<h2 class="section-title">What you can use today and what we’re exploring</h2>
+<p class="section-sub">
+        FoldSpace is available now. Lens is in development. Council is a longer-term idea.
       </p>
-    </div>
-    <div class="stack-grid">
-
-      <div class="stack-card stack-card--live">
-        <div>
-          <h3>Vibe<span class="vibe-ai">AI</span> FoldSpace&#x2122;</h3>
-          <p>
-            A real-time awareness HUD for AI conversations. Runs entirely in your browser —
-            no cloud, no accounts, no profiling. Shows your thinking stage (Exploring, Evaluating,
-            Refining, Passive Mode) as it shifts. Activates the Thinking Mirror when you accept
-            an AI response too quickly.
+</div>
+<div class="stack-grid">
+<div class="stack-card stack-card--live">
+<div>
+<h3>Vibe<span class="vibe-ai">AI</span> FoldSpace™</h3>
+<p>FoldSpace runs in your browser. A short reply can bring up a question in Thinking Mirror beside your chat.</p>
+<p class="stack-sub">Chrome and Edge · Chat analysis runs in the browser</p>
+<img alt="Visual showing FoldSpace helping a person notice AI drift and stay engaged in the conversation" class="research-visual research-visual--stack" src="/assets/images/research-awareness-layer.jpg" loading="lazy" style="aspect-ratio:auto 1534/704"/>
+</div>
+<span class="stack-badge stack-badge--live">Live now</span>
+</div>
+<div class="stack-card stack-card--next stack-card--logo-right">
+<div>
+<span class="stack-badge stack-badge--next">Next</span>
+<h3>AllMinds Lens™</h3>
+<p>
+            Lens is designed to help you return to a project and find the reasons behind an earlier decision.
           </p>
-          <p class="stack-sub">Chrome &amp; Edge · Local-only · Consent-gated</p>
-          <img src="assets/images/research-awareness-layer.jpg"
-               alt="Visual showing FoldSpace helping a person notice AI drift and stay engaged in the conversation"
-               class="research-visual research-visual--stack">
-        </div>
-        <span class="stack-badge stack-badge--live">Live now</span>
-      </div>
-
-      <div class="stack-card stack-card--next stack-card--logo-right">
-        <div>
-          <span class="stack-badge stack-badge--next">Next</span>
-          <h3>AllMinds Lens&#x2122;</h3>
-          <p>
-            Built for cross-session work. Where FoldSpace helps inside one conversation,
-            Lens is meant to reconnect your thinking across many sessions — with your consent
-            and under your control.
+<p class="stack-sub">In development · Separate from FoldSpace</p>
+</div>
+<img alt="AllMinds Lens" class="stack-product-logo-right stack-product-logo-right--lens" src="/assets/images/logo-allminds-lens.png" loading="lazy" style="aspect-ratio:auto 2816/1536"/>
+</div>
+<div class="stack-card stack-card--logo-right">
+<div>
+<span class="stack-badge stack-badge--horizon">Horizon</span>
+<h3>AllMinds Council™</h3>
+<p>
+            The idea is to let a team review what several AI agents propose and decide which actions to approve.
           </p>
-          <p class="stack-sub">Next active build · Separate codebase from FoldSpace · Different trust model</p>
-        </div>
-        <img src="assets/images/logo-allminds-lens.png" alt="AllMinds Lens" class="stack-product-logo-right stack-product-logo-right--lens">
-      </div>
-
-      <div class="stack-card stack-card--logo-right">
-        <div>
-          <span class="stack-badge stack-badge--horizon">Horizon</span>
-          <h3>AllMinds Council&#x2122;</h3>
-          <p>
-            A longer-term concept for coordinated multi-agent work with explicit rules,
-            human review, and human sign-off before action. Directional, not a shipping product.
-          </p>
-          <p class="stack-sub">Long-term · Multi-agent work · Explicit rules · Human sign-off</p>
-        </div>
-        <img src="assets/images/logo-allminds-council.jpg" alt="AllMinds Council" class="stack-product-logo-right stack-product-logo-right--council">
-      </div>
-
-    </div>
-  </div>
+<p class="stack-sub">Concept · Human approval before action</p>
+</div>
+<img alt="AllMinds Council" class="stack-product-logo-right stack-product-logo-right--council" src="/assets/images/logo-allminds-council.jpg" loading="lazy" style="aspect-ratio:auto 1024/1024"/>
+</div>
+</div>
+</div>
 </section>
 
-<!-- ── The Doctrine ──────────────────────────────────────────────────── -->
 <section class="doctrine-section">
-  <div class="container">
-    <p class="section-label">Architecture</p>
-    <h2 class="section-title">Three problems. Three responses.</h2>
-    <p class="section-sub">
-      As AI use expands, we see three human problems that need different kinds of tools.
-      The Hugonomy roadmap is our attempt to respond to them step by step.
+<div class="container">
+<p class="section-label">Architecture</p>
+<h2 class="section-title">What should people decide for themselves?</h2>
+<p class="section-sub">
+      A person drafting a résumé and a team reviewing an AI agent’s plan face different choices.
     </p>
-    <div class="doctrine-grid">
-      <div class="doctrine-card">
-        <p class="layer-num">&#x1F9E0; Layer 1 — Cognitive Erosion</p>
-        <h4>AI performs the reasoning. Humans stop practicing it.</h4>
-        <p>
-          The pain in one line: your thinking has no mirror. Vibe<span class="vibe-ai">AI</span> FoldSpace is the answer —
-          a real-time signal that shows whether you're engaging or accepting.
+<div class="doctrine-grid">
+<div class="doctrine-card">
+<p class="layer-num">🧠 Checking an answer</p>
+<h3>Which claims should I double-check?</h3>
+<p>FoldSpace can flag a quick reply. You decide whether to check a claim, ask another question or move on.</p>
+</div>
+<div class="doctrine-card">
+<p class="layer-num">🔗 Picking up a project</p>
+<h3>Why did we choose this option?</h3>
+<p>
+          A final draft rarely explains which alternatives you rejected. The aim for Lens is to help you find that earlier reasoning.
         </p>
-      </div>
-      <div class="doctrine-card">
-        <p class="layer-num">&#x1F517; Layer 2 — Cognitive Fragmentation</p>
-        <h4>No continuity across sessions. Your thinking resets every time.</h4>
-        <p>
-          Every AI conversation starts cold. AllMinds Lens is meant to reconnect your work
-          across sessions — with your consent and under your control.
+</div>
+<div class="doctrine-card">
+<p class="layer-num">🏛 Approving an action</p>
+<h3>Who can approve or stop the next step?</h3>
+<p>
+          An agent might draft an email. A person should decide whether it goes out and who receives it. That’s the kind of decision we have in mind for Council.
         </p>
-      </div>
-      <div class="doctrine-card">
-        <p class="layer-num">&#x1F3DB; Layer 3 — Governance Vacuum</p>
-        <h4>No structure for AI-assisted decisions. No accountability.</h4>
-        <p>
-          Teams are starting to let agents act before they have clear oversight.
-          AllMinds Council is the long-term answer — review before execution, human sign-off before action.
-        </p>
-      </div>
-    </div>
-  </div>
+</div>
+</div>
+</div>
 </section>
 
-<!-- ── Why This Matters Now ───────────────────────────────────────────── -->
 <section class="why-matters-section">
-  <div class="container">
-    <p class="section-label">Why now</p>
-    <h2 class="section-title">The window is narrow.</h2>
-    <p class="section-sub">
-      The habits people build around AI now will shape how they think with it later.
-      We want better defaults before passive use becomes normal.
+<div class="container">
+<p class="section-label">Why now</p>
+<h2 class="section-title">What can we learn from the evidence?</h2>
+<p class="section-sub">
+      A survey can reveal a pattern. An experiment can test a change. Guidance can help teams decide who reviews the work.
     </p>
-    <div class="why-matters-grid">
-      <div class="why-matters-card">
-        <span class="why-matters-stat">666</span>
-        <p>Participants in Gerlich (2025), which found a strong negative correlation (r = &minus;0.75) between cognitive offloading and critical-thinking scores</p>
-      </div>
-      <div class="why-matters-card">
-        <span class="why-matters-stat">2025</span>
-        <p>By 2025, empirical work, theory papers, and mainstream academic commentary were all pointing in the same direction: passive AI use can carry a cognitive cost</p>
-      </div>
-      <div class="why-matters-card">
-        <span class="why-matters-stat">$68.2B</span>
-        <p>Projected enterprise AI governance &amp; compliance market by 2035 (Market.us, 2025; CAGR 39%) &mdash; oversight is becoming a real business problem, not a niche concern</p>
-      </div>
-    </div>
-  </div>
+<div class="why-matters-grid">
+<div class="why-matters-card">
+<span class="why-matters-stat">Survey</span>
+<p>Gerlich studied the relationship between AI use, cognitive offloading and critical thinking. An association can have more than one explanation.</p>
+</div>
+<div class="why-matters-card">
+<span class="why-matters-stat">Experiment</span>
+<p>Ren tested reflection prompts during academic tasks. A change on those tasks may not last or transfer to other work.</p>
+</div>
+<div class="why-matters-card">
+<span class="why-matters-stat">Oversight</span>
+<p>The NIST Generative AI Profile calls for clear review responsibilities. Who checks an answer before it informs a decision?</p>
+</div>
+</div><p class="related"><a href="/foldspace#research">Explore the studies and guidance →</a></p>
+</div>
 </section>
 
-<!-- ── Design Principles ─────────────────────────────────────────────── -->
 <section class="principle-section">
-  <div class="container">
-    <p class="section-label">Design principles</p>
-    <h2 class="section-title">What we will never build.</h2>
-    <p class="section-sub">
-      Constraints are a form of architecture. These are ours.
+<div class="container">
+<p class="section-label">Design principles</p>
+<h2 class="section-title">How people stay in control</h2>
+<p class="section-sub">
+      These principles guide the design of FoldSpace and our plans for Lens and Council.
     </p>
-    <ul class="principle-list">
-      <li><span class="p-icon">&#x1F6AB;</span> No execution without deliberation. Agents wait until governance clears and a human ratifies.</li>
-      <li><span class="p-icon">&#x1F6AB;</span> No profiling without consent. Every data surface is opt-in, user-owned, user-deletable.</li>
-      <li><span class="p-icon">&#x1F6AB;</span> No cloud processing in FoldSpace. Local-only is a hard constraint, not a feature.</li>
-      <li><span class="p-icon">&#x1F6AB;</span> No autonomous action in the Council layer. The human is always the final authority.</li>
-      <li><span class="p-icon">&#x2705;</span> Observe → Understand → Govern → Execute. Always in that order.</li>
-    </ul>
-  </div>
+<ul class="principle-list">
+<li><span class="p-icon">✓</span> Let people dismiss a reminder or pause it when it gets in the way.</li>
+<li><span class="p-icon">✓</span> Keep FoldSpace’s chat analysis in the browser.</li>
+<li><span class="p-icon">✓</span> Explain what a tool saves and how to delete it.</li>
+<li><span class="p-icon">✓</span> Ask for permission before carrying information from one conversation into another.</li>
+<li><span class="p-icon">✓</span> Give a person the final decision before Council acts on a proposal.</li>
+</ul>
+</div>
 </section>
 
-<!-- ── Strategic Roadmap ─────────────────────────────────────────────── -->
 <section class="roadmap-section" id="roadmap">
-  <div class="container">
-    <p class="section-label">Roadmap</p>
-    <h2 class="section-title">Now, next, and long-term.</h2>
-    <p class="section-sub">
-      What exists today, what comes next, and what stays directional for now.
+<div class="container">
+<p class="section-label">Roadmap</p>
+<h2 class="section-title">Now, next, and long-term.</h2>
+<p class="section-sub">
+      These are the questions guiding our work.
     </p>
-    <div class="roadmap-grid">
-      <div class="roadmap-card roadmap-card--active">
-        <p class="range-label">Range 1 — Now</p>
-        <h4>Sentinel</h4>
-        <p>Individual awareness tool. Prove that real-time feedback helps people use AI more intentionally. Vibe<span class="vibe-ai">AI</span> FoldSpace is the proof point.</p>
-      </div>
-      <div class="roadmap-card">
-        <p class="range-label">Range 2 — Next</p>
-        <h4>Legislator</h4>
-        <p>Rules and review for human-AI work. Define what agents may do, what needs approval, and what always stays human.</p>
-      </div>
-      <div class="roadmap-card">
-        <p class="range-label">Range 3 — Endgame</p>
-        <h4>Sovereign Mind</h4>
-        <p>Long-term idea: carry your context and decision history across tools without handing control of your thinking over to the tools themselves.</p>
-      </div>
-    </div>
-  </div>
+<div class="roadmap-grid">
+<div class="roadmap-card roadmap-card--active">
+<p class="range-label">Now</p>
+<h3>Test FoldSpace</h3>
+<p>Study whether feedback beside an AI chat changes how people follow up. FoldSpace is our first tool for exploring that question.</p>
+</div>
+<div class="roadmap-card">
+<p class="range-label">Next</p>
+<h3>Decide who approves an action</h3>
+<p>Which actions can people delegate to AI, and which should always need a person’s approval?</p>
+</div>
+<div class="roadmap-card">
+<p class="range-label">Longer term</p>
+<h3>Keep decisions understandable across tools</h3>
+<p>Can you find the reasons behind a decision when the work spans several tools and conversations?</p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- ── Footer CTA ────────────────────────────────────────────────────── -->
 <section class="footer-cta">
-  <div class="container">
-    <img src="assets/images/logo-vibeai-foldspace.png" alt="VibeAI FoldSpace by Hugonomy Systems" class="footer-cta-logo">
-    <h2>Start with FoldSpace.</h2>
-    <p>Vibe<span class="vibe-ai">AI</span> FoldSpace is live. Free. No account. Start building awareness today.</p>
-    <div class="cta-group">
-      <a href="https://chromewebstore.google.com/detail/lkmfjgaahnmlncgaeocfgiohjiodiohi"
-         target="_blank" rel="noopener noreferrer" class="btn-primary">Add to Chrome</a>
-      <a href="https://microsoftedge.microsoft.com/addons/detail/kbdhbghaidmildhhbodkppnnhklmddfh"
-         target="_blank" rel="noopener noreferrer" class="btn-secondary">Add to Edge</a>
-    </div>
-  </div>
+<div class="container">
+<img alt="VibeAI FoldSpace by Hugonomy Systems" class="footer-cta-logo" src="/assets/images/logo-vibeai-foldspace.png" loading="lazy" style="aspect-ratio:auto 900/459"/>
+<h2>Start with FoldSpace.</h2>
+<p>Vibe<span class="vibe-ai">AI</span> FoldSpace is free to use in Chrome and Edge.</p>
+<div class="cta-group">
+<a class="btn-primary" href="https://chromewebstore.google.com/detail/lkmfjgaahnmlncgaeocfgiohjiodiohi" rel="noopener noreferrer" target="_blank">Add to Chrome</a>
+<a class="btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/kbdhbghaidmildhhbodkppnnhklmddfh" rel="noopener noreferrer" target="_blank">Add to Edge</a>
+</div>
+</div>
 </section>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a class='nav-logo footer-logo' href='/'>
-        <img src="assets/icons/icon128.png" alt="Hugonomy Systems" class="footer-logo-img">
-        <span class="footer-logo-text">Hugonomy Systems&#x2122;</span>
-      </a>
-      <p class="footer-brand-desc">
-        Joseph D. Tingling MD/PhD &mdash; Founder<br>
+</main><footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<a aria-label="Hugonomy Systems homepage" class="nav-logo footer-logo" href="/foldspace">
+<img alt="Hugonomy Systems" class="footer-logo-img" src="/assets/icons/icon128.png" loading="eager" style="aspect-ratio:auto 128/128"/>
+<span class="footer-logo-text">Hugonomy Systems™</span>
+</a>
+<p class="footer-brand-desc">
+        Joseph D. Tingling MD/PhD — Founder<br/>
         Champaign-Urbana, Illinois, USA
       </p>
-    </div>
-    <nav aria-label="Footer navigation">
-      <div class="footer-links">
-        <a href='/'>Home</a>
-        <a href='/vision'>Vision</a>
-        <a href='/about'>About</a>
-        <a href='/news'>News &amp; Media</a>
-        <a href='/privacy'>Privacy</a>
-        <a href="mailto:joseph@hugonomy.com">Contact</a>
-      </div>
-    </nav>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; 2026 Hugonomy Systems&#x2122;. All rights reserved.</p>
-    <p>
-      <a href="https://discord.gg/B8AVMPwrdY" target="_blank" rel="noopener noreferrer" class="footer-social-link">Discord</a>
-      <a href="https://glyphweaveralpha.substack.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Substack</a>
-      <a href="https://www.youtube.com/@HugonomySystems" target="_blank" rel="noopener noreferrer" class="footer-social-link">YouTube</a>
-      <a href="https://www.linkedin.com/company/hugonomy-systems/" target="_blank" rel="noopener noreferrer" class="footer-social-link">LinkedIn</a>
-      <a href="https://www.reddit.com/r/AICognitiveWatch/" target="_blank" rel="noopener noreferrer" class="footer-social-link footer-social-link--last">Reddit</a>
-    </p>
-  </div>
-<p class="legacy-analytics"><button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics choices</button> · <a href="/website-notices.html#website-analytics">Website privacy notice</a></p>
+</div>
+<nav aria-label="Footer navigation">
+<div class="footer-links">
+<a href="/">Home</a>
+<a href="/foldspace">Systems</a>
+<a href="/business/">Business</a>
+<span aria-current="page" class="current-section">Vision<small>Current page</small></span>
+<a href="/about">About</a>
+<a href="/news">News &amp; Media</a>
+<a aria-label="FoldSpace extension privacy policy" href="/privacy">Privacy</a>
+<a href="/foldspace#contact">Contact</a>
+<a href="mailto:joseph@hugonomy.com">Email Joseph</a>
+</div>
+</nav>
+</div>
+<div id="hugonomy-radio" role="region" data-radio aria-label="Hugonomy Radio" hidden></div>
+<div class="footer-bottom">
+<div class="review-notices">
+<p>© 2026 Joseph D. Tingling. All rights reserved where applicable.</p>
+<p>Hugonomy Systems™ and VibeAI FoldSpace™ are Hugonomy brands. Other names and marks belong to their respective owners. No affiliation, sponsorship or endorsement is implied.</p>
+<a href="/website-notices">Website notices &amp; privacy</a>
+</div>
+<p>
+<a class="footer-social-link" href="https://discord.gg/B8AVMPwrdY" rel="noopener noreferrer" target="_blank">Discord</a>
+<a class="footer-social-link" href="https://glyphweaveralpha.substack.com/" rel="noopener noreferrer" target="_blank">Substack</a>
+<a class="footer-social-link" href="https://www.youtube.com/@HugonomySystems" rel="noopener noreferrer" target="_blank">YouTube</a>
+<a class="footer-social-link" href="https://www.linkedin.com/company/hugonomy-systems/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+<a class="footer-social-link footer-social-link--last" href="https://www.reddit.com/r/AICognitiveWatch/" rel="noopener noreferrer" target="_blank">Reddit</a>
+</p>
+</div>
+<p class="legacy-analytics"><a aria-label="FoldSpace extension privacy policy" href="/privacy">FoldSpace extension privacy policy</a><span class="notice-dot" aria-hidden="true"> · </span><a href="/website-notices#website-analytics">Website analytics</a> · <button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics choices</button></p>
 </footer>
 
-<script>
-// Respect OS "reduce motion" preference — pause hero orb video
-(function () {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var v = document.querySelector('.vision-orb-video');
-    if (v) { try { v.pause(); v.removeAttribute('autoplay'); } catch (e) {} }
-  }
-})();
-function toggleNav() {
-  var links = document.getElementById('navLinks');
-  var btn = document.getElementById('navHamburger');
-  var open = links.classList.toggle('open');
-  btn.classList.toggle('open', open);
-  btn.setAttribute('aria-expanded', open);
-}
-document.addEventListener('click', function(e) {
-  var nav = document.querySelector('nav');
-  if (!nav.contains(e.target)) {
-    document.getElementById('navLinks').classList.remove('open');
-    var btn = document.getElementById('navHamburger');
-    btn.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  }
-});
 
-// Page section nav — mobile/tablet toggle + scrollspy active-state
-function toggleSectionNav() {
-  var nav = document.getElementById('sectionNav');
-  var btn = document.getElementById('sectionNavToggle');
-  var open = nav.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open);
-}
-document.addEventListener('click', function (e) {
-  var sectionNav = document.getElementById('sectionNav');
-  if (sectionNav && !sectionNav.contains(e.target)) {
-    sectionNav.classList.remove('open');
-    document.getElementById('sectionNavToggle').setAttribute('aria-expanded', 'false');
-  }
-});
-document.querySelectorAll('.section-nav-list a').forEach(function (link) {
-  link.addEventListener('click', function () {
-    var nav = document.getElementById('sectionNav');
-    nav.classList.remove('open');
-    document.getElementById('sectionNavToggle').setAttribute('aria-expanded', 'false');
-  });
-});
-(function () {
-  var links = document.querySelectorAll('.section-nav-list a[data-section]');
-  if (!links.length || !('IntersectionObserver' in window)) return;
-  var linkById = {};
-  links.forEach(function (l) { linkById[l.getAttribute('data-section')] = l; });
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      var link = linkById[entry.target.id];
-      if (!link) return;
-      if (entry.isIntersecting) {
-        links.forEach(function (l) { l.classList.remove('active'); });
-        link.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-110px 0px -75% 0px', threshold: 0 });
-  Object.keys(linkById).forEach(function (id) {
-    var section = document.getElementById(id);
-    if (section) observer.observe(section);
-  });
-})();
-
-// Reference stack — one card open at a time, folder-tab visual.
-(function () {
-  var stack = document.getElementById('refStack');
-  if (!stack) return;
-  var items = stack.querySelectorAll('.ref-stack-item');
-  items.forEach(function (item) {
-    var tab = item.querySelector('.ref-stack-tab');
-    tab.addEventListener('click', function () {
-      var wasOpen = item.classList.contains('ref-stack-item--open');
-      items.forEach(function (other) {
-        other.classList.remove('ref-stack-item--open');
-        other.querySelector('.ref-stack-tab').setAttribute('aria-expanded', 'false');
-      });
-      if (!wasOpen) {
-        item.classList.add('ref-stack-item--open');
-        tab.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-})();
-</script>
+</div></div>
 </body>
 </html>

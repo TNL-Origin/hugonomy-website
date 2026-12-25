@@ -1,1288 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News &amp; Media | Hugonomy Systems</title>
+  <meta name="description" content="Follow FoldSpace releases, read essays and watch Hugonomy videos about thinking and working with AI.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="Joseph D. Tingling MD/PhD">
-  <meta name="theme-color" content="#050816">
-  <title>News &amp; Media — Hugonomy Systems</title>
-  <link rel="stylesheet" href="/website-analytics.css">
-  <script src="/website-analytics.js" defer></script>
-  <meta name="description" content="Milestones, press releases, and media coverage for VibeAI FoldSpace and Hugonomy Systems.">
-  <meta property="og:title" content="News &amp; Media — Hugonomy Systems">
-  <meta property="og:description" content="Launch milestones, founder writing, and press coverage for VibeAI FoldSpace — the cognitive awareness extension for AI conversations.">
-  <meta property="og:image" content="https://hugonomy.com/assets/images/hero-lifestyle-hud.jpg">
-  <meta property="og:url" content="https://hugonomy.com/news.html">
+  <meta name="theme-color" content="#283657">
+  <link rel="canonical" href="https://hugonomy.com/news">
+  <meta property="og:title" content="News &amp; Media | Hugonomy Systems">
+  <meta property="og:description" content="Follow FoldSpace releases, read essays and watch Hugonomy videos about thinking and working with AI.">
+  <meta property="og:image" content="https://hugonomy.com/assets/foldspace/chatgpt-mirror.png">
+  <meta property="og:url" content="https://hugonomy.com/news">
   <meta property="og:site_name" content="Hugonomy Systems">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="News &amp; Media - Hugonomy Systems">
-  <meta name="twitter:description" content="Launch milestones, founder writing, and press coverage for VibeAI FoldSpace - the cognitive awareness extension for AI conversations.">
-  <meta name="twitter:image" content="https://hugonomy.com/assets/images/hero-lifestyle-hud.jpg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="128x128" href="assets/icons/icon128.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <style>
-    .news-hero {
-      padding: 148px 24px 96px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(5,8,22,0.32) 0%, rgba(5,8,22,0.78) 55%, rgba(5,8,22,0.92) 100%);
-    }
-    .news-hero::before {
-      content: '';
-      position: absolute;
-      inset: -2%;
-      background:
-        radial-gradient(circle at 86% 0%, rgba(242,195,95,0.22) 0%, transparent 28%),
-        radial-gradient(circle at 18% 90%, rgba(242,195,95,0.14) 0%, transparent 24%),
-        radial-gradient(circle at 72% 14%, rgba(123,111,255,0.15) 0%, transparent 24%),
-        url('/assets/images/news-awareness-stack-bg.jpg') center 18% / cover no-repeat;
-      opacity: 0.56;
-      transform: scale(1.03);
-      filter: blur(1.2px);
-      pointer-events: none;
-    }
-    .news-hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 70% 40% at 50% 0%, rgba(79,172,254,0.09) 0%, transparent 70%),
-        linear-gradient(180deg, rgba(5,8,22,0.24) 0%, rgba(5,8,22,0.54) 38%, rgba(5,8,22,0.9) 100%);
-      pointer-events: none;
-    }
-    .news-hero .container { position: relative; z-index: 1; }
-
-    /* ── Social Feed Section (TikTok, YouTube, etc.) ──────────────────── */
-    .social-feed-section { padding: 64px 0 32px; }
-    .social-feed-section .container { max-width: 1140px; }
-    .social-feed-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 32px;
-    }
-    @media (max-width: 980px) {
-      .social-feed-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    }
-    @media (max-width: 640px) {
-      .social-feed-grid { grid-template-columns: 1fr; }
-    }
-    .social-feed-card {
-      display: flex; align-items: flex-start; gap: 16px;
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 14px; padding: 22px 24px;
-      text-decoration: none; color: inherit;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-    .social-feed-card:hover {
-      border-color: rgba(108,166,255,0.35);
-      transform: translateY(-2px);
-    }
-    .social-feed-card-glyph {
-      font-size: 1.6rem;
-      width: 44px; height: 44px; flex-shrink: 0;
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(108,166,255,0.08);
-      color: var(--brand-blue);
-    }
-    .social-feed-card-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .social-feed-card-platform {
-      font-size: 0.72rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--text-muted);
-    }
-    .social-feed-card-handle {
-      font-size: 1.05rem; font-weight: 700; color: var(--text-primary);
-    }
-    .social-feed-card-desc {
-      font-size: 0.85rem; color: var(--text-secondary);
-      line-height: 1.5; margin: 4px 0 6px;
-    }
-    .social-feed-card-cta {
-      font-size: 0.82rem; font-weight: 600; color: var(--brand-blue);
-    }
-    .social-feed-card--featured {
-      border-color: rgba(242,195,95,0.4);
-      box-shadow: 0 0 0 1px rgba(242,195,95,0.08) inset;
-    }
-    .social-feed-card--featured .social-feed-card-glyph {
-      background: rgba(242,195,95,0.12);
-      color: #f2c35f;
-    }
-    .social-feed-card--featured .social-feed-card-cta {
-      color: #f2c35f;
-    }
-    @media (max-width: 640px) {
-      .social-feed-section { padding: 48px 0 24px; }
-      .social-feed-card { padding: 18px 20px; }
-    }
-
-    .timeline-section { padding: 80px 0; }
-    .timeline { display: grid; gap: 32px; max-width: 860px; margin: 48px auto 0; }
-    .timeline-item {
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 18px; padding: 32px 36px;
-      display: grid; grid-template-columns: minmax(120px, 140px) minmax(0, 1fr); gap: 28px; align-items: start;
-    }
-    .timeline-item--featured { border-color: rgba(79,172,254,0.35); }
-    .timeline-date {
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--text-muted);
-      min-width: 0; padding-top: 4px;
-    }
-    .timeline-date strong { display: block; color: var(--brand-blue); font-size: 0.9rem; letter-spacing: 0; text-transform: none; margin-bottom: 2px; }
-    .timeline-content h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
-    .timeline-content p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin-bottom: 12px; }
-    .timeline-content p:last-child { margin-bottom: 0; }
-    .timeline-content a {
-      color: var(--brand-blue);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(108,166,255,0.35);
-    }
-    .timeline-content a:hover { border-bottom-color: rgba(108,166,255,0.7); }
-    .timeline-content a:visited { color: var(--brand-blue); }
-    .timeline-content p,
-    .timeline-content blockquote,
-    .timeline-content blockquote cite { overflow-wrap: anywhere; }
-    .timeline-content blockquote {
-      border-left: 3px solid var(--brand-blue); padding-left: 16px;
-      margin: 16px 0; font-style: italic; color: var(--text-primary);
-      font-size: 0.97rem; line-height: 1.65;
-    }
-    .timeline-content blockquote cite { display: block; margin-top: 8px; font-size: 0.8rem; color: var(--text-muted); font-style: normal; }
-    .timeline-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 20px; margin-bottom: 10px;
-    }
-    .timeline-badge--launch { background: rgba(79,172,254,0.1); color: var(--brand-blue); border: 1px solid rgba(79,172,254,0.25); }
-    .timeline-badge--approval { background: rgba(34,197,94,0.1); color: #4ade80; border: 1px solid rgba(34,197,94,0.2); }
-    .timeline-badge--milestone { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
-    .timeline-badge--press { background: rgba(142,68,173,0.1); color: #c77dff; border: 1px solid rgba(142,68,173,0.25); }
-    /* v2.22 pre-release preview treatment (2026-05-21) — emphasized
-       border + subtle glow distinguishes the upcoming-release card from
-       past timeline entries. Video container has tight rounded edges + own
-       border. Closing tagline gets a separator line above + center align. */
-    .timeline-item--preview {
-      border-color: rgba(79,172,254,0.55);
-      box-shadow: 0 0 32px rgba(79,172,254,0.10);
-    }
-    .preview-video-wrap {
-      margin: 14px 0 18px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--brand-border);
-      background: rgba(0,0,0,0.4);
-    }
-    .preview-video-wrap video {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-    }
-    .preview-tagline {
-      margin-top: 18px !important;
-      padding-top: 14px;
-      border-top: 1px solid var(--brand-border);
-      text-align: center;
-      font-size: 0.92rem !important;
-      color: var(--text-primary) !important;
-    }
-    /* v2.22 preview rotating phrase — same visual as homepage scene-em
-       (amber accent for user-voice rotation). Standalone JS at end of
-       file drives the swap. */
-    .v22-rotating-phrase {
-      color: #f0c040;
-      font-style: italic;
-      font-weight: 600;
-      transition: opacity 0.3s ease-in-out;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .v22-rotating-phrase { transition: none; }
-    }
-    @media (max-width: 760px) {
-      .timeline-item { grid-template-columns: 1fr; gap: 12px; padding: 24px; }
-      .timeline-date { padding-top: 0; }
-    }
-    .milestone-image-section { padding: 60px 0 0; text-align: center; }
-    .milestone-img { max-width: 780px; width: 100%; border-radius: 20px; border: 1px solid var(--brand-border); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
-    @keyframes flagWave {
-      0%   { transform: skewX(0deg) scaleX(1); }
-      20%  { transform: skewX(-1.2deg) scaleX(0.995); }
-      40%  { transform: skewX(1.5deg) scaleX(1.004); }
-      60%  { transform: skewX(-0.8deg) scaleX(0.997); }
-      80%  { transform: skewX(1deg) scaleX(1.002); }
-      100% { transform: skewX(0deg) scaleX(1); }
-    }
-    .milestone-img-link { display: inline-block; }
-    .milestone-img { animation: flagWave 4s ease-in-out infinite; transform-origin: left center; will-change: transform; }
-    .milestone-img-link:hover .milestone-img { box-shadow: 0 24px 70px rgba(108,166,255,0.2); border-color: rgba(108,166,255,0.35); }
-    .milestone-caption { margin-top: 16px; font-size: 0.82rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
-    .milestone-caption-link { color: var(--brand-blue); text-decoration: none; font-weight: 700; }
-    .milestone-caption-link:hover { text-decoration: underline; }
-    .press-section { background: var(--brand-mid); padding: 80px 0; }
-    .press-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 48px; }
-    .press-card {
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 14px; padding: 28px; text-decoration: none; color: inherit;
-      transition: border-color 0.2s;
-    }
-    .press-card:hover { border-color: rgba(79,172,254,0.35); }
-    .press-card .platform { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
-    .press-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
-    .press-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.55; }
-    .press-release-card { max-width: 800px; margin: 48px auto 0; background: var(--brand-card); border: 1px solid var(--brand-border); border-radius: 18px; padding: 40px; }
-    .press-release-date { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
-    .press-release-body { color: var(--text-secondary); font-size: 0.97rem; line-height: 1.75; margin-bottom: 16px; }
-    .press-release-body--last { margin-bottom: 24px; }
-    .press-release-quote { border-left: 3px solid var(--brand-blue); padding-left: 20px; margin: 24px 0; font-style: italic; color: var(--text-primary); font-size: 1rem; line-height: 1.7; }
-    .press-release-cite { display: block; margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); font-style: normal; }
-    .press-release-contact { margin-top: 28px; font-size: 0.82rem; color: var(--text-muted); }
-    .press-release-contact a { color: var(--brand-blue); }
-    .follow-section { padding: 80px 0; }
-    .featured-writing-section { padding: 80px 0; background: var(--bg-soft); }
-    /* Compact commentary-note variant — smaller than the featured "Founder
-       commentary" block above (which uses h2.section-title and a 40px-pad
-       card). This is a side-note voice: tighter padding, smaller type,
-       narrower card, lower section padding. Added 2026-05-20 for the
-       Gemini Omni I/O 2026 note. */
-    .commentary-note-section { padding: 56px 0; }
-    .commentary-note-label { font-size: 0.7rem; }
-    .commentary-note-title {
-      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-      text-align: center;
-      margin-bottom: 8px;
-      color: var(--text-primary);
-    }
-    .commentary-note-card {
-      max-width: 680px; margin: 28px auto 0;
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 14px; padding: 28px 30px;
-    }
-    .commentary-note-image {
-      display: block;
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 22px;
-      border: 1px solid var(--brand-border);
-    }
-    /* Modifier for full infographic images where the top + bottom carry
-       information (titles, brand strips, key labels) that cover-cropping
-       would eat. Use this on any image where the whole frame matters.
-       Added 2026-06-22 for the Mythos NSA commentary infographic. */
-    .commentary-note-image--full {
-      max-height: none;
-      height: auto;
-      object-fit: contain;
-    }
-    .commentary-note-body {
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-      line-height: 1.65;
-      margin-bottom: 14px;
-    }
-    .commentary-note-body--prompt {
-      margin-top: 8px;
-      padding: 14px 16px;
-      background: rgba(108,166,255,0.06);
-      border-left: 3px solid var(--brand-blue);
-      border-radius: 0 8px 8px 0;
-      color: var(--text-primary);
-    }
-    .commentary-note-footer {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--brand-border);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-    .commentary-note-footer a { color: var(--brand-blue); }
-    @media (max-width: 560px) {
-      .commentary-note-section { padding: 40px 0; }
-      .commentary-note-card { padding: 22px 18px; border-radius: 12px; margin-top: 20px; }
-      .commentary-note-image { max-height: 200px; margin-bottom: 16px; }
-      .commentary-note-image--full { max-height: none; }
-      .commentary-note-body { font-size: 0.86rem; }
-    }
-    .featured-article-card {
-      display: block; max-width: 720px; margin: 48px auto 0;
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 20px; padding: 44px 48px;
-      text-decoration: none; color: inherit;
-      transition: border-color 0.25s, box-shadow 0.25s;
-    }
-    .featured-article-card:hover { border-color: rgba(79,172,254,0.45); box-shadow: 0 0 32px rgba(79,172,254,0.08); }
-    .featured-article-meta { display: flex; gap: 16px; align-items: baseline; margin-bottom: 20px; flex-wrap: wrap; }
-    .featured-article-source { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
-    .featured-article-date { font-size: 0.78rem; color: var(--text-muted); }
-    .featured-article-title { font-size: 1.7rem; font-weight: 800; line-height: 1.2; color: var(--text-primary); margin-bottom: 10px; }
-    .featured-article-sub { font-size: 1rem; color: var(--text-secondary); margin-bottom: 28px; }
-    .featured-article-cta { font-size: 0.88rem; font-weight: 700; color: var(--brand-blue); letter-spacing: 0.03em; }
-    .featured-article-card--second { margin-top: 20px; }
-    .featured-article-card--hero { display: flex; gap: 36px; align-items: center; padding: 0; overflow: hidden; }
-    .featured-article-img { width: 260px; min-width: 260px; height: 220px; object-fit: cover; object-position: center 72%; border-radius: 20px 0 0 20px; }
-    .featured-article-body { padding: 36px 40px 36px 0; flex: 1; }
-    @media (max-width: 640px) {
-      .featured-article-card--hero { flex-direction: column; }
-      .featured-article-img { width: 100%; min-width: unset; height: 200px; border-radius: 20px 20px 0 0; }
-      .featured-article-body { padding: 24px; }
-    }
-    @media (max-width: 640px) {
-      .featured-article-card { padding: 28px 24px; }
-      .featured-article-title { font-size: 1.3rem; }
-    }
-      .press-release-citations a{opacity:1;color:#94c2ff}
-  </style>
-  <link rel="canonical" href="https://hugonomy.com/news.html">
+  <meta name="twitter:title" content="News &amp; Media | Hugonomy Systems">
+  <meta name="twitter:description" content="Follow FoldSpace releases, read essays and watch Hugonomy videos about thinking and working with AI.">
+  <meta name="twitter:image" content="https://hugonomy.com/assets/foldspace/chatgpt-mirror.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/systems.css">
+  <link rel="stylesheet" href="/assets/css/systems-news.css">
+  <link rel="stylesheet" href="/assets/css/systems-layout.css">
+  <link rel="stylesheet" href="/website-analytics.css">
+  <script defer src="/website-analytics.js"></script>
+  <script defer src="/hugonomy-radio.js"></script>
+  <script defer src="/assets/js/systems.js"></script>
 </head>
-<body>
-
-<nav aria-label="Site navigation">
-  <div class="nav-inner">
-    <a class='nav-logo' href='/'>
-      <img src="assets/icons/icon128.png" alt="VibeAI FoldSpace icon">
-      <span class="nav-logo-text">Hugonomy Systems</span>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href='/'>Home</a>
-      <a href='/vision'>Vision</a>
-      <a href='/about'>About</a>
-      <a class='nav-active' href='/news'>News &amp; Media</a>
-      <a href='/shape'>Shape</a>
-      <a href='/privacy'>Privacy</a>
-      <a class='btn-nav' href='/#install-actions'>Install Free</a>
-    </div>
-    <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false" onclick="toggleNav()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<!-- ── Page section nav (in-page jump nav) ─────────────────────────────── -->
-<nav class="section-nav" id="sectionNav" aria-label="Page sections">
-  <button type="button" class="section-nav-toggle" id="sectionNavToggle" aria-expanded="false" aria-controls="sectionNavList" onclick="toggleSectionNav()">
-    <span class="section-nav-toggle-icon" aria-hidden="true">&#9776;</span>
-    <span>Sections</span>
-  </button>
-  <ul class="section-nav-list" id="sectionNavList">
-    <li><a href="#social" data-section="social"><span class="section-nav-dot" aria-hidden="true"></span>Social Feed</a></li>
-    <li><a href="#timeline" data-section="timeline"><span class="section-nav-dot" aria-hidden="true"></span>Timeline</a></li>
-    <li><a href="#press" data-section="press"><span class="section-nav-dot" aria-hidden="true"></span>Press</a></li>
-    <li><a href="#follow" data-section="follow"><span class="section-nav-dot" aria-hidden="true"></span>Follow</a></li>
-  </ul>
-</nav>
-
-<header class="news-hero">
-  <div class="container">
-    <div class="page-brand-strip">
-      <img src="assets/images/logo-vibeai-foldspace.png" alt="VibeAI FoldSpace by Hugonomy Systems" class="page-brand-logo">
-    </div>
-    <p class="section-label">News &amp; Media</p>
-    <h1 class="section-title page-hero-title">
-      Built in public.<br>
-      <span class="gradient-text">Every milestone logged.</span>
-    </h1>
-    <p class="page-hero-sub">
-      From a studio in Urbana, Illinois — to the Chrome and Edge stores, and beyond.
-    </p>
-  </div>
-</header>
-
-<!-- ── Social Feed (TikTok + YouTube) ────────────────────────────────── -->
-<section class="social-feed-section" id="social">
-  <div class="container">
-    <p class="section-label">Watch &middot; Follow</p>
-    <h2 class="section-title">Built in public, across formats.</h2>
-    <p class="section-sub">
-      Short-form cuts on TikTok &middot; longer explainers on YouTube.
-      The build process, in your feed.
-    </p>
-
-    <div class="social-feed-grid">
-      <!-- ── FEATURED TOP PICKS ──────────────────────────────────────── -->
-      <!-- Update weekly: swap the href + (optional) description. The card
-           styling is automatic — just replace the URL with your new pick. -->
-      <a href="https://www.tiktok.com/@jaydawg788/video/7659479551046667550"
-         target="_blank" rel="noopener noreferrer"
-         class="social-feed-card social-feed-card--featured">
-        <div class="social-feed-card-glyph">&#9733;</div>
-        <div class="social-feed-card-body">
-          <div class="social-feed-card-platform">TikTok &middot; Top pick</div>
-          <div class="social-feed-card-handle">Watch the current top cut</div>
-          <div class="social-feed-card-desc">Highest-performing TikTok this week. Short-form, ~15 seconds.</div>
-          <div class="social-feed-card-cta">Watch &rarr;</div>
-        </div>
-      </a>
-
-      <a href="https://www.youtube.com/watch?v=RyRdj81ratI"
-         target="_blank" rel="noopener noreferrer"
-         class="social-feed-card social-feed-card--featured">
-        <div class="social-feed-card-glyph">&#9733;</div>
-        <div class="social-feed-card-body">
-          <div class="social-feed-card-platform">YouTube &middot; Top pick</div>
-          <div class="social-feed-card-handle">Watch the current featured video</div>
-          <div class="social-feed-card-desc">Featured YouTube explainer this week. Longer-form walkthrough.</div>
-          <div class="social-feed-card-cta">Watch &rarr;</div>
-        </div>
-      </a>
-
-      <!-- ── PROFILE CARDS ──────────────────────────────────────────── -->
-      <a href="https://www.tiktok.com/@jaydawg788"
-         target="_blank" rel="noopener noreferrer"
-         class="social-feed-card">
-        <div class="social-feed-card-glyph">&#9654;</div>
-        <div class="social-feed-card-body">
-          <div class="social-feed-card-platform">TikTok</div>
-          <div class="social-feed-card-handle">@jaydawg788</div>
-          <div class="social-feed-card-desc">Short-form cuts from the build process. Generated with Gemini, posted weekly.</div>
-          <div class="social-feed-card-cta">Watch the profile &rarr;</div>
-        </div>
-      </a>
-
-      <a href="https://www.youtube.com/@HugonomySystems"
-         target="_blank" rel="noopener noreferrer"
-         class="social-feed-card">
-        <div class="social-feed-card-glyph">&#9654;</div>
-        <div class="social-feed-card-body">
-          <div class="social-feed-card-platform">YouTube</div>
-          <div class="social-feed-card-handle">@HugonomySystems</div>
-          <div class="social-feed-card-desc">Longer-form explainers, product walkthroughs, and the philosophy behind the build.</div>
-          <div class="social-feed-card-cta">Subscribe &rarr;</div>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ── Timeline ──────────────────────────────────────────────────────── -->
-<section class="timeline-section" id="timeline">
-  <div class="container">
-    <p class="section-label">Timeline</p>
-    <h2 class="section-title">The story so far.</h2>
-
-    <div class="timeline">
-
-      <!-- v2.22 LIVE on BOTH stores. CWS approved 2026-06-09 (overnight,
-           well under the 1-3 day estimate). Edge Add-ons approved 2026-06-18
-           per Microsoft confirmation email. Badge stays --approval (green, live). -->
-      <div class="timeline-item timeline-item--featured">
-        <div class="timeline-date">
-          <strong>June 18, 2026</strong>
-          Live on both stores
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--approval">Approved &middot; Chrome &amp; Edge</div>
-          <h3>v2.22 is live on Chrome Web Store and Microsoft Edge Add-ons.</h3>
-          <p>
-            VibeAI FoldSpace v2.22.0 was approved by Google overnight on June 9 and by
-            Microsoft on June 18 &mdash; both stores now live. v2.22 brings the new
-            <strong>Hugo Orb&trade;</strong> &mdash; a glass orb that fills with color to
-            mirror your cognitive state in real time &mdash; plus a sharper Passive Mode
-            catch, a "First Catch" onboarding demo, Focus Mode, and configurable Coach
-            Intensity.
-          </p>
-          <p>
-            Chrome and Edge installs of the prior version (v2.20.1) update automatically.
-            New users can install directly from the
-            <a href="https://chromewebstore.google.com/detail/lkmfjgaahnmlncgaeocfgiohjiodiohi" target="_blank" rel="noopener">Chrome Web Store listing</a>
-            or the
-            <a href="https://microsoftedge.microsoft.com/addons/detail/kbdhbghaidmildhhbodkppnnhklmddfh" target="_blank" rel="noopener">Microsoft Edge Add-ons listing</a>.
-          </p>
-        </div>
-      </div>
-
-      <!-- POSITION STATEMENT (added 2026-05-22) — Joseph's formal public
-           position on human-AI cognitive governance. Sits above v2.22 preview
-           because the position is the deeper / more enduring artifact while
-           the v2.22 preview is product news. Full text lives at
-           /vision#position-statement. -->
-      <div class="timeline-item timeline-item--featured">
-        <div class="timeline-date">
-          <strong>May 22, 2026</strong>
-          Statement
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--press">Position statement</div>
-          <h3>Where Hugonomy Stands &mdash; A Position, Not a Conclusion</h3>
-          <p>
-            Joseph published a formal public position on the human-AI cognitive governance question
-            that motivates Hugonomy. Drawing on Hutchins's distributed cognition framework
-            (<em>Cognition in the Wild</em>, 1995), Gerlich's 2025 cognitive offloading research,
-            and Kabashkin's cognitive atrophy paradox, the statement frames human-AI interaction
-            as a coupled system in which the boundary between human and machine reasoning becomes
-            invisible to the user inside the loop.
-          </p>
-          <p>
-            The statement argues for a <em>user-facing reflection layer</em> &mdash; sovereign
-            awareness over one's own cognitive engagement &mdash; as a third intervention layer
-            beyond AI-system safeguards and institutional governance. It is explicitly framed
-            as "a position, not a conclusion": a public marker so future versions of this work
-            can be traced back to what Joseph believed, and what he did not yet know, when
-            he started building.
-          </p>
-          <p>
-            <a href="/vision#position-statement">Read the full statement &rarr;</a>
-          </p>
-        </div>
-      </div>
-
-      <!-- v2.22 DEMO CAMPAIGN (originally added 2026-05-21 as the pre-release
-           campaign teaser; language past-tensed 2026-06-09 after v2.22 went
-           live on CWS; video swapped 2026-06-17 from the original LinkedIn
-           pre-release teaser to the post-launch v2.22 HUD demo
-           (how-to-fix-advanced-ai-llm-sycophancy-vibeai.mp4). Date kept as
-           campaign-start marker. -->
-      <div class="timeline-item timeline-item--featured timeline-item--preview">
-        <div class="timeline-date">
-          <strong>May 21, 2026</strong>
-          v2.22 &middot; Demo campaign
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--launch">v2.22 demo</div>
-          <h3>Passive Mode recognition, improved.</h3>
-
-          <div class="preview-video-wrap">
-            <video controls preload="metadata" playsinline>
-              <source src="assets/video/how-to-fix-advanced-ai-llm-sycophancy-vibeai.mp4" type="video/mp4">
-              Your browser doesn't support HTML5 video. Download:
-              <a href="assets/video/how-to-fix-advanced-ai-llm-sycophancy-vibeai.mp4">v2.22 HUD demo video</a>
-            </video>
-          </div>
-
-          <p><strong>School work. Resume drafting. Code analysis.</strong></p>
-
-          <p>
-            The universal reflex to a thorough AI answer is a brief closing phrase:
-            <em id="rotate-v22-preview-phrase-news" class="v22-rotating-phrase">&ldquo;ok thanks&rdquo;</em>.
-          </p>
-
-          <p>
-            We built the moment-detection architecture that recognizes when the
-            conversation flattens &mdash; when the back-and-forth stops being back-and-forth.
-            <strong>The Hugo Orb turns yellow</strong> the instant it surfaces.
-          </p>
-
-          <p>Your AI never asks if you actually understood. We do.</p>
-
-          <p>
-            <strong>Passive Mode recognition improved. Shipped in v2.22 &mdash; now live on both the
-            <a href="https://chromewebstore.google.com/detail/lkmfjgaahnmlncgaeocfgiohjiodiohi" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
-            and
-            <a href="https://microsoftedge.microsoft.com/addons/detail/kbdhbghaidmildhhbodkppnnhklmddfh" target="_blank" rel="noopener noreferrer">Microsoft Edge Add-ons</a>.</strong>
-          </p>
-
-          <p>
-            Visit <a href="/">hugonomy.com</a> &middot;
-            join the conversation at
-            <a href="https://www.reddit.com/r/AICognitiveWatch/" target="_blank" rel="noopener noreferrer">r/AICognitiveWatch</a>
-          </p>
-
-          <p class="preview-tagline">
-            <em>Stay curious. Keep thinking. Use Vibe<span class="vibe-ai">AI</span> FoldSpace and Vibe with your AI.</em>
-          </p>
-        </div>
-      </div>
-
-      <!-- v2.20.1 approval -->
-      <div class="timeline-item timeline-item--featured">
-        <div class="timeline-date">
-          <strong>April 2026</strong>
-          v2.20.1
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--approval">Approved</div>
-          <h3>v2.20.1 approved on both Chrome and Edge</h3>
-          <p>
-            Two bugs fixed in this release: the Thinking Mirror anti-spam guard that blocked
-            auto-open on extension reload, and the onboarding nudge cooldown that silently blocked
-            the core passive detection feature on fresh installs. Both caught by controlled testing
-            and patched before approval on both browser stores.
-          </p>
-        </div>
-      </div>
-
-      <!-- First user review -->
-      <div class="timeline-item timeline-item--featured">
-        <div class="timeline-date">
-          <strong>Mar 25, 2026</strong>
-          Review
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--milestone">First review &#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
-          <h3>First public user review — and it shaped the next release.</h3>
-          <blockquote>
-            "I can definitely see this extension being useful when using AI agents for qualititative
-            tasks like conversation or understanding the broad details of a research paper. I appreciate
-            how it asks me to reflect on my experience in this context. However for long coding or
-            technical projects in which I am mostly debugging errors, the prompts were less useful and
-            occasionally distracting. It would be cool if the Vibe<span class="vibe-ai">AI</span> Coach could detect the difference in use."
-            <cite>— Ender Wiggins · Chrome Web Store · 2/2 found this helpful</cite>
-          </blockquote>
-          <p>
-            The gap Ender identified — context-awareness between qualitative exploration and technical
-            debugging — shipped in v2.20.0 as a code-pattern guard and DEBUG context detector.
-            Our first reviewer asked for it. The next version shipped it.
-          </p>
-        </div>
-      </div>
-
-      <!-- Chrome approval -->
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <strong>Mar 30, 2026</strong>
-          v2.20.0
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--approval">Live on Chrome</div>
-          <h3>v2.20.0 published on Chrome Web Store</h3>
-          <p>
-            Session Load Arc, Bookmark Panel MVP, coach panel Edge fix, guide panel collapse,
-            attention-aware suppression for focused work, and the DEBUG context detector responding
-            directly to the first user review.
-          </p>
-        </div>
-      </div>
-
-      <!-- Edge approval -->
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <strong>Apr 2, 2026</strong>
-          Edge
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--approval">Live on Edge</div>
-          <h3>v2.20.0 approved and live on Microsoft Edge Add-ons Store</h3>
-          <p>
-            Vibe<span class="vibe-ai">AI</span> FoldSpace is now available on both major browser platforms.
-            Chrome Store ID: lkmfjgaahnmlncgaeocfgiohjiodiohi ·
-            Edge Store ID: kbdhbghaidmildhhbodkppnnhklmddfh
-          </p>
-        </div>
-      </div>
-
-      <!-- Thinking Mirror -->
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <strong>Mar 15, 2026</strong>
-          v2.19.0
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--launch">Feature</div>
-          <h3>Thinking Mirror ships — the core Hugonomy insight loop is live</h3>
-          <p>
-            When a user types a short acknowledgment ("thanks", "ok", "hmm"), the system detects
-            Passive Mode and auto-opens the Thinking Mirror guide panel — surfacing reflection prompts
-            before acceptance. Confirmed working on ChatGPT, Claude.ai, and Gemini.
-          </p>
-        </div>
-      </div>
-
-      <!-- First Chrome approval -->
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <strong>Mar 18, 2026</strong>
-          v2.19.2
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--approval">First approval</div>
-          <h3>First ever Chrome Web Store approval</h3>
-          <p>
-            After months of development and internal validation, Vibe<span class="vibe-ai">AI</span> FoldSpace received its
-            first official Chrome Web Store approval. Email confirmed: "Item successfully published."
-          </p>
-        </div>
-      </div>
-
-      <!-- UIUC Research Park -->
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <strong>Aug 21, 2025</strong>
-          Event
-        </div>
-        <div class="timeline-content">
-          <div class="timeline-badge timeline-badge--milestone">Milestone</div>
-          <h3>Five at Five — UIUC Research Park</h3>
-          <p>
-            Hugonomy's first appearance in front of fellow startup entrepreneurs at the UIUC Research Park.
-            The vision that had lived in sketches, code, and late-night sessions was spoken aloud for the
-            first time. Strategic financial insight for early-stage startups.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── Dual-store milestone image ───────────────────────────────────── -->
-<section class="milestone-image-section">
-  <div class="container">
-    <a class='milestone-img-link' href='/#install-actions'>
-      <img src="assets/images/chrome-edge-available.jpg"
-           alt="VibeAI FoldSpace — Now available on Chrome Web Store and Microsoft Edge Add-ons"
-           class="milestone-img">
-    </a>
-    <p class="milestone-caption">Now live on Chrome &amp; Edge — April 2026 &nbsp;·&nbsp; <a class='milestone-caption-link' href='/#install-actions'>Install Free &rarr;</a></p>
-  </div>
-</section>
-
-<!-- ── Press release ─────────────────────────────────────────────────── -->
-<section class="press-section" id="press">
-  <div class="container">
-    <p class="section-label">For immediate release</p>
-    <h2 class="section-title">Hugonomy Systems announces VibeAI FoldSpace v2.22.0 live on Chrome Web Store and Microsoft Edge Add-ons.</h2>
-
-    <div class="press-release-card">
-      <p class="press-release-date">June 9, 2026 (Chrome) &middot; June 18, 2026 (Edge) &middot; Urbana-Champaign, IL</p>
-      <p class="press-release-body">
-        Vibe<span class="vibe-ai">AI</span> FoldSpace v2.22.0 is now live on both the Chrome Web Store
-        and Microsoft Edge Add-ons. Hugonomy Systems is building a local-first cognitive
-        awareness layer for AI conversations so people can stay engaged, reflective, and in control
-        while using ChatGPT, Claude, and Gemini.
-      </p>
-      <p class="press-release-body">
-        Version 2.22.0 introduces the <strong>Hugo Orb&trade;</strong> &mdash; a glass orb that fills with
-        color to mirror your cognitive state in real time &mdash; alongside a sharper Passive Mode catch,
-        a "First Catch" onboarding demo so new users see a real reflection within their first session,
-        Focus Mode (snooze nudges for 2 or 12 hours), and configurable Coach Intensity
-        (Off / Minimal / Standard / Active).
-      </p>
-      <p class="press-release-body press-release-body--last">
-        Vibe<span class="vibe-ai">AI</span> FoldSpace remains built around a strict local-first design: no cloud processing,
-        no profiling, and no behavioral tracking. The product runs directly in the browser so people
-        can use AI tools without giving up awareness of their own thinking.
-      </p>
-      <p class="press-release-contact">
-        Media contact: <a href="mailto:joseph@hugonomy.com">joseph@hugonomy.com</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ── Featured writing ──────────────────────────────────────────────── -->
-<section class="featured-writing-section">
-  <div class="container">
-    <p class="section-label">From the founder</p>
-    <h2 class="section-title">Why I built this.</h2>
-    <a href="https://glyphweaveralpha.substack.com/p/emotional-sovereignty-begins-here?r=26tfql" target="_blank" rel="noopener noreferrer" class="featured-article-card featured-article-card--hero">
-      <img src="assets/images/composed.jpeg" alt="Emotional Sovereignty Begins Here" class="featured-article-img">
-      <div class="featured-article-body">
-        <div class="featured-article-meta">
-          <span class="featured-article-source">GLYPHWEAVERALPHA.SUBSTACK.COM</span>
-          <span class="featured-article-date">Mar 19, 2026 · Joseph Tingling</span>
-        </div>
-        <h3 class="featured-article-title">Emotional Sovereignty Begins Here</h3>
-        <p class="featured-article-sub">Why I Built Vibe<span class="vibe-ai">AI</span> — and What Comes Next</p>
-        <span class="featured-article-cta">Read on Substack &rarr;</span>
-      </div>
-    </a>
-
-    <a href="https://glyphweaveralpha.substack.com/p/vibeai-is-almost-live-preparing-for" target="_blank" rel="noopener noreferrer" class="featured-article-card featured-article-card--second">
-      <div class="featured-article-meta">
-        <span class="featured-article-source">GLYPHWEAVERALPHA.SUBSTACK.COM</span>
-        <span class="featured-article-date">Feb 27, 2026 · Joseph Tingling</span>
-      </div>
-      <h3 class="featured-article-title">Vibe<span class="vibe-ai">AI</span> Is Almost Live: Preparing for the Chrome &amp; Edge Store Launch</h3>
-      <p class="featured-article-sub">After dozens of builds, audits, and late-night debugging sessions, Hugonomy Systems is almost ready for its next step.</p>
-      <span class="featured-article-cta">Read on Substack &rarr;</span>
-    </a>
-  </div>
-</section>
-
-<!-- ── Commentary note (Mythos NSA viral story, June 22 2026) ─────────── -->
-<section class="commentary-note-section">
-  <div class="container">
-    <p class="section-label commentary-note-label">Commentary note &middot; June 22 2026</p>
-    <h3 class="commentary-note-title">The viral "Mythos hacked the NSA" story is a perfect cognitive-watch case study &mdash; and almost nobody who shared it checked the source.</h3>
-    <div class="commentary-note-card">
-      <img src="assets/images/commentary-mythos-nsa.png"
-           alt="Commentary illustration — viral AI security story and the fluency trap"
-           class="commentary-note-image commentary-note-image--full"
-           loading="lazy">
-
-      <p class="commentary-note-body">
-        Last weekend a card went around claiming <em>"NSA says Claude Mythos broke into almost all
-        classified systems within hours."</em> It got boosted thousands of times. Most people who
-        shared it never opened the source.
-      </p>
-
-      <p class="commentary-note-body">
-        Here's what the source actually says once you pull it:
-      </p>
-
-      <p class="commentary-note-body">
-        &bull; The line came from <strong>Senator Mark Warner</strong>, relaying a private briefing
-        from the NSA / Cyber Command chief.<br>
-        &bull; It described an <strong>authorized red-team exercise</strong> &mdash; the model run
-        against the agency's own test environments, not a live break-in to operational classified
-        networks.<br>
-        &bull; The journalist who first reported the quote later said it shouldn't be read literally;
-        the result depended on the model working alongside other tools under specific simulated
-        conditions.<br>
-        &bull; It wasn't even the official reason for the export ban &mdash; <strong>Anthropic's
-        own statement</strong> says the government cited a <em>narrow, non-universal jailbreak</em>
-        (asking the model to read a codebase and flag software flaws), and that the same capability
-        is available from other publicly-available models including OpenAI's GPT-5.5.
-      </p>
-
-      <p class="commentary-note-body">
-        So the real story is <em>"an authorized test surfaced vulnerabilities in a controlled
-        setting, with caveats, and the export-control reasoning is contested by Anthropic itself."</em>
-        The viral story became <em>"AI hacked the NSA."</em> Every hop down the chain stripped a
-        qualifier, until a hedged briefing line turned into a breaking-news apocalypse.
-      </p>
-
-      <p class="commentary-note-body">
-        That's the part worth sitting with. The interesting failure here isn't the model's cyber
-        capability. It's that thousands of fluent, technical, AI-literate people accepted a polished
-        claim without checking it &mdash; because it read clean, it read confident, and checking
-        takes friction.
-      </p>
-
-      <p class="commentary-note-body">
-        That's the <strong>Fluency Trap</strong> operating at scale. The cyber red-team headline is
-        the loud version. The quiet version is the one that actually compounds: students, coders,
-        writers, and analysts accepting beautiful AI output every day without re-deriving it, until
-        the reasoning muscle slowly atrophies.
-      </p>
-
-      <p class="commentary-note-body">
-        Which raises the question we keep circling back to:
-      </p>
-
-      <p class="commentary-note-body">
-        If frontier models are getting fast, fluent, persuasive, and operationally powerful enough
-        that this kind of uncritical acceptance happens at the level of national-security reporting,
-        then the real governance problem isn't only <em>"how capable is the model."</em> It's
-        <em>"how do humans stay meaningfully in the loop when the output is too smooth to question?"</em>
-      </p>
-
-      <p class="commentary-note-body">
-        Maybe we shouldn't measure AI systems only by performance. Maybe we should also measure
-        whether they preserve human reasoning over time.
-      </p>
-
-      <p class="commentary-note-body commentary-note-body--prompt">
-        <strong>That might be the actual cognitive-watch question.</strong>
-      </p>
-
-      <p class="commentary-note-body">
-        <em>(And if you'd rather verify the Mythos story than take our word for it &mdash; which
-        is sort of the entire point &mdash; the sources are linked below. Read past the first
-        headline.)</em>
-      </p>
-
-      <p class="commentary-note-body" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--brand-border);">
-        <strong>Verify the sources:</strong><br>
-        [1] Anthropic. <em>Statement on the US government directive to suspend access to Fable 5 and Mythos 5.</em>
-        <a href="https://www.anthropic.com/news/fable-mythos-access" target="_blank" rel="noopener noreferrer">anthropic.com</a><br>
-        [2] Anthropic Red Team. <em>Assessing Claude Mythos Preview's cybersecurity capabilities.</em>
-        <a href="https://red.anthropic.com/2026/mythos-preview/" target="_blank" rel="noopener noreferrer">red.anthropic.com</a><br>
-        [3] Tom's Hardware. <em>Anthropic's Mythos AI reportedly breached "almost all" NSA classified systems within a few hours during red-team test.</em>
-        <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-powerful-mythos-ai-reportedly-breached-almost-all-nsa-classified-systems-within-a-few-hours-during-red-team-test-report-sheds-more-light-on-the-u-s-governments-sudden-ban-on-the-flagship-models" target="_blank" rel="noopener noreferrer">tomshardware.com</a><br>
-        [4] Security Boulevard. <em>Anthropic's Mythos AI Reportedly Breaches NSA Systems in Red Team Exercise.</em>
-        <a href="https://securityboulevard.com/2026/06/anthropics-mythos-ai-reportedly-breaches-nsa-systems-in-red-team-exercise/" target="_blank" rel="noopener noreferrer">securityboulevard.com</a><br>
-        [5] The CyberSec Guru. <em>Mythos "Hacked the NSA"? What's Actually Confirmed.</em>
-        <a href="https://thecybersecguru.com/news/mythos-nsa-breach-claim/" target="_blank" rel="noopener noreferrer">thecybersecguru.com</a><br>
-        [6] Yellow. <em>Mythos NSA Hack Claim Goes Viral, But Security Experts Are Not Buying It.</em>
-        <a href="https://yellow.com/news/mythos-nsa-hack-claim-security-experts" target="_blank" rel="noopener noreferrer">yellow.com</a><br>
-        [7] Dark Reading. <em>Security Community Slams US Ban on Exporting Mythos, Fable.</em>
-        <a href="https://www.darkreading.com/vulnerabilities-threats/security-community-slams-us-ban-on-exporting-mythos-fable" target="_blank" rel="noopener noreferrer">darkreading.com</a><br>
-        [8] The Hill. <em>Anthropic withdraws AI models Fable, Mythos due to export controls.</em>
-        <a href="https://thehill.com/policy/technology/5926417-anthropic-fable-mythos-ai/" target="_blank" rel="noopener noreferrer">thehill.com</a>
-      </p>
-
-      <p class="commentary-note-footer">
-        <a href="https://www.reddit.com/r/AICognitiveWatch/" target="_blank" rel="noopener noreferrer">r/AICognitiveWatch &mdash; join the conversation</a>
-        &nbsp;&middot;&nbsp;
-        Vibe<span class="vibe-ai">AI</span> FoldSpace &mdash; <a href="/">hugonomy.com</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ── Commentary note (Gemini Omni, May 20 2026) ─────────────────────── -->
-<section class="commentary-note-section">
-  <div class="container">
-    <p class="section-label commentary-note-label">Commentary note &middot; May 20 2026</p>
-    <h3 class="commentary-note-title">Gemini Omni and the next surface of cognitive offloading.</h3>
-    <div class="commentary-note-card">
-      <img src="assets/images/commentary-gemini-omni.png"
-           alt="Commentary illustration — multimodal AI and cognitive offloading"
-           class="commentary-note-image"
-           loading="lazy">
-      <p class="commentary-note-body">
-        Google released Gemini Omni yesterday at I/O 2026 &mdash; a multimodal model
-        that generates and edits video from text, image, audio, or video input.
-        Rolling out to AI Plus subscribers, and crucially,
-        <strong>free through YouTube Shorts and YouTube Create</strong> starting this week.
-        Hassabis framed it explicitly: <em>"With world models, AI is moving from
-        predicting text to simulating reality."</em>
-      </p>
-
-      <p class="commentary-note-body">
-        A few things worth sitting with, because they touch this subreddit's whole
-        topic in a way nobody covering the launch is naming:
-      </p>
-
-      <p class="commentary-note-body">
-        Nearly all the cognitive-offloading research we follow here &mdash; Gerlich,
-        Kabashkin's Cognitive Atrophy Paradox, the broader literature on AI's effect
-        on thinking &mdash; has studied <strong>text-based AI interaction</strong>.
-        That's what existed when those papers were written. Multimodal generative AI
-        at consumer scale is functionally new ground. We don't yet know what
-        cognitive offloading looks like when the offloadable surface expands from
-        <em>"writing"</em> to <em>"visualizing."</em> The instinct of mentally picturing
-        something before generating it &mdash; a sketch, a scene, a layout &mdash;
-        may be the next thing the cognitive load quietly migrates off of, and we
-        won't have research on it for years.
-      </p>
-
-      <p class="commentary-note-body">
-        The Hassabis "simulating reality" framing is a real philosophical claim about
-        what the model is doing, not just marketing. When the output isn't predicted
-        text but generated reality-fragments, the user's relationship to verification
-        changes. With text you can still read and disagree. With a 10-second video
-        that plausibly shows a thing, the disagreement surface is different &mdash;
-        harder to specify what's wrong, easier to accept the rendered version as how
-        it would actually look.
-      </p>
-
-      <p class="commentary-note-body">
-        The free YouTube Shorts rollout matters more than the AI Plus subscription
-        tier. It puts world-model generation in front of hundreds of millions of
-        users who weren't generative-AI users yesterday. The cognitive-engagement
-        question doesn't get to wait for the research to catch up to that distribution.
-      </p>
-
-      <p class="commentary-note-body">
-        Not a moral panic post &mdash; the model genuinely looks impressive, and
-        most of what people will do with it will be fine. But this sub exists to
-        track the second-order question (what does AI use <em>do to thinking</em>),
-        and the launch suggests the answers we have so far are scoped to a narrower
-        form of AI than the one users will be touching tomorrow.
-      </p>
-
-      <p class="commentary-note-body commentary-note-body--prompt">
-        <strong>Open question for the sub:</strong> what would the equivalent of the
-        Kabashkin / Gerlich studies look like for multimodal generative use?
-        What's the testable cognitive claim, and who's positioned to run it?
-      </p>
-
-      <p class="commentary-note-footer">
-        <a href="https://www.reddit.com/r/AICognitiveWatch/" target="_blank" rel="noopener noreferrer">r/AICognitiveWatch &mdash; join the conversation</a>
-        &nbsp;&middot;&nbsp;
-        Vibe<span class="vibe-ai">AI</span> FoldSpace &mdash; <a href="/">hugonomy.com</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ── Founder Commentary ─────────────────────────────────────────────── -->
-<section class="featured-writing-section">
-  <div class="container">
-    <p class="section-label">Founder commentary</p>
-    <h2 class="section-title">Why a 16-hour AI changes everything about human oversight.</h2>
-    <div class="press-release-card">
-      <p class="press-release-date">May 2026 &middot; Joseph D. Tingling MD/PhD &middot; Hugonomy Systems</p>
-
-      <p class="press-release-body">
-        Anthropic's Claude Mythos recently cleared a significant threshold on
-        <a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">METR</a>
-        (Model Evaluation and Threat Research) evaluations: a <strong>50% task-completion horizon of
-        at least 16 hours</strong> of sustained autonomous operation — at the upper limit of what METR's
-        current benchmark suite can reliably measure.
-        <sup><a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">[1]</a></sup>
-      </p>
-
-      <p class="press-release-body">
-        To understand why that number matters, consider what it replaces. Previous frontier systems
-        operated in the minutes-to-hours range. A 16-hour autonomous horizon means an AI agent can
-        now plan, execute, and iterate on complex multi-step work across a full working day — without
-        a human in the loop. METR's own data shows the frontier time-horizon has been
-        <strong>doubling roughly every 7 months</strong> since 2019.
-        <sup><a href="https://metr.org/blog/2026-1-29-time-horizon-1-1/" target="_blank" rel="noopener noreferrer">[2]</a></sup>
-      </p>
-
-      <p class="press-release-body">
-        This is not a superintelligence story. It is an <strong>agency story</strong>. And it raises
-        a question no benchmark currently measures: <em>When the AI hands the result back to you after
-        16 hours of autonomous work — do you understand what it decided, and why?</em>
-      </p>
-
-      <p class="press-release-body">
-        This is exactly the gap Hugonomy was built to address. Not to slow AI down. Not to make AI
-        less capable. But to keep the human cognitively present at the moments that matter: the
-        handoff, the review, the decision to accept or challenge.
-      </p>
-
-      <p class="press-release-body">
-        <strong>Vibe<span class="vibe-ai">AI</span> FoldSpace is our first test of this idea.</strong>
-        A free browser extension for ChatGPT, Claude, and Gemini that catches you the moment you stop
-        thinking inside a single AI session — passive acceptance, cognitive drift, the "ok thanks"
-        that ends a conversation you should have pushed further. It is a proof of concept: can a
-        lightweight awareness layer change how a person engages with AI in real time? Early signals say yes.
-      </p>
-
-      <p class="press-release-body">
-        <strong>AllMinds Lens is what comes next.</strong> Where FoldSpace watches a single session,
-        Lens watches across many — building a picture of your cognitive patterns over time, surfacing
-        blind spots, and nudging you toward deeper engagement before the habit of passive acceptance
-        becomes invisible. If FoldSpace is the smoke detector, Lens is the carbon monoxide monitor:
-        the one that catches what you can't see in the moment.
-      </p>
-
-      <p class="press-release-body press-release-body--last">
-        As AI task horizons grow from minutes to hours to days, the cognitive re-entry point —
-        the moment a human meaningfully re-engages with what the AI produced — becomes the most
-        important moment in the workflow. The longer the autonomous horizon, the more consequential
-        that moment becomes. <strong>The AI Awareness Stack is not a reaction to AI capability.
-        It's a prerequisite for it.</strong>
-      </p>
-
-      <p class="press-release-body press-release-citations">
-        <strong>Citations:</strong><br>
-        [1] METR. <em>Task-Completion Time Horizons of Frontier AI Models.</em>
-        <a href="https://metr.org/time-horizons/" target="_blank" rel="noopener noreferrer">metr.org/time-horizons</a><br>
-        [2] METR. <em>Time Horizon 1.1.</em> January 29, 2026.
-        <a href="https://metr.org/blog/2026-1-29-time-horizon-1-1/" target="_blank" rel="noopener noreferrer">metr.org/blog/2026-1-29-time-horizon-1-1</a><br>
-        [3] The Decoder. <em>METR says it can barely measure Claude Mythos.</em>
-        <a href="https://the-decoder.com/metr-says-it-can-barely-measure-claude-mythos-palo-alto-networks-warns-of-autonomous-ai-attackers/" target="_blank" rel="noopener noreferrer">the-decoder.com</a>
-      </p>
-
-      <p class="press-release-contact">
-        Discuss this on Reddit: <a href="https://www.reddit.com/r/AICognitiveWatch/" target="_blank" rel="noopener noreferrer">r/AICognitiveWatch</a>
-        &nbsp;&middot;&nbsp;
-        Contact: <a href="mailto:joseph@hugonomy.com">joseph@hugonomy.com</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ── Follow ─────────────────────────────────────────────────────────── -->
-<section class="follow-section" id="follow">
-  <div class="container">
-    <p class="section-label">Follow along</p>
-    <h2 class="section-title">Where we publish.</h2>
-    <div class="press-grid">
-      <a href="https://glyphweaveralpha.substack.com/" target="_blank" rel="noopener noreferrer" class="press-card">
-        <p class="platform">Substack</p>
-        <h4>The Thinking Mirror</h4>
-        <p>Deep-dives on cognitive engagement, AI literacy, reflective use, and the Hugonomy thesis. Published by Jo.</p>
-      </a>
-      <a href="https://www.youtube.com/@HugonomySystems" target="_blank" rel="noopener noreferrer" class="press-card">
-        <p class="platform">YouTube</p>
-        <h4>HugonomySystems</h4>
-        <p>Product demos, walkthroughs, and behind-the-build content. 90-second demo available now.</p>
-      </a>
-      <a href="https://www.linkedin.com/company/hugonomy-systems/" target="_blank" rel="noopener noreferrer" class="press-card">
-        <p class="platform">LinkedIn</p>
-        <h4>Hugonomy Systems</h4>
-        <p>Product updates, research citations, launch milestones, and founder commentary.</p>
-      </a>
-      <a href="https://www.reddit.com/r/AICognitiveWatch/" target="_blank" rel="noopener noreferrer" class="press-card">
-        <p class="platform">Reddit</p>
-        <h4>r/AICognitiveWatch</h4>
-        <p>Community discussion on AI cognitive dynamics, human-AI interaction research, and the field Hugonomy is building in.</p>
-      </a>
-      <a href="https://discord.gg/B8AVMPwrdY" target="_blank" rel="noopener noreferrer" class="press-card">
-        <p class="platform">Discord</p>
-        <h4>Hugonomy Community</h4>
-        <p>Live user feedback, bug reports, session sharing, and the weekly journal club on AI cognition research.</p>
-      </a>
-      <div class="press-card journalist-card">
-        <p class="platform">For Journalists &amp; Researchers</p>
-        <h4>Media Inquiries</h4>
-        <p>We're available for press inquiries, expert commentary on AI cognition research, and interview requests.</p>
-        <div class="contact-row">
-          <span>&#x2709;</span>
-          <a href="mailto:joseph@hugonomy.com">joseph@hugonomy.com</a>
-        </div>
-        <div class="contact-row">
-          <span>&#x1F517;</span>
-          <a href="https://www.linkedin.com/company/hugonomy-systems/" target="_blank" rel="noopener noreferrer">LinkedIn — Hugonomy Systems</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="footer-cta">
-  <div class="container">
-    <img src="assets/images/logo-vibeai-foldspace.png" alt="VibeAI FoldSpace by Hugonomy Systems" class="footer-cta-logo">
-    <h2>Ready to vibe with your AI?</h2>
-    <p>Install free. No account. Works on ChatGPT, Claude, and Gemini.</p>
-    <div class="cta-group">
-      <a href="https://chromewebstore.google.com/detail/lkmfjgaahnmlncgaeocfgiohjiodiohi"
-         target="_blank" rel="noopener noreferrer" class="btn-primary">Add to Chrome</a>
-      <a href="https://microsoftedge.microsoft.com/addons/detail/kbdhbghaidmildhhbodkppnnhklmddfh"
-         target="_blank" rel="noopener noreferrer" class="btn-secondary">Add to Edge</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a class='nav-logo footer-logo' href='/'>
-        <img src="assets/icons/icon128.png" alt="Hugonomy Systems" class="footer-logo-img">
-        <span class="footer-logo-text">Hugonomy Systems&#x2122;</span>
-      </a>
-      <p class="footer-brand-desc">
-        Joseph D. Tingling MD/PhD &mdash; Founder<br>
+<body data-system-page="news">
+<div id="page"><div class="document-view">
+<a href="#main-content" class="review-skip">Skip to main content</a><nav aria-label="Site navigation">
+<div class="nav-inner">
+<a aria-label="Hugonomy Systems homepage" class="nav-logo" href="/foldspace">
+<img alt="VibeAI FoldSpace icon" src="/assets/icons/icon128.png" loading="eager" style="aspect-ratio:auto 128/128"/>
+<span class="nav-logo-text">Hugonomy Systems</span>
+</a>
+<div class="nav-links" id="navLinks">
+<a href="/">Home</a>
+<a href="/foldspace">Systems</a>
+<a href="/business/">Business</a>
+<a href="/foldspace#research">Research</a><a href="/vision">Vision</a>
+<a href="/about">About</a>
+<a aria-current="page" class="nav-active" href="/news">News &amp; Media</a>
+<a href="/foldspace#contact">Contact</a>
+<a aria-label="FoldSpace extension privacy policy" href="/privacy">Privacy</a>
+<a class="btn-nav" href="/foldspace#install-actions">Install Free</a>
+</div>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation" class="nav-hamburger" id="navHamburger" type="button">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav><nav aria-label="Page sections" class="section-nav" id="sectionNav">
+<button aria-controls="sectionNavList" aria-expanded="false" class="section-nav-toggle" id="sectionNavToggle" type="button">
+<span aria-hidden="true" class="section-nav-toggle-icon">☰</span>
+<span>Sections</span>
+</button>
+<ul class="section-nav-list" id="sectionNavList"><li><a data-section="social" href="#social"><span aria-hidden="true" class="section-nav-dot"></span>Videos</a></li><li><a data-section="timeline" href="#timeline"><span aria-hidden="true" class="section-nav-dot"></span>Releases</a></li><li><a data-section="essays" href="#essays"><span aria-hidden="true" class="section-nav-dot"></span>Essays</a></li><li><a data-section="press" href="#press"><span aria-hidden="true" class="section-nav-dot"></span>Press</a></li><li><a data-section="follow" href="#follow"><span aria-hidden="true" class="section-nav-dot"></span>Follow</a></li></ul>
+</nav><main id="main-content" tabindex="-1"><header class="ed-news ed-panel" id="social"><div class="ed-wrap">
+<div class="ed-two ed-feature"><div><p class="ed-kicker">News &amp; Media</p><h1>FoldSpace <span class="gradient-text">news and videos</span></h1>
+<p class="ed-deck">Watch a résumé edit, browse the release history or read Joseph’s essays on working with AI.</p>
+<div class="ed-jumps"><a href="#timeline">Releases ↓</a><a href="#essays">Essays ↓</a><a href="#press">For the press ↓</a></div></div>
+<div><a class="ed-news-image" href="/foldspace#screenshots"><img src="/assets/foldspace/chatgpt-mirror.png" alt="Upcoming FoldSpace 2.24 in a recreated ChatGPT chat. The orb turns yellow after “Looks great, thanks!”" width="1280" height="800"/><span><b aria-hidden="true">▶</b> Preview FoldSpace 2.24 <small>12 sec</small></span></a><p class="ed-small">Coming next · FoldSpace 2.24 responds to a short reply in a recreated chat. No messages were sent.</p></div></div>
+<h2 class="visually-hidden-title">Films and explainers</h2><div class="ed-watch"><div><p class="ed-kicker">Short film</p><h3>The Fluency Trap</h3><p>A student, a late night and a moment to check the answer. A 10-second illustration.</p><a class="film-link" href="/assets/video/the-fluency-trap.mp4" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">▷</span> Watch The Fluency Trap · MP4 ↗</a></div>
+<div><p class="ed-kicker">From the archive</p><h3>Short videos</h3><p>See moments from the development of FoldSpace and the ideas behind it.</p><a href="https://www.tiktok.com/@jaydawg788/video/7659479551046667550" class="ed-link" target="_blank" rel="noopener noreferrer">Watch the featured TikTok ↗</a></div>
+<div><p class="ed-kicker">Walkthroughs</p><h3>Inside FoldSpace</h3><p>Follow a longer explanation of the project and how it works.</p><a href="https://www.youtube.com/watch?v=RyRdj81ratI" class="ed-link" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div></div>
+</div></header>
+<section id="timeline" class="ed-panel ed-band"><div class="ed-wrap ed-side"><div><p class="ed-kicker">Release archive</p>
+<h2>How FoldSpace evolved</h2><p class="ed-deck">Selected milestones, release dates and videos.</p><a href="/foldspace#install-actions" class="ed-link">Find the store listings →</a></div>
+<div class="ed-ledger">
+<div><time datetime="2026-06-18">June 18, 2026</time><div><h3>FoldSpace 2.22.0</h3><p>The June release brought the Hugo Orb and a guided introduction to Passive Mode to Chrome and Edge. Chrome approval came on June 9, followed by Edge on June 18.</p><a class="ed-link" href="#announcement">Release announcement ↓</a></div></div>
+<div><time datetime="2026-05-22">May 22, 2026</time><div><h3>Where Hugonomy Stands</h3><p>Joseph’s position statement asks how much of our reasoning we want to hand over to AI.</p><a href="/vision#position-statement" class="ed-link">Read the statement →</a></div></div>
+<div><time datetime="2026-05-21">May 21, 2026</time><div><h3>The FoldSpace 2.22 campaign</h3><p id="rotate-v22-preview-phrase-news">The campaign began in May. The June walkthrough shows FoldSpace 2.22.</p><a class="film-link" href="/assets/video/how-to-fix-advanced-ai-llm-sycophancy-vibeai.mp4" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">▷</span> Watch the FoldSpace v2.22 demo · MP4 ↗</a></div></div>
+<div><time datetime="2026-04">April 2026</time><div><h3>FoldSpace reaches Edge</h3><p>Version 2.20.0 reached Edge on April 2. The 2.20.1 update followed on both stores that month.</p></div></div>
+<div><time datetime="2026-03">March 2026</time><div><h3>First Chrome approval</h3><p>Thinking Mirror arrived in March. FoldSpace received its first Chrome approval on March 18, its first public review on March 25 and the 2.20.0 release on March 30.</p></div></div>
+<div><time datetime="2025-08-21">August 21, 2025</time><div><h3>Five at Five</h3><p>Joseph shared the idea with other founders at the University of Illinois Research Park.</p></div></div>
+</div></div></section>
+<section class="ed-panel" id="essays"><div class="ed-wrap"><p class="ed-kicker">From the founder</p><h2>Essays and commentary</h2>
+<div class="ed-writing"><div><a href="https://glyphweaveralpha.substack.com/p/emotional-sovereignty-begins-here" class="ed-essay" target="_blank" rel="noopener noreferrer"><img alt="" src="/assets/images/composed.jpeg" width="881" height="687" loading="lazy"/><span class="ed-small">March 19, 2026 &nbsp; · &nbsp; Joseph Tingling</span><h3>Emotional Sovereignty Begins Here</h3><p>Why I built VibeAI and what comes next.</p><span class="ed-link">Read on Substack ↗</span></a></div>
+<div><div class="ed-essay"><span class="ed-small">February 27, 2026 &nbsp; · &nbsp; Joseph Tingling</span><h3>Preparing for the Chrome and Edge launch</h3><p>A look back at the builds, audits and testing before FoldSpace reached the stores.</p><a href="https://glyphweaveralpha.substack.com/p/vibeai-is-almost-live-preparing-for" class="ed-link" target="_blank" rel="noopener noreferrer">Read on Substack ↗</a></div>
+<div class="ed-essay ed-comment"><span class="ed-kicker">Commentary</span><h3>If AI takes on harder tasks, how do we check its work?</h3>
+<p>METR measures task length by how long a human expert needs. Its 50% time horizon estimates the task length at which an AI agent succeeds half the time. The benchmark doesn’t measure how long a person needs to check the result.</p>
+<p>If an AI drafts a plan in minutes, who has time to check the assumptions before someone acts on it?</p><a href="https://metr.org/time-horizons/" class="ed-link" target="_blank" rel="noopener noreferrer">Read METR’s explanation ↗</a></div></div></div>
+</div></section>
+<section id="press" class="ed-panel ed-band"><div class="ed-wrap ed-side"><div><p class="ed-kicker">Media inquiries</p><h2>For the press</h2><a class="ed-link" href="mailto:joseph@hugonomy.com">Contact Joseph <span aria-hidden="true">↗</span></a></div><div class="ed-copy"><p>Joseph D. Tingling founded Hugonomy Systems in Urbana, Illinois. Its browser extension, VibeAI FoldSpace, can bring up a question beside an AI conversation after a brief reply. People can check an assumption, ask for evidence or move on.</p>
+<details id="announcement" class="ed-extra"><summary>June 2026 announcement · FoldSpace 2.22.0</summary><p>Hugonomy Systems announced the release of VibeAI FoldSpace 2.22.0 for Chrome and Edge. The update introduced a colored conversation indicator, the First Catch onboarding demo, Focus Mode and controls for coaching intensity.</p><a href="#timeline" class="ed-link">See the release history ↑</a></details>
+</div></div></section><section id="follow" class="ed-panel"><div class="ed-wrap"><p class="ed-kicker">Follow along</p><h2>Find Hugonomy elsewhere</h2><div class="ed-jumps"><a href="https://www.tiktok.com/@jaydawg788" class="" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://www.youtube.com/@HugonomySystems" class="" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://glyphweaveralpha.substack.com/" class="" target="_blank" rel="noopener noreferrer">Substack ↗</a><a href="https://www.linkedin.com/company/hugonomy-systems/" class="" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.reddit.com/r/AICognitiveWatch/" class="" target="_blank" rel="noopener noreferrer">Reddit ↗</a><a href="https://discord.gg/B8AVMPwrdY" class="" target="_blank" rel="noopener noreferrer">Discord ↗</a></div></div></section><section class="footer-cta">
+<div class="container">
+<img alt="VibeAI FoldSpace by Hugonomy Systems" class="footer-cta-logo" src="/assets/images/logo-vibeai-foldspace.png" loading="lazy" style="aspect-ratio:auto 900/459"/>
+<h2>Try FoldSpace.</h2>
+<p>The video previews the upcoming 2.24 interface. Check your browser’s store for the version available to you.</p>
+<div class="cta-group">
+<a class="btn-primary" href="https://chromewebstore.google.com/detail/lkmfjgaahnmlncgaeocfgiohjiodiohi" rel="noopener noreferrer" target="_blank">Add to Chrome</a>
+<a class="btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/kbdhbghaidmildhhbodkppnnhklmddfh" rel="noopener noreferrer" target="_blank">Add to Edge</a>
+</div>
+</div>
+</section></main><footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<a aria-label="Hugonomy Systems homepage" class="nav-logo footer-logo" href="/foldspace">
+<img alt="Hugonomy Systems" class="footer-logo-img" src="/assets/icons/icon128.png" loading="eager" style="aspect-ratio:auto 128/128"/>
+<span class="footer-logo-text">Hugonomy Systems™</span>
+</a>
+<p class="footer-brand-desc">
+        Joseph D. Tingling MD/PhD — Founder<br/>
         Champaign-Urbana, Illinois, USA
       </p>
-    </div>
-    <nav aria-label="Footer navigation">
-      <div class="footer-links">
-        <a href='/'>Home</a>
-        <a href='/vision'>Vision</a>
-        <a href='/about'>About</a>
-        <a href='/news'>News &amp; Media</a>
-        <a href='/privacy'>Privacy</a>
-        <a href="mailto:joseph@hugonomy.com">Contact</a>
-      </div>
-    </nav>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; 2026 Hugonomy Systems&#x2122;. All rights reserved.</p>
-    <p>
-      <a href="https://discord.gg/B8AVMPwrdY" target="_blank" rel="noopener noreferrer" class="footer-social-link">Discord</a>
-      <a href="https://glyphweaveralpha.substack.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Substack</a>
-      <a href="https://www.youtube.com/@HugonomySystems" target="_blank" rel="noopener noreferrer" class="footer-social-link">YouTube</a>
-      <a href="https://www.linkedin.com/company/hugonomy-systems/" target="_blank" rel="noopener noreferrer" class="footer-social-link">LinkedIn</a>
-      <a href="https://www.reddit.com/r/AICognitiveWatch/" target="_blank" rel="noopener noreferrer" class="footer-social-link footer-social-link--last">Reddit</a>
-    </p>
-  </div>
-<p class="legacy-analytics"><button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics choices</button> · <a href="/website-notices.html#website-analytics">Website privacy notice</a></p>
+</div>
+<nav aria-label="Footer navigation">
+<div class="footer-links">
+<a href="/">Home</a>
+<a href="/foldspace">Systems</a>
+<a href="/business/">Business</a>
+<a href="/vision">Vision</a>
+<a href="/about">About</a>
+<span aria-current="page" class="current-section">News &amp; Media<small>Current page</small></span>
+<a aria-label="FoldSpace extension privacy policy" href="/privacy">Privacy</a>
+<a href="/foldspace#contact">Contact</a>
+<a href="mailto:joseph@hugonomy.com">Email Joseph</a>
+</div>
+</nav>
+</div>
+<div id="hugonomy-radio" role="region" data-radio aria-label="Hugonomy Radio" hidden></div>
+<div class="footer-bottom">
+<div class="review-notices">
+<p>© 2026 Joseph D. Tingling. All rights reserved where applicable.</p>
+<p>Hugonomy Systems™ and VibeAI FoldSpace™ are Hugonomy brands. Other names and marks belong to their respective owners. No affiliation, sponsorship or endorsement is implied.</p>
+<a href="/website-notices">Website notices &amp; privacy</a>
+</div>
+<p>
+<a class="footer-social-link" href="https://discord.gg/B8AVMPwrdY" rel="noopener noreferrer" target="_blank">Discord</a>
+<a class="footer-social-link" href="https://glyphweaveralpha.substack.com/" rel="noopener noreferrer" target="_blank">Substack</a>
+<a class="footer-social-link" href="https://www.youtube.com/@HugonomySystems" rel="noopener noreferrer" target="_blank">YouTube</a>
+<a class="footer-social-link" href="https://www.linkedin.com/company/hugonomy-systems/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+<a class="footer-social-link footer-social-link--last" href="https://www.reddit.com/r/AICognitiveWatch/" rel="noopener noreferrer" target="_blank">Reddit</a>
+</p>
+</div>
+<p class="legacy-analytics"><a aria-label="FoldSpace extension privacy policy" href="/privacy">FoldSpace extension privacy policy</a><span aria-hidden="true" class="notice-dot"> · </span><a href="/website-notices#website-analytics">Website analytics</a> · <button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics choices</button></p>
 </footer>
-
-<script>
-function toggleNav() {
-  var links = document.getElementById('navLinks');
-  var btn = document.getElementById('navHamburger');
-  var open = links.classList.toggle('open');
-  btn.classList.toggle('open', open);
-  btn.setAttribute('aria-expanded', open);
-}
-document.addEventListener('click', function(e) {
-  var nav = document.querySelector('nav');
-  if (!nav.contains(e.target)) {
-    document.getElementById('navLinks').classList.remove('open');
-    var btn = document.getElementById('navHamburger');
-    btn.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  }
-});
-
-// Page section nav — mobile/tablet toggle + scrollspy active-state
-function toggleSectionNav() {
-  var nav = document.getElementById('sectionNav');
-  var btn = document.getElementById('sectionNavToggle');
-  var open = nav.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open);
-}
-document.addEventListener('click', function (e) {
-  var sectionNav = document.getElementById('sectionNav');
-  if (sectionNav && !sectionNav.contains(e.target)) {
-    sectionNav.classList.remove('open');
-    document.getElementById('sectionNavToggle').setAttribute('aria-expanded', 'false');
-  }
-});
-document.querySelectorAll('.section-nav-list a').forEach(function (link) {
-  link.addEventListener('click', function () {
-    var nav = document.getElementById('sectionNav');
-    nav.classList.remove('open');
-    document.getElementById('sectionNavToggle').setAttribute('aria-expanded', 'false');
-  });
-});
-(function () {
-  var links = document.querySelectorAll('.section-nav-list a[data-section]');
-  if (!links.length || !('IntersectionObserver' in window)) return;
-  var linkById = {};
-  links.forEach(function (l) { linkById[l.getAttribute('data-section')] = l; });
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      var link = linkById[entry.target.id];
-      if (!link) return;
-      if (entry.isIntersecting) {
-        links.forEach(function (l) { l.classList.remove('active'); });
-        link.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-110px 0px -75% 0px', threshold: 0 });
-  Object.keys(linkById).forEach(function (id) {
-    var section = document.getElementById(id);
-    if (section) observer.observe(section);
-  });
-})();
-</script>
-
-<!-- v2.22 preview rotating phrase (added 2026-05-21) — cycles the
-     closing-phrase em through the same 9 verified-trigger phrases as the
-     homepage Card 3 / scene-em rotation. Self-contained; no shared JS
-     dependency. Same 1.6s cadence as the homepage so cross-page
-     experience reads consistently. Respects prefers-reduced-motion. -->
-<script>
-(function () {
-  if (!('matchMedia' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var el = document.getElementById('rotate-v22-preview-phrase-news');
-  if (!el) return;
-
-  var VALUES = [
-    '“ok thanks”',
-    '“got it”',
-    '“perfect thanks”',
-    '“looks good”',
-    '“awesome”',
-    '“great”',
-    '“thx”',
-    '“cool”',
-    '“makes sense”'
-  ];
-  // v3 cadence (2026-05-21, locked at 1.6s to match homepage):
-  // Jo considered 1.4s, reverted to 1.6s after testing. Slower pace
-  // gives the rotation room to breathe; visitor can read each phrase
-  // before the next swap.
-  var ROTATION_MS = 1600;
-  var FADE_MS = 300;
-  var idx = 0;
-  var paused = false;
-  var inViewport = true;
-
-  // Pause rotation when section is off-screen (perf + battery friendly)
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { inViewport = entry.isIntersecting; });
-    }, { threshold: 0 });
-    observer.observe(el);
-  }
-
-  setInterval(function () {
-    if (paused || !inViewport) return;
-    idx = (idx + 1) % VALUES.length;
-    var newVal = VALUES[idx];
-    el.style.opacity = '0';
-    setTimeout(function () {
-      el.textContent = newVal;
-      el.style.opacity = '1';
-    }, FADE_MS);
-  }, ROTATION_MS);
-})();
-</script>
+</div></div>
 </body>
 </html>

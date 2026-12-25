@@ -1,924 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Joseph D. Tingling and Hugonomy Systems</title>
+  <meta name="description" content="Meet the founder of Hugonomy Systems and explore the ideas behind FoldSpace, including passive mode, cognitive offloading and automation bias.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="Joseph D. Tingling MD/PhD">
-  <meta name="theme-color" content="#050816">
-  <title>About — Hugonomy Systems</title>
-  <link rel="stylesheet" href="/website-analytics.css">
-  <script src="/website-analytics.js" defer></script>
-  <meta name="description" content="Joseph D. Tingling MD/PhD — physician-scientist and founder of Hugonomy Systems, building tools that help people stay aware while using AI.">
-  <meta property="og:title" content="About — Hugonomy Systems">
-  <meta property="og:description" content="Joseph D. Tingling MD/PhD — physician-scientist and founder building tools that help people stay aware while using AI.">
-  <meta property="og:image" content="https://hugonomy.com/assets/images/hero-lifestyle-hud.jpg">
-  <meta property="og:url" content="https://hugonomy.com/about.html">
+  <meta name="theme-color" content="#283657">
+  <link rel="canonical" href="https://hugonomy.com/about">
+  <meta property="og:title" content="About Joseph D. Tingling and Hugonomy Systems">
+  <meta property="og:description" content="Meet the founder of Hugonomy Systems and explore the ideas behind FoldSpace, including passive mode, cognitive offloading and automation bias.">
+  <meta property="og:image" content="https://hugonomy.com/assets/foldspace/chatgpt-mirror.png">
+  <meta property="og:url" content="https://hugonomy.com/about">
   <meta property="og:site_name" content="Hugonomy Systems">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="About - Hugonomy Systems">
-  <meta name="twitter:description" content="Joseph D. Tingling MD/PhD - physician-scientist and founder building tools that help people stay aware while using AI.">
-  <meta name="twitter:image" content="https://hugonomy.com/assets/images/hero-lifestyle-hud.jpg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="128x128" href="assets/icons/icon128.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <style>
-    .about-hero { padding: 140px 24px 80px; text-align: center; position: relative; overflow: hidden; }
-    .about-hero::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(79,172,254,0.07) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .founder-section { padding: 80px 0; }
-    .founder-portrait-block { display: grid; grid-template-columns: auto auto 1fr; align-items: start; gap: 32px; margin-bottom: 56px; }
-    .founder-portrait-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .founder-portrait-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--brand-blue); text-align: center; }
-    .founder-portrait-img { width: 190px; min-width: 190px; height: 220px; object-fit: cover; border-radius: 20px; border: 1px solid var(--brand-border); box-shadow: 0 0 40px rgba(108,166,255,0.15); }
-    .founder-portrait-img--grad { border-color: rgba(34,197,94,0.35); box-shadow: 0 0 40px rgba(34,197,94,0.15); object-position: top; }
-    .founder-portrait-img--glyph { border-color: rgba(142,68,173,0.35); box-shadow: 0 0 40px rgba(142,68,173,0.2); }
-    .founder-portrait-meta { display: flex; flex-direction: column; justify-content: center; padding-top: 8px; }
-    .founder-portrait-name { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 10px; }
-    .founder-portrait-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .founder-badge { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; }
-    .founder-badge--ceo { background: rgba(108,166,255,0.12); color: var(--brand-blue); border: 1px solid rgba(108,166,255,0.25); }
-    .founder-badge--vibe { background: rgba(142,68,173,0.12); color: #c77dff; border: 1px solid rgba(142,68,173,0.25); }
-    .founder-portrait-tagline { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
-    .founder-glyph-desc { color: var(--text-muted); font-size: 0.85rem; }
-    @media (max-width: 860px) {
-      .founder-portrait-block { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
-      .founder-portrait-meta { grid-column: 1 / -1; text-align: center; }
-      .founder-portrait-badges { justify-content: center; }
-    }
-    @media (max-width: 480px) {
-      .founder-portrait-block { grid-template-columns: 1fr; }
-      .founder-portrait-img { width: 100%; min-width: unset; height: 220px; }
-    }
-    .founder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 48px; }
-    @media (max-width: 700px) { .founder-grid { grid-template-columns: 1fr; } }
-    .founder-bio p { color: var(--text-secondary); font-size: 0.97rem; line-height: 1.75; margin-bottom: 18px; }
-    .founder-bio p:last-child { margin-bottom: 0; }
-    a.paper-link {
-      color: var(--brand-blue);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(108,166,255,0.35);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    a.paper-link:hover {
-      color: #94c2ff;
-      border-bottom-color: rgba(108,166,255,0.7);
-    }
-    .founder-aside { display: flex; flex-direction: column; gap: 16px; }
-    .founder-aside-card {
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 14px; padding: 22px 24px;
-    }
-    .founder-aside-card h4 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-blue); margin-bottom: 8px; }
-    .founder-aside-card p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.55; }
-    /* Linked card variant — whole card is clickable, h4 gets an arrow
-       affordance so the link nature is discoverable. */
-    a.founder-aside-card {
-      display: block; text-decoration: none; color: inherit;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
-    }
-    a.founder-aside-card:hover {
-      border-color: rgba(108,166,255,0.45);
-      background: rgba(108,166,255,0.06);
-      transform: translateY(-1px);
-    }
-    a.founder-aside-card h4::after {
-      content: ' \2197';
-      font-size: 0.78rem;
-      color: var(--brand-blue);
-      margin-left: 4px;
-      opacity: 0.7;
-      transition: opacity 0.2s, transform 0.15s;
-      display: inline-block;
-    }
-    a.founder-aside-card:hover h4::after {
-      opacity: 1; transform: translate(2px, -2px);
-    }
-    .mission-section { background: var(--brand-mid); padding: 80px 0; }
-    .mission-quote {
-      max-width: 760px; margin: 48px auto 0;
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-left: 4px solid var(--brand-blue);
-      border-radius: 0 16px 16px 0; padding: 36px 40px;
-    }
-    .mission-quote p { font-size: 1.05rem; line-height: 1.75; color: var(--text-primary); margin-bottom: 16px; }
-    .mission-quote p:last-of-type { margin-bottom: 0; }
-    .mission-quote cite { display: block; margin-top: 20px; font-size: 0.85rem; color: var(--text-muted); font-style: normal; }
-    .mission-position-pointer {
-      max-width: 760px; margin: 28px auto 0;
-      text-align: center;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-    .mission-position-pointer a {
-      color: var(--brand-blue);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(108,166,255,0.35);
-      transition: border-color 0.2s;
-    }
-    .mission-position-pointer a:hover {
-      border-bottom-color: rgba(108,166,255,0.7);
-    }
-    .approach-section { padding: 80px 0; }
-    .approach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 48px; }
-    .approach-card {
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 14px; padding: 24px;
-    }
-    .approach-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
-    .approach-card p { color: var(--text-secondary); font-size: 0.87rem; line-height: 1.6; }
-    .collab-section { background: var(--brand-mid); padding: 80px 0; }
-    .collab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
-    .collab-card {
-      background: var(--brand-card); border: 1px solid var(--brand-border);
-      border-radius: 14px; padding: 28px; text-align: center;
-    }
-    .collab-card .icon { font-size: 1.8rem; margin-bottom: 12px; }
-    .collab-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
-    .collab-card p { color: var(--text-secondary); font-size: 0.87rem; line-height: 1.5; margin-bottom: 16px; }
-    .collab-card a {
-      display: inline-block; font-size: 0.82rem; color: var(--brand-blue);
-      text-decoration: none; border: 1px solid rgba(79,172,254,0.3);
-      padding: 6px 14px; border-radius: 20px; transition: background 0.2s;
-    }
-    .collab-card a:hover { background: rgba(79,172,254,0.08); }
-    .about-awareness-section { background: var(--brand-mid); padding: 0 0 88px; }
-    .about-awareness-card {
-      max-width: 980px; margin: 0 auto;
-      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 28px 72px rgba(0,0,0,0.34);
-    }
-    .about-awareness-image {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .about-awareness-caption {
-      padding: 18px 24px 22px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      line-height: 1.65;
-      background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(5,8,22,0.18) 100%);
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    .about-awareness-caption strong {
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-    @media (max-width: 640px) {
-      .about-awareness-section { padding: 0 0 72px; }
-      .about-awareness-card { border-radius: 20px; }
-      .about-awareness-caption {
-        padding: 16px 18px 18px;
-        font-size: 0.88rem;
-        line-height: 1.6;
-      }
-    }
-  </style>
-  <link rel="canonical" href="https://hugonomy.com/about.html">
+  <meta name="twitter:title" content="About Joseph D. Tingling and Hugonomy Systems">
+  <meta name="twitter:description" content="Meet the founder of Hugonomy Systems and explore the ideas behind FoldSpace, including passive mode, cognitive offloading and automation bias.">
+  <meta name="twitter:image" content="https://hugonomy.com/assets/foldspace/chatgpt-mirror.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/systems.css">
+  <link rel="stylesheet" href="/assets/css/systems-about.css">
+  <link rel="stylesheet" href="/assets/css/systems-layout.css">
+  <link rel="stylesheet" href="/website-analytics.css">
+  <script defer src="/website-analytics.js"></script>
+  <script defer src="/hugonomy-radio.js"></script>
+  <script defer src="/assets/js/systems.js"></script>
 </head>
-<body>
-
-<nav aria-label="Site navigation">
-  <div class="nav-inner">
-    <a class='nav-logo' href='/'>
-      <img src="assets/icons/icon128.png" alt="VibeAI FoldSpace icon">
-      <span class="nav-logo-text">Hugonomy Systems</span>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href='/'>Home</a>
-      <a href='/vision'>Vision</a>
-      <a class='nav-active' href='/about'>About</a>
-      <a href='/news'>News &amp; Media</a>
-      <a href='/shape'>Shape</a>
-      <a href='/privacy'>Privacy</a>
-      <a class='btn-nav' href='/#install-actions'>Install Free</a>
-    </div>
-    <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false" onclick="toggleNav()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<!-- ── Page section nav (in-page jump nav) ─────────────────────────────── -->
-<nav class="section-nav" id="sectionNav" aria-label="Page sections">
-  <button type="button" class="section-nav-toggle" id="sectionNavToggle" aria-expanded="false" aria-controls="sectionNavList" onclick="toggleSectionNav()">
-    <span class="section-nav-toggle-icon" aria-hidden="true">&#9776;</span>
-    <span>Sections</span>
-  </button>
-  <ul class="section-nav-list" id="sectionNavList">
-    <li><a href="#founder" data-section="founder"><span class="section-nav-dot" aria-hidden="true"></span>Founder</a></li>
-    <li><a href="#why" data-section="why"><span class="section-nav-dot" aria-hidden="true"></span>Why It Matters</a></li>
-    <li><a href="#products" data-section="products"><span class="section-nav-dot" aria-hidden="true"></span>Products</a></li>
-    <li><a href="#support" data-section="support"><span class="section-nav-dot" aria-hidden="true"></span>Support</a></li>
-  </ul>
-</nav>
-
-<header class="about-hero">
-  <div class="container">
-    <div class="page-brand-strip">
-      <img src="assets/images/logo-vibeai-foldspace.png" alt="VibeAI FoldSpace by Hugonomy Systems" class="page-brand-logo">
-    </div>
-    <p class="section-label">About</p>
-    <h1 class="section-title page-hero-title">
-      Built by a physician-scientist.<br>
-      <span class="gradient-text">For people who still want to think.</span>
-    </h1>
-    <p class="page-hero-sub">
-      Hugonomy Systems is a bootstrapped company building tools that help people
-      stay aware while using AI. Founded in Urbana, Illinois.
-      <br><a href="#glossary" class="glossary-inline glossary-hero-link">↓ New to the terminology? See our plain-English glossary</a>
-    </p>
-  </div>
-</header>
-
-<!-- ── Founder ───────────────────────────────────────────────────────── -->
-<section class="founder-section" id="founder">
-  <div class="container">
-    <p class="section-label">The founder</p>
-    <h2 class="section-title">Joseph D. Tingling, MD/PhD</h2>
-
-    <div class="founder-portrait-block">
-      <div class="founder-portrait-col">
-        <img src="assets/images/jo-graduation.jpg" alt="Joseph D. Tingling in MD/PhD regalia — Texas A&M University" class="founder-portrait-img founder-portrait-img--grad">
-        <p class="founder-portrait-caption">MD/PhD · Texas A&amp;M University</p>
-      </div>
-      <img src="assets/images/jo-ceo-portrait.jpg" alt="Joseph D. Tingling — Founder & CEO, Hugonomy Systems" class="founder-portrait-img">
-      <div class="founder-portrait-meta">
-        <p class="founder-portrait-name">Joseph D. Tingling, MD/PhD</p>
-        <div class="founder-portrait-badges">
-          <span class="founder-badge founder-badge--ceo">Founder &amp; CEO — Hugonomy Systems</span>
-          <span class="founder-badge founder-badge--vibe">Vibecoding Glyphweaver</span>
-        </div>
-        <p class="founder-portrait-tagline">
-          Physician-scientist. Systems thinker. Building tools that help people stay
-          clear and intentional while using AI — one careful line of code at a time.<br><br>
-          <em class="founder-glyph-desc">The Glyphweaver codes through symbol, pattern, and coherence — weaving language, logic, and meaning into systems that think alongside humans.</em>
-        </p>
-      </div>
-    </div>
-
-    <div class="founder-grid">
-      <div class="founder-bio">
-        <p>
-          Joseph Tingling is a physician-scientist, systems thinker, and the founder of Hugonomy Systems.
-          He completed his MD/PhD at Texas A&amp;M University, then returned to his home country of Jamaica
-          during the COVID-19 pandemic to serve at Sav-La-Mar Public General Hospital — providing critical
-          care and research support during a period of global uncertainty.
-        </p>
-        <p>
-          After that work, he joined the University of Illinois Urbana-Champaign (UIUC) to conduct
-          advanced research in virology and neuroinflammation. His publication in
-          <a class="paper-link"
-             href="https://www.sciencedirect.com/science/article/pii/S2666354624001698"
-             target="_blank" rel="noopener noreferrer"><em>Brain,
-          Behavior, &amp; Immunity &mdash; Health</em> (2024)</a> reflects his commitment to rigorous, translational
-          science and the study of human resilience under stress.
-        </p>
-        <p>
-          Today, Joseph is applying his scientific training to a new problem: helping people stay aware,
-          intentional, and grounded while using AI. Hugonomy Systems is his response —
-          a bootstrapped effort to build practical tools for that job.
-        </p>
-        <p>
-          Working from a studio in Urbana, Illinois, he designs, codes, and iterates on Hugonomy's
-          technology with a focus on real-world impact, ethical design, and human-centered communication.
-        </p>
-      </div>
-      <div class="founder-aside">
-        <div class="founder-aside-card">
-          <h4>Education</h4>
-          <p>MD/PhD — Texas A&amp;M University<br>Research: Virology &amp; Neuroinflammation, UIUC</p>
-        </div>
-        <div class="founder-aside-card">
-          <h4>Clinical</h4>
-          <p>Critical care physician, Sav-La-Mar Public General Hospital, Jamaica (COVID-19 response)</p>
-        </div>
-        <a class="founder-aside-card"
-           href="https://www.sciencedirect.com/science/article/pii/S2666354624001698"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="Read Joseph Tingling's paper in Brain, Behavior, &amp; Immunity - Health (opens in new tab)">
-          <h4>Publication</h4>
-          <p><em>Brain, Behavior, &amp; Immunity &mdash; Health</em>, 2024 &mdash; human resilience under neuroinflammatory stress</p>
-        </a>
-        <div class="founder-aside-card">
-          <h4>Marks</h4>
-          <p>Hugonomy&trade;, VibeAI&trade;, FoldSpace&trade;,<br>HugoScore&trade;, Thinking Mirror&trade;</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Founder Timeline ──────────────────────────────────────────────── -->
-<section class="founder-timeline-section">
-  <div class="container">
-    <p class="section-label">The journey</p>
-    <h2 class="section-title">From Jamaica to UIUC to Hugonomy.</h2>
-    <div class="founder-timeline">
-
-      <div class="founder-timeline-node">
-        <div class="founder-timeline-dot">&#x1F1EF;&#x1F1F2;</div>
-        <div class="founder-timeline-body">
-          <p class="founder-timeline-year">2020 – 2021</p>
-          <h4>Jamaica — COVID-19 Response</h4>
-          <p>Critical care physician at Sav-La-Mar Public General Hospital during the pandemic. Frontline medicine under global uncertainty.</p>
-        </div>
-      </div>
-
-      <div class="founder-timeline-node">
-        <div class="founder-timeline-dot">&#x1F52C;</div>
-        <div class="founder-timeline-body">
-          <p class="founder-timeline-year">Urbana, Illinois</p>
-          <h4>UIUC &mdash; Neuroinflammation Research</h4>
-          <p>Advanced research in virology and neuroinflammation at the University of Illinois Urbana-Champaign. Published in
-            <a class="paper-link"
-               href="https://www.sciencedirect.com/science/article/pii/S2666354624001698"
-               target="_blank" rel="noopener noreferrer"><em>Brain, Behavior, &amp; Immunity &mdash; Health</em> (2024)</a>.</p>
-        </div>
-      </div>
-
-      <div class="founder-timeline-node">
-        <div class="founder-timeline-dot">&#x1F680;</div>
-        <div class="founder-timeline-body">
-          <p class="founder-timeline-year">2025 – Present</p>
-          <h4>Hugonomy Systems — Urbana, IL</h4>
-          <p>Bootstrapped. Building tools that help people stay aware while using AI. Vibe<span class="vibe-ai">AI</span> FoldSpace live on Chrome &amp; Edge.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── Mission ───────────────────────────────────────────────────────── -->
-<section class="mission-section">
-  <div class="container">
-    <p class="section-label">Mission</p>
-    <h2 class="section-title">Think with AI. Not through it.</h2>
-    <div class="mission-quote">
-      <p>
-        Our mission is to restore clarity and trust to digital communication by addressing the massive
-        cost of cognitive misalignment in the modern economy.
-      </p>
-      <p>
-        Through human-centered AI systems and interfaces, we're building tools that help
-        professionals across medicine, law, science, engineering, and enterprise stay aware,
-        intentional, and in control while using AI.
-      </p>
-      <p>
-        We build within Google's Chrome ecosystem and Microsoft's Edge platform — not to replace their
-        tools, but to complement them with the reflection and oversight tools needed for high-stakes,
-        human-centered work.
-      </p>
-      <p>
-        The goal is simple: enhance clarity, agency, and intentional thinking across the AI tools
-        people already rely on.
-      </p>
-      <cite>— J. D. Tingling, MD/PhD · Founder &amp; CEO, Hugonomy Systems · Urbana, Illinois, 2026</cite>
-    </div>
-    <p class="mission-position-pointer">
-      For the full philosophical position behind this work &mdash; the human-AI cognition framework, the
-      three-state engagement model, and the cited research &mdash;
-      <a href="/vision#position-statement">read Joseph's position statement &rarr;</a>
-    </p>
-  </div>
-</section>
-
-<!-- ── Why it matters (moved from homepage 2026-05-21 — homepage consolidation) -->
-<section id="why" class="why-section">
-  <div class="container">
-    <p class="section-label">Why it matters</p>
-    <h2 class="section-title">AI is powerful. Passive use is the risk.</h2>
-    <p class="section-sub">
-      The problem isn't AI. It's how we use it. Passive acceptance quietly erodes
-      critical thinking — and most people don't notice until it's gone.
-    </p>
-    <div class="why-grid">
-      <div class="why-block">
-        <p class="why-stat">100%</p>
-        <p class="why-label">Local — nothing leaves your browser</p>
-      </div>
-      <div class="why-block">
-        <p class="why-stat">3</p>
-        <p class="why-label">AI platforms supported: ChatGPT, Claude, Gemini</p>
-      </div>
-      <div class="why-block">
-        <p class="why-stat">0</p>
-        <p class="why-label">Accounts, servers, or cloud processing required</p>
-      </div>
-      <div class="why-block">
-        <p class="why-stat">4</p>
-        <p class="why-label">Independent studies confirm reflective AI use builds cognition</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Approach ───────────────────────────────────────────────────────── -->
-<section class="approach-section">
-  <div class="container">
-    <p class="section-label">How we build</p>
-    <h2 class="section-title">Lean. Rigorous. Human-centered.</h2>
-    <p class="section-sub">
-      Hugonomy is built through a disciplined, research-grounded development process.
-    </p>
-    <div class="approach-grid">
-      <div class="approach-card">
-        <h4>Founder-led research &amp; design</h4>
-        <p>Product decisions are grounded in neuroscience, cognitive science, and real clinical observation — not market trends.</p>
-      </div>
-      <div class="approach-card">
-        <h4>Multi-AI cross-validation</h4>
-        <p>An internal AI Council cross-validates every major decision — architecture, policy, privacy, and store submission — before shipping.</p>
-      </div>
-      <div class="approach-card">
-        <h4>Capital-efficient iteration</h4>
-        <p>Lean and bootstrapped. Rapid iteration on real-world user feedback. No bloat, no feature theater.</p>
-      </div>
-      <div class="approach-card">
-        <h4>Human-centered governance</h4>
-        <p>Emotional safety and user consent are architectural constraints, not afterthoughts. The governance model is built before the product, not after.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Why Local-First (moved from homepage 2026-05-21 — homepage consolidation) -->
-<section class="local-first-section">
-  <div class="container">
-    <p class="section-label">Why local-first</p>
-    <h2 class="section-title">Your thinking stays yours.</h2>
-    <p class="section-sub">
-      Local-first isn't a feature we added. It's the constraint we built around.
-    </p>
-    <div class="local-first-grid">
-      <div class="local-first-card">
-        <span class="local-first-icon">&#x1F512;</span>
-        <h4>Privacy by architecture</h4>
-        <p>Every analysis runs in your browser. Nothing is transmitted to any server — not your conversation, not your stage data, not your bookmarks. Ever.</p>
-      </div>
-      <div class="local-first-card">
-        <span class="local-first-icon">&#x26A1;</span>
-        <h4>Instant and always-on</h4>
-        <p>No network round-trip. No latency. No offline failure. The HUD responds in real time because it never leaves your machine.</p>
-      </div>
-      <div class="local-first-card">
-        <span class="local-first-icon">&#x1F9F1;</span>
-        <h4>Trusted by design</h4>
-        <p>Cloud processing is architecturally impossible in Vibe<span class="vibe-ai">AI</span> FoldSpace — not just disabled. There is no infrastructure to breach, no database to leak.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Hugonomy Stack / Product Family (moved from homepage 2026-05-21) -->
+<body data-system-page="about">
+<div id="page"><div class="document-view">
+<a href="#main-content" class="review-skip">Skip to main content</a><nav aria-label="Site navigation">
+<div class="nav-inner">
+<a aria-label="Hugonomy Systems homepage" class="nav-logo" href="/foldspace">
+<img alt="VibeAI FoldSpace icon" src="/assets/icons/icon128.png" loading="eager" style="aspect-ratio:auto 128/128"/>
+<span class="nav-logo-text">Hugonomy Systems</span>
+</a>
+<div class="nav-links" id="navLinks">
+<a href="/">Home</a>
+<a href="/foldspace">Systems</a>
+<a href="/business/">Business</a>
+<a href="/foldspace#research">Research</a><a href="/vision">Vision</a>
+<a aria-current="page" class="nav-active" href="/about">About</a>
+<a href="/news">News &amp; Media</a>
+<a href="/foldspace#contact">Contact</a>
+<a aria-label="FoldSpace extension privacy policy" href="/privacy">Privacy</a>
+<a class="btn-nav" href="/foldspace#install-actions">Install Free</a>
+</div>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation" class="nav-hamburger" id="navHamburger" type="button">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav><nav aria-label="Page sections" class="section-nav" id="sectionNav">
+<button aria-controls="sectionNavList" aria-expanded="false" class="section-nav-toggle" id="sectionNavToggle" type="button">
+<span aria-hidden="true" class="section-nav-toggle-icon">☰</span>
+<span>Sections</span>
+</button>
+<ul class="section-nav-list" id="sectionNavList"><li><a data-section="founder" href="#founder"><span aria-hidden="true" class="section-nav-dot"></span>Founder</a></li><li><a data-section="why" href="#why"><span aria-hidden="true" class="section-nav-dot"></span>Why it matters</a></li><li><a data-section="glossary" href="#glossary"><span aria-hidden="true" class="section-nav-dot"></span>Key concepts</a></li><li><a data-section="products" href="#products"><span aria-hidden="true" class="section-nav-dot"></span>Products</a></li><li><a data-section="support" href="#support"><span aria-hidden="true" class="section-nav-dot"></span>Support</a></li></ul>
+</nav><main id="main-content" tabindex="-1"><header id="founder" class="ed-founder ed-panel"><div class="ed-wrap ed-profile">
+<div class="ed-copy"><p class="ed-kicker">About the founder</p><h1>Why I built <span class="gradient-text">FoldSpace</span></h1>
+<p class="ed-intro">Sometimes “thanks” means I’ve checked the answer and I’m ready to move on. Sometimes it means the answer sounded good and I stopped asking questions.</p>
+<p>I’m Joseph D. Tingling, a physician-scientist and the founder of Hugonomy Systems. I trained at Texas A&amp;M, returned home to Jamaica to work at Sav-La-Mar Public General Hospital during the pandemic, and later studied how viral infection affects the brain at the University of Illinois Urbana-Champaign.</p><p>Today I’m building FoldSpace in Urbana, Illinois.</p>
+<p class="ed-source"><a href="#glossary">Explore key concepts ↓</a><a href="https://experts.illinois.edu/en/publications/prophylactic-clemastine-treatment-improves-influenza-a-virus-indu/" class="" target="_blank" rel="noopener noreferrer">Influenza and cognition in mice · 2024 ↗</a></p>
+</div><figure class="ed-portrait"><img src="/assets/images/jo-graduation.jpg" width="853" height="1280" alt="Joseph D. Tingling in graduation regalia at Texas A&amp;M University"/><figcaption><strong>Joseph D. Tingling, MD/PhD</strong><span>Founder of Hugonomy Systems</span></figcaption></figure></div></header>
+<section id="why" class="ed-panel ed-band"><div class="ed-wrap ed-two">
+<div class="ed-copy"><p class="ed-kicker">Why it matters</p><h2>What would you check?</h2><p>You ask AI to polish a line on your résumé. It gives you credit for work you never claimed.</p><p>You reply “Looks great, thanks!” In this example, that short reply turns the orb yellow. FoldSpace can’t verify your work history, but the reminder gives you a chance to check the draft.</p></div>
+<div class="ed-example"><p class="ed-kicker">When AI rewrites your résumé</p><p>You wrote “Helped coordinate our office move.” The AI says you led a team of 10 and finished two weeks early. Did you lead the move? Where did those numbers come from?</p>
+<a class="ed-link" href="/foldspace#screenshots">Preview the upcoming 2.24 release →</a></div>
+</div></section>
+<section id="glossary" class="ed-panel"><div class="ed-wrap ed-two ed-gloss">
+<div><p class="ed-kicker">Key concepts</p><h2>What does <span class="ed-gold">yellow</span> mean?</h2><p class="ed-deck">A quick “thanks” might mean you’ve checked the answer. It might also mean you’re ready to move on without checking.</p>
+<a class="ed-link" href="/foldspace#the-moment">See the key moment →</a></div>
+<div class="ed-defs"><div class="glossary-item" id="passive-mode"><button aria-controls="passive-mode-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Passive Mode</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="passive-mode-meaning"><p>FoldSpace can turn the orb yellow after a reply like “Looks great, thanks!” You can check the answer or carry on.</p><a class="ed-link" href="/foldspace#screenshots">Watch the orb turn yellow →</a></div></div><div class="glossary-item" id="thinking-mirror"><button aria-controls="thinking-mirror-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Thinking Mirror</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="thinking-mirror-meaning"><p>A panel beside your chat that offers a question to consider. You can open it yourself, or it can appear after a short reply.</p><a class="ed-link" href="/foldspace#live-demo">Try the example →</a></div></div><div class="glossary-item" id="hugo-orb"><button aria-controls="hugo-orb-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Hugo Orb</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="hugo-orb-meaning"><p>The colored circle beside the chat. Read the label next to it to see which conversation pattern FoldSpace has picked up. Yellow means Passive Mode.</p><a class="ed-link" href="/foldspace#screenshots">Compare the three platforms →</a></div></div><div class="glossary-item" id="fluency-trap"><button aria-controls="fluency-trap-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">The Fluency Trap</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="fluency-trap-meaning"><p>A sentence can sound so polished that you overlook a mistake. “Led a team of 10” reads well, but did you lead that team?</p><a class="ed-link" href="/foldspace#research">Explore the research →</a></div></div><div class="glossary-item" id="metacognition"><button aria-controls="metacognition-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Metacognition</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="metacognition-meaning"><p>Thinking about how you reached a conclusion. Why did I accept that edit? Did I check it against my notes, or did it just sound more professional?</p><a class="ed-link" href="/vision#study">Read the study proposal →</a></div></div><div class="glossary-item" id="automation-bias"><button aria-controls="automation-bias-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Automation bias</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="automation-bias-meaning"><p>Giving a tool’s suggestion more weight than your own evidence. You remember helping with the move, but you keep the word “led” because the AI chose it.</p><a class="ed-link" href="/foldspace#the-moment">See a quick reply →</a></div></div><div class="glossary-item" id="cognitive-offloading"><button aria-controls="cognitive-offloading-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Cognitive offloading</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="cognitive-offloading-meaning"><p>Letting a tool handle part of a task. You can ask AI to shorten a résumé while you check each claim against your work history.</p><a class="ed-link" href="/vision#position-statement">Read the position statement →</a></div></div><div class="glossary-item" id="human-agency"><button aria-controls="human-agency-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Human agency</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="human-agency-meaning"><p>Having the final say. You can keep the shorter wording, remove the invented details and describe what you actually did.</p><a class="ed-link" href="/vision">Explore the vision →</a></div></div>
+<details class="ed-extra"><summary>More terms from the research and Vision pages</summary><div class="glossary-item" id="delegable"><button aria-controls="delegable-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Delegable</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="delegable-meaning"><p>Work you can hand to someone or something else. You can ask a tool to format your notes and still decide which arguments deserve space.</p></div></div><div class="glossary-item" id="cognitive-atrophy"><button aria-controls="cognitive-atrophy-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Cognitive atrophy</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="cognitive-atrophy-meaning"><p>A proposed weakening of a skill with less practice. A brief chat reply cannot show that someone has lost a skill.</p></div></div><div class="glossary-item" id="cognitive-sovereignty"><button aria-controls="cognitive-sovereignty-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Cognitive sovereignty</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="cognitive-sovereignty-meaning"><p>The freedom to decide what you believe, what you value and how you reach a conclusion.</p></div></div><div class="glossary-item" id="awareness-layer"><button aria-controls="awareness-layer-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Awareness layer</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="awareness-layer-meaning"><p>A small cue alongside your work that can draw attention to something worth checking.</p></div></div><div class="glossary-item" id="cognitive-awareness-infrastructure"><button aria-controls="cognitive-awareness-infrastructure-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Cognitive awareness infrastructure</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="cognitive-awareness-infrastructure-meaning"><p>The tools and habits a group uses to review an answer, such as keeping a record of assumptions and sources.</p></div></div><div class="glossary-item" id="cognitive-engagement-architecture"><button aria-controls="cognitive-engagement-architecture-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Cognitive engagement architecture</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="cognitive-engagement-architecture-meaning"><p>How a tool gives people opportunities to ask questions, challenge an answer or add their own judgment.</p></div></div><div class="glossary-item" id="cognitive-governance"><button aria-controls="cognitive-governance-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Cognitive governance</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="cognitive-governance-meaning"><p>How a team decides which choices it can delegate and who has the authority to step in.</p></div></div><div class="glossary-item" id="governance-codex"><button aria-controls="governance-codex-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Governance Codex</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="governance-codex-meaning"><p>A written account of who can make a decision, what needs checking and how to raise concerns.</p></div></div><div class="glossary-item" id="mental-thread"><button aria-controls="mental-thread-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Mental thread</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="mental-thread-meaning"><p>The question or purpose you want to keep in mind as a conversation grows.</p></div></div><div class="glossary-item" id="reasoning-arc"><button aria-controls="reasoning-arc-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Reasoning arc</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="reasoning-arc-meaning"><p>How you got from a question to a decision, including the evidence that changed your mind.</p></div></div><div class="glossary-item" id="zpd"><button aria-controls="zpd-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Zone of proximal development</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="zpd-meaning"><p>A task just beyond what you can do alone may become possible with a little help. A hint lets you practice the next step.</p></div></div><div class="glossary-item" id="cognitive-co-evolution"><button aria-controls="cognitive-co-evolution-meaning" aria-expanded="false" class="glossary-row" type="button"><span class="glossary-term">Cognitive co-evolution</span><span aria-hidden="true" class="glossary-icon">+</span></button><div class="glossary-body" id="cognitive-co-evolution-meaning"><p>The idea that people adapt to AI as the tools themselves change. How skills will change over time is an open question.</p></div></div></details></div>
+</div></section>
 <section class="product-family-section" id="products">
-  <div class="container">
-    <p class="section-label">The Hugonomy stack</p>
-    <h2 class="section-title">Three products. Three horizons.</h2>
-    <p class="section-sub">FoldSpace exists now. Lens is next. Council is longer-term.</p>
-    <div class="product-family-grid">
-      <div class="product-family-card product-family-card--live">
-        <img src="assets/images/logo-vibeai-foldspace.png" alt="VibeAI FoldSpace" class="product-family-logo">
-        <p class="product-family-desc">Real-time cognitive HUD for AI conversations. Live now on Chrome &amp; Edge.</p>
-        <span class="stack-badge stack-badge--live">Live now</span>
-      </div>
-      <div class="product-family-card">
-        <img src="assets/images/logo-allminds-lens.png" alt="AllMinds Lens" class="product-family-logo">
-        <p class="product-family-desc">Cross-session continuity for your thinking across multiple AI sessions.</p>
-        <span class="stack-badge stack-badge--next">Next</span>
-      </div>
-      <div class="product-family-card">
-        <img src="assets/images/logo-allminds-council.jpg" alt="AllMinds Council" class="product-family-logo">
-        <p class="product-family-desc">Human-governed multi-agent work with explicit oversight.</p>
-        <span class="stack-badge stack-badge--horizon">Horizon</span>
-      </div>
-    </div>
-    <a class='btn-secondary product-family-cta' href='/vision'>See the full vision &rarr;</a>
-  </div>
-</section>
-
-<!-- ── Glossary ───────────────────────────────────────────────────────── -->
-<section class="glossary-section" id="glossary">
-  <div class="container">
-    <p class="section-label">Key concepts</p>
-    <h2 class="section-title">Words we use. What they mean.</h2>
-    <p class="section-sub glossary-sub">Plain English — no PhD required. Click any term to expand.</p>
-    <div class="glossary-list">
-
-      <div class="glossary-item" id="metacognition">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Metacognition <span class="glossary-pronounce">meta-cog-NI-shun</span></span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>Thinking about your own thinking. The part of your brain that steps back and asks: "Wait — am I actually understanding this, or just processing it?" It's the first thing to go when you're on autopilot. VibeAI FoldSpace is designed to trigger it.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/vision#study'>Vision — The Open Question</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="cognitive-offloading">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Cognitive Offloading</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>Handing a mental task to something outside your brain — a calculator, a notepad, or an AI. Not inherently bad. The problem is when you start offloading <em>understanding itself</em>, not just memory. That's when it starts to cost you.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/#research'>Home — The Science</a> · <a href='/vision'>Vision</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="delegable">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Delegable</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>A quality of mental work: how easily it can be handed off to something else — a calculator, a notepad, an AI. Remembering a phone number is highly delegable. Deciding what actually matters to you isn't. The shift Joseph names in the position statement: modern AI makes <em>understanding itself</em> feel delegable — and that's the part that costs you when your brain quietly stops doing it.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/vision#position-statement'>Vision — Position Statement</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="cognitive-atrophy">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Cognitive Atrophy</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>The gradual weakening of a mental skill from not using it — like a muscle you stop exercising. The slow drift from "I can figure this out" to "I'll just ask the AI." Gerlich (2025) found measurable evidence of this across 666 participants.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/#research'>Home — The Science</a> · <a href='/vision'>Vision — Layer 1</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="automation-bias">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Automation Bias</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>The tendency to trust what an automated system says — even when your own instinct says something different. Not a personal failing — a documented psychological pattern. Clinicians show it with diagnostic AI. You might show it with ChatGPT right now.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/#research'>Home — Fluency Trap diagram</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="fluency-trap">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">The Fluency Trap</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>AI responses are grammatically perfect and smooth. The brain registers that fluency as comprehension — so you feel like you understood it, even if you didn't really engage. The displacement is invisible from the inside.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/#research'>Home — The Science</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="passive-mode">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Passive Mode</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>What VibeAI FoldSpace calls the moment you accept an AI response without really engaging — a quick "ok thanks" or "got it." The extension detects this and activates the Thinking Mirror. Not a judgment. A mirror.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/'>Home — The Moment</a> · <a href='/vision'>Vision</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="thinking-mirror">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Thinking Mirror</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>The FoldSpace feature that activates on Passive Mode. Offers reflection prompts: "Challenge this answer," "Ask for evidence," "Add my own thinking." Not telling you what to think. Reminding you that you can.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/'>Home — The Moment</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="hugo-orb">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Hugo Orb</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>The glowing circular indicator at the top of the FoldSpace HUD. The orb is a single visual signal of how your conversation with AI is unfolding right now — cyan when you're exploring, blue when you're weighing options, purple when you're refining, and yellow the moment Passive Mode is detected. No numbers, no scores; just a color, a pulse, and a shape that shifts as your thinking shifts.</p>
-          <p>It doesn't track you. It reflects you. Reads only the conversation you're in, locally, and forgets when the session ends. Hover for the current state; ignore otherwise.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/'>Home &mdash; HUD preview</a> &middot; <a href='/news'>News &mdash; v2.22 release</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="cognitive-sovereignty">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Cognitive Sovereignty</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>Your right and ability to direct your own thinking — without it being replaced or eroded by an algorithm. The idea behind everything Hugonomy builds. AI can help you think. But the thinking has to stay yours.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/vision'>Vision</a> · <a href='/privacy'>Privacy Policy</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="awareness-layer">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Awareness Layer</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>A layer that sits alongside your AI work and helps you notice drift, overload, passive acceptance, or loss of focus while it is happening. On the public site, we usually explain this more simply as "tools that help you stay aware while using AI."</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> older site language, product strategy, and vision framing</p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="cognitive-awareness-infrastructure">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Cognitive Awareness Infrastructure</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>An internal Hugonomy phrase for products designed to help people stay clear, intentional, and in control while using AI. Useful internally, but too abstract for most first-time visitors — which is why the public site now uses plainer wording.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> older site language and internal planning</p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="cognitive-engagement-architecture">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Cognitive Engagement Architecture</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>The design idea behind FoldSpace: detect how engaged the user is, surface feedback in real time, and prompt reflection before passive acceptance becomes a habit.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> trust, IP, and internal product language</p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="cognitive-governance">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Cognitive Governance</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>The rules, permissions, review steps, and human sign-off that decide what an AI system may do, what requires oversight, and what should never be automated. In plain English: who gets to act, under what limits, and with whose approval.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> Vision, governance planning, and future-product framing</p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="governance-codex">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Governance Codex</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>An internal shorthand for a rules system that defines what AI agents are allowed to do, what must be reviewed, and what always stays human. In plainer language: policy, guardrails, and approval logic for AI-assisted work.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> older roadmap language and governance planning</p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="mental-thread">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Mental Thread</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>Your train of thought as it unfolds through a question, decision, or problem. It is the line of reasoning you are trying to hold onto before distraction, overload, or a polished AI answer pulls you away from it.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> older site language and vision framing</p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="reasoning-arc">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Reasoning Arc</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>The path your thinking takes over time as you move from question to evidence to decision. Useful as an internal phrase, but on the public site we usually explain it more simply as keeping continuity across sessions or staying connected to your own train of thought.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> older product and roadmap language</p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="zpd">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Zone of Proximal Development <span class="glossary-pronounce">ZPD</span></span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>Vygotsky's concept: the sweet spot where you grow — tasks just beyond what you can do alone, but reachable with support. A good teacher holds you there. AI used passively skips it entirely, giving you the answer before the struggle that builds understanding.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/vision#study'>Vision — The Open Question</a></p>
-        </div>
-      </div>
-
-      <div class="glossary-item" id="cognitive-co-evolution">
-        <button type="button" class="glossary-row" onclick="toggleGlossary(this)" aria-expanded="false">
-          <span class="glossary-term">Cognitive Co-evolution</span>
-          <span class="glossary-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="glossary-body">
-          <p>Human and AI thinking evolve together over time — but not always in the same direction. Reflective use can make you sharper. Passive use can make you weaker. Which way you drift depends on how you engage.</p>
-          <p class="glossary-used"><span class="glossary-used-label">Used in:</span> <a href='/#research'>Home — The Science</a></p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── Collaborate ───────────────────────────────────────────────────── -->
-<section class="collab-section">
-  <div class="container">
-    <p class="section-label">Get involved</p>
-    <h2 class="section-title">We're building in public.</h2>
-    <p class="section-sub">
-      Hugonomy is actively looking for collaborators, advisors, and investors who believe
-      people need better ways to stay in control of their thinking while using AI.
-    </p>
-    <div class="collab-grid">
-      <div class="collab-card">
-        <div class="icon">&#x1F4C8;</div>
-        <h4>Strategic investors</h4>
-        <p>Seeking seed-stage investors for 2026&ndash;2027. Enterprise AI governance &amp; compliance is projected to reach $68.2B by 2035 (Market.us, 2025).</p>
-        <a href="mailto:joseph@hugonomy.com">Reach out</a>
-      </div>
-      <div class="collab-card">
-        <div class="icon">&#x1F9EA;</div>
-        <h4>Co-creators &amp; collaborators</h4>
-        <p>Actively looking for technical specialists in cognitive science, ML, and browser extension development.</p>
-        <a href="mailto:joseph@hugonomy.com">Reach out</a>
-      </div>
-      <div class="collab-card">
-        <div class="icon">&#x1F52C;</div>
-        <h4>Advisors &amp; peer reviewers</h4>
-        <p>Exploring peer review collaborations and academic partnerships on cognitive engagement research.</p>
-        <a href="mailto:joseph@hugonomy.com">Reach out</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Support the project (moved from homepage 2026-05-21 — homepage consolidation) -->
-<section class="support-section" id="support">
-  <div class="container">
-    <p class="section-label">Support the project</p>
-    <h2 class="section-title">Help fund the research.</h2>
-    <p class="section-sub">
-      Vibe<span class="vibe-ai">AI</span> FoldSpace is free and always will be. If it's been useful,
-      consider supporting continued development.
-    </p>
-    <a href="https://buy.stripe.com/9B68wP61A4v08uP3zL4AU00"
-       target="_blank" rel="noopener noreferrer" class="btn-primary btn-primary--spaced">
-      Support Hugonomy Systems
-    </a>
-  </div>
-</section>
-
-<section class="about-awareness-section" aria-label="AI awareness stack visual">
-  <div class="container">
-    <figure class="about-awareness-card">
-      <img
-        src="/assets/images/news-awareness-stack-bg.jpg"
-        alt="AI awareness stack visual showing Hugonomy between human thinking and AI tools."
-        class="about-awareness-image"
-      >
-      <figcaption class="about-awareness-caption">
-        <strong>The tool category we're aiming for:</strong> Hugonomy sits alongside AI work to help preserve clarity, consent, focus, and control.
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="footer-cta">
-  <div class="container">
-    <img src="assets/images/logo-vibeai-foldspace.png" alt="VibeAI FoldSpace by Hugonomy Systems" class="footer-cta-logo">
-    <h2>Begin with FoldSpace.</h2>
-    <p>Local-first. Privacy-first. Your thinking stays yours.</p>
-    <div class="cta-group">
-      <a href="https://chromewebstore.google.com/detail/lkmfjgaahnmlncgaeocfgiohjiodiohi"
-         target="_blank" rel="noopener noreferrer" class="btn-primary">Add to Chrome</a>
-      <a href="https://microsoftedge.microsoft.com/addons/detail/kbdhbghaidmildhhbodkppnnhklmddfh"
-         target="_blank" rel="noopener noreferrer" class="btn-secondary">Add to Edge</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a class='nav-logo footer-logo' href='/'>
-        <img src="assets/icons/icon128.png" alt="Hugonomy Systems" class="footer-logo-img">
-        <span class="footer-logo-text">Hugonomy Systems&#x2122;</span>
-      </a>
-      <p class="footer-brand-desc">
-        Joseph D. Tingling MD/PhD &mdash; Founder<br>
+<div class="container">
+<p class="section-label">Products and plans</p>
+<h2 class="section-title">What we’re building</h2>
+<p class="section-sub">FoldSpace is available today. Lens and Council are longer-term projects.</p>
+<div class="product-family-grid">
+<div class="product-family-card product-family-card--live">
+<img alt="VibeAI FoldSpace" class="product-family-logo" src="/assets/images/logo-vibeai-foldspace.png" loading="lazy" style="aspect-ratio:auto 900/459"/>
+<p class="product-family-desc">A reminder beside your AI conversation on Chrome and Edge.</p>
+<span class="stack-badge stack-badge--live">Live now</span>
+</div>
+<div class="product-family-card">
+<img alt="AllMinds Lens" class="product-family-logo" src="/assets/images/logo-allminds-lens.png" loading="lazy" style="aspect-ratio:auto 2816/1536"/>
+<p class="product-family-desc">A project to help you remember why you made a decision in an earlier conversation.</p>
+<span class="stack-badge stack-badge--next">Next</span>
+</div>
+<div class="product-family-card">
+<img alt="AllMinds Council" class="product-family-logo" src="/assets/images/logo-allminds-council.jpg" loading="lazy" style="aspect-ratio:auto 1024/1024"/>
+<p class="product-family-desc">A longer-term idea for reviewing and approving work proposed by several AI agents.</p>
+<span class="stack-badge stack-badge--horizon">Horizon</span>
+</div>
+</div>
+<a class="btn-secondary product-family-cta" href="/vision">See the full vision →</a>
+</div>
+</section><section class="ed-panel" id="support"><div class="ed-wrap ed-two"><div><p class="ed-kicker">Get in touch</p><h2>Work with me</h2><p class="ed-deck">I’d like to hear from people who use these tools, study how we learn or want to help test the next idea.</p><a class="ed-link" href="mailto:joseph@hugonomy.com">Email Joseph <span aria-hidden="true">↗</span></a></div><div><p class="ed-kicker">Support the project</p><h2>Help fund the work</h2><p class="ed-deck">FoldSpace is free. If it’s useful to you, you can help fund its development.</p><a href="https://buy.stripe.com/9B68wP61A4v08uP3zL4AU00" class="ed-link" target="_blank" rel="noopener noreferrer">Support Hugonomy Systems ↗</a></div></div></section><section class="footer-cta">
+<div class="container">
+<img alt="VibeAI FoldSpace by Hugonomy Systems" class="footer-cta-logo" src="/assets/images/logo-vibeai-foldspace.png" loading="lazy" style="aspect-ratio:auto 900/459"/>
+<h2>Try FoldSpace.</h2>
+<p>FoldSpace runs in your browser alongside ChatGPT, Claude and Gemini.</p>
+<div class="cta-group">
+<a class="btn-primary" href="https://chromewebstore.google.com/detail/lkmfjgaahnmlncgaeocfgiohjiodiohi" rel="noopener noreferrer" target="_blank">Add to Chrome</a>
+<a class="btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/kbdhbghaidmildhhbodkppnnhklmddfh" rel="noopener noreferrer" target="_blank">Add to Edge</a>
+</div>
+</div>
+</section></main><footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<a aria-label="Hugonomy Systems homepage" class="nav-logo footer-logo" href="/foldspace">
+<img alt="Hugonomy Systems" class="footer-logo-img" src="/assets/icons/icon128.png" loading="eager" style="aspect-ratio:auto 128/128"/>
+<span class="footer-logo-text">Hugonomy Systems™</span>
+</a>
+<p class="footer-brand-desc">
+        Joseph D. Tingling MD/PhD — Founder<br/>
         Champaign-Urbana, Illinois, USA
       </p>
-    </div>
-    <nav aria-label="Footer navigation">
-      <div class="footer-links">
-        <a href='/'>Home</a>
-        <a href='/vision'>Vision</a>
-        <a href='/about'>About</a>
-        <a href='/news'>News &amp; Media</a>
-        <a href='/privacy'>Privacy</a>
-        <a href="mailto:joseph@hugonomy.com">Contact</a>
-      </div>
-    </nav>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; 2026 Hugonomy Systems&#x2122;. All rights reserved.</p>
-    <p>
-      <a href="https://discord.gg/B8AVMPwrdY" target="_blank" rel="noopener noreferrer" class="footer-social-link">Discord</a>
-      <a href="https://glyphweaveralpha.substack.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Substack</a>
-      <a href="https://www.youtube.com/@HugonomySystems" target="_blank" rel="noopener noreferrer" class="footer-social-link">YouTube</a>
-      <a href="https://www.linkedin.com/company/hugonomy-systems/" target="_blank" rel="noopener noreferrer" class="footer-social-link">LinkedIn</a>
-      <a href="https://www.reddit.com/r/AICognitiveWatch/" target="_blank" rel="noopener noreferrer" class="footer-social-link footer-social-link--last">Reddit</a>
-    </p>
-  </div>
-<p class="legacy-analytics"><button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics choices</button> · <a href="/website-notices.html#website-analytics">Website privacy notice</a></p>
+</div>
+<nav aria-label="Footer navigation">
+<div class="footer-links">
+<a href="/">Home</a>
+<a href="/foldspace">Systems</a>
+<a href="/business/">Business</a>
+<a href="/vision">Vision</a>
+<span aria-current="page" class="current-section">About<small>Current page</small></span>
+<a href="/news">News &amp; Media</a>
+<a aria-label="FoldSpace extension privacy policy" href="/privacy">Privacy</a>
+<a href="/foldspace#contact">Contact</a>
+<a href="mailto:joseph@hugonomy.com">Email Joseph</a>
+</div>
+</nav>
+</div>
+<div id="hugonomy-radio" role="region" data-radio aria-label="Hugonomy Radio" hidden></div>
+<div class="footer-bottom">
+<div class="review-notices">
+<p>© 2026 Joseph D. Tingling. All rights reserved where applicable.</p>
+<p>Hugonomy Systems™ and VibeAI FoldSpace™ are Hugonomy brands. Other names and marks belong to their respective owners. No affiliation, sponsorship or endorsement is implied.</p>
+<a href="/website-notices">Website notices &amp; privacy</a>
+</div>
+<p>
+<a class="footer-social-link" href="https://discord.gg/B8AVMPwrdY" rel="noopener noreferrer" target="_blank">Discord</a>
+<a class="footer-social-link" href="https://glyphweaveralpha.substack.com/" rel="noopener noreferrer" target="_blank">Substack</a>
+<a class="footer-social-link" href="https://www.youtube.com/@HugonomySystems" rel="noopener noreferrer" target="_blank">YouTube</a>
+<a class="footer-social-link" href="https://www.linkedin.com/company/hugonomy-systems/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+<a class="footer-social-link footer-social-link--last" href="https://www.reddit.com/r/AICognitiveWatch/" rel="noopener noreferrer" target="_blank">Reddit</a>
+</p>
+</div>
+<p class="legacy-analytics"><a aria-label="FoldSpace extension privacy policy" href="/privacy">FoldSpace extension privacy policy</a><span aria-hidden="true" class="notice-dot"> · </span><a href="/website-notices#website-analytics">Website analytics</a> · <button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics choices</button></p>
 </footer>
-
-<script>
-function toggleGlossary(btn) {
-  var body = btn.nextElementSibling;
-  var open = body.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open);
-}
-(function() {
-  var hash = window.location.hash.slice(1);
-  if (hash) {
-    var item = document.getElementById(hash);
-    if (item) {
-      var btn = item.querySelector('.glossary-row');
-      if (btn) { btn.click(); setTimeout(function(){ item.scrollIntoView({behavior:'smooth',block:'center'}); }, 50); }
-    }
-  }
-})();
-function toggleNav() {
-  var links = document.getElementById('navLinks');
-  var btn = document.getElementById('navHamburger');
-  var open = links.classList.toggle('open');
-  btn.classList.toggle('open', open);
-  btn.setAttribute('aria-expanded', open);
-}
-document.addEventListener('click', function(e) {
-  var nav = document.querySelector('nav');
-  if (!nav.contains(e.target)) {
-    document.getElementById('navLinks').classList.remove('open');
-    var btn = document.getElementById('navHamburger');
-    btn.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  }
-});
-
-// Page section nav — mobile/tablet toggle + scrollspy active-state
-function toggleSectionNav() {
-  var nav = document.getElementById('sectionNav');
-  var btn = document.getElementById('sectionNavToggle');
-  var open = nav.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open);
-}
-document.addEventListener('click', function (e) {
-  var sectionNav = document.getElementById('sectionNav');
-  if (sectionNav && !sectionNav.contains(e.target)) {
-    sectionNav.classList.remove('open');
-    document.getElementById('sectionNavToggle').setAttribute('aria-expanded', 'false');
-  }
-});
-document.querySelectorAll('.section-nav-list a').forEach(function (link) {
-  link.addEventListener('click', function () {
-    var nav = document.getElementById('sectionNav');
-    nav.classList.remove('open');
-    document.getElementById('sectionNavToggle').setAttribute('aria-expanded', 'false');
-  });
-});
-(function () {
-  var links = document.querySelectorAll('.section-nav-list a[data-section]');
-  if (!links.length || !('IntersectionObserver' in window)) return;
-  var linkById = {};
-  links.forEach(function (l) { linkById[l.getAttribute('data-section')] = l; });
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      var link = linkById[entry.target.id];
-      if (!link) return;
-      if (entry.isIntersecting) {
-        links.forEach(function (l) { l.classList.remove('active'); });
-        link.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-110px 0px -75% 0px', threshold: 0 });
-  Object.keys(linkById).forEach(function (id) {
-    var section = document.getElementById(id);
-    if (section) observer.observe(section);
-  });
-})();
-</script>
+</div></div>
 </body>
 </html>
