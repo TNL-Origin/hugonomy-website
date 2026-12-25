@@ -7,6 +7,15 @@ EXTENSIONS = {'.html','.css','.js','.svg','.png','.jpg','.jpeg','.ico','.mp4','.
 # Exclude retired public files even if they remain in a local checkout.
 RETIRED = {
     'demo.html',
+    'shape.html',
+    'assets/images/chrome-edge-available.jpg',
+    'assets/images/commentary-gemini-omni.png',
+    'assets/images/commentary-mythos-nsa.png',
+    'assets/images/composed-goldfish.jpeg',
+    'assets/images/jo-ceo-portrait.jpg',
+    'assets/images/news-awareness-stack-bg.jpg',
+    'assets/images/research-fluency-trap.jpg',
+    'assets/systems-foldspace-hero.jpg',
     'assets/images/screenshot-thinking-mirror.png',
     'assets/images/screenshot-coach.png',
     'assets/images/screenshot-claude.png',

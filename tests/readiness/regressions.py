@@ -41,7 +41,7 @@ with sync_playwright() as p:
    assert not req and not errors,(req,errors)
    assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
    rows.append({'test':'plan snapshot, reapprove, redraft, reset and keyboard focus','example':example,'width':width});c.close()
- for page in ['foldspace','about','shape','faculty','news','vision','privacy']:
+ for page in ['foldspace','about','faculty','news','vision','privacy']:
   for choice,gpc in [(None,False),('rejected',False),('accepted',False),('accepted',True)]:
    c,pg,req=context(choice,390,gpc);errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
    assert pg.goto(BASE+'/'+page,wait_until='networkidle').status==200

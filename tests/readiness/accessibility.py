@@ -4,7 +4,7 @@ import json,os,sys
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'.readiness-results';OUT.mkdir(exist_ok=True)
 AXE=Path(os.environ.get('HUGONOMY_AXE_PATH',str(ROOT/'.readiness-tools/node_modules/axe-core/axe.min.js')))
 BASE=os.environ.get('HUGONOMY_TEST_URL','http://127.0.0.1:5302')
-routes=['/','/systems.html','/business/','/business/sebanori/','/website-notices.html']
+routes=['/','/systems.html','/business/','/business/sebanori/','/website-notices.html','/faculty','/foldspace']
 out=[]
 with sync_playwright() as p:
  for engine in (sys.argv[1:] or ['chromium','firefox','webkit']):
@@ -12,8 +12,9 @@ with sync_playwright() as p:
   for route in routes:
    for width in [1440,390]:
     c=b.new_context(viewport={'width':width,'height':900});pg=c.new_page()
+    # Load the test helper in Playwright without relaxing the site's script policy.
+    pg.add_init_script(path=str(AXE))
     pg.goto(BASE+route,wait_until='networkidle')
-    pg.add_script_tag(path=str(AXE))
     for state in ['initial','preferences']:
      if state=='preferences':pg.locator('[data-analytics-settings]').click()
      result=pg.evaluate('''async()=>{let r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length}))};}''')

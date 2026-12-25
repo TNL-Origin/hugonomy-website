@@ -50,6 +50,22 @@ with sync_playwright() as p:
     if width==390 and path in ['/','/business/']:
      pg.screenshot(path=str(OUT/(engine+'-'+('home' if path=='/' else 'business')+'-390.png')),full_page=True)
     c.close()
+  # A fixed header must keep the last menu item reachable in phone landscape.
+  c,pg,outside=context(568,init=f"localStorage.setItem('{KEY}',JSON.stringify({{version:1,choice:'rejected',savedAt:Date.now()}}))")
+  pg.set_viewport_size({'width':568,'height':320})
+  pg.goto(BASE+'/faculty',wait_until='networkidle')
+  menu=pg.locator('#navHamburger')
+  install=pg.locator('#navLinks .btn-nav')
+  menu.click()
+  install.click(trial=True,timeout=3000)
+  assert install.get_attribute('href')=='/foldspace#install-actions'
+  assert install.bounding_box()['y']+install.bounding_box()['height']<=321
+  pg.set_viewport_size({'width':1024,'height':768})
+  pg.wait_for_function("document.querySelector('#navHamburger').getAttribute('aria-expanded') === 'false'")
+  pg.set_viewport_size({'width':390,'height':844})
+  assert not install.is_visible() and not outside
+  results['responsive'].append({'engine':engine,'path':'/faculty','width':568,'pass':True,'case':'landscape install and menu reset after resize'})
+  c.close()
   # Explicit acceptance, persistence across routes, modal Escape and withdrawal.
   c,pg,outside=context();pg.goto(BASE+'/',wait_until='networkidle');assert not outside
   pg.get_by_role('button',name='Accept Google Analytics',exact=True).click()

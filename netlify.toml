@@ -14,6 +14,55 @@
   status = 301
   force = true
 
+# Keep unused artwork out of the public build and return 404 for old image links.
+[[redirects]]
+  from = "/assets/images/chrome-edge-available.jpg"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/images/commentary-gemini-omni.png"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/images/commentary-mythos-nsa.png"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/images/composed-goldfish.jpeg"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/images/jo-ceo-portrait.jpg"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/images/news-awareness-stack-bg.jpg"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/images/research-fluency-trap.jpg"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/systems-foldspace-hero.jpg"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/assets/images/screenshot-thinking-mirror.png"
   to = "/404.html"
@@ -141,4 +190,6 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://assets.mailerlite.com; style-src 'self' 'unsafe-inline' https://assets.mailerlite.com; img-src 'self' https: data:; font-src 'self' https://assets.mailerlite.com; frame-src 'self' https://www.googletagmanager.com https://www.youtube.com https://youtube.com; connect-src 'self' https://region1.google-analytics.com https://www.google.com https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://assets.mailerlite.com https://static.mailerlite.com https://ml-eu.mailerlite.com https://app.mailerlite.com https://ingesteer.services-prod.nsvcs.net; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://assets.mailerlite.com https://app.mailerlite.com"
+    # Privacy still uses a navigation script and two click handlers. Only their exact
+    # hashes are allowed inline. Remove these exceptions when Privacy moves to page-nav.js.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-oToy65CXalQXWsUpKGh6fEqdqAHTlH2pMcPkRbLHIpA='; script-src-attr 'unsafe-hashes' 'sha256-qH/H5E39wIxy0S0dzFOdTtjGoqGl2zkav3ST5Jahe+Y=' 'sha256-aAQQrOpDsDjDG963bJJbZLNXJoH16kk3lSXpe4aSXic='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; frame-src 'none'; object-src 'none'; connect-src 'self' https://region1.google-analytics.com https://www.google.com https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://ingesteer.services-prod.nsvcs.net; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"

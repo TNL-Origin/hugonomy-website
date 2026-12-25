@@ -760,6 +760,7 @@ section { padding: 72px 0; }
   background: rgba(79,172,254,0.08); color: var(--brand-blue);
   border-bottom: 1px solid rgba(79,172,254,0.15);
 }
+.goldfish-label--solution .vibe-ai { color: #ff8582; -webkit-text-fill-color: #ff8582; }
 .video-image-link--goldfish { border-bottom: none; }
 .video-image-link--goldfish .goldfish-img { width: 100%; }
 .goldfish-img { width: 100%; display: block; }
