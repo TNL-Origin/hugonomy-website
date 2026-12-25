@@ -54,7 +54,7 @@
 .founder-copy a {color:#fff7df;text-underline-offset:4px;text-decoration-color:#ecca86}
 .founder-copy a:hover {color:#ffda93}
 .founder-copy :is(a,summary):focus-visible {outline:3px solid #fbf8ee;outline-offset:4px}
-.founder-links {display:flex;align-items:center;gap:0 24px;flex-wrap:wrap;margin-top:14px}
+.founder-links {display:flex;align-items:center;gap:0 18px;flex-wrap:wrap;margin-top:14px}
 .founder-links>a,.founder-publications summary {color:#ffda93;cursor:pointer;font-size:15px;line-height:1.35;font-weight:600;min-height:44px;padding:12px 0}
 .founder-links>a {text-decoration:none}
 .founder-links>a:hover,.founder-publications summary:hover {text-decoration:underline;text-underline-offset:4px}
@@ -65,7 +65,7 @@
 /* Keep the trigger in place while the bibliography opens across the whole row. */
 @supports (width:1cqi) {
   .founder-links {container-type:inline-size;align-items:flex-start}
-  .founder-publications {flex:1 0 11rem;min-width:0}
+  .founder-publications {flex:1 0 10rem;min-width:0}
   .founder-publications ol {width:100cqi;margin-inline-start:calc(100% - 100cqi)}
 }
 .founder-publications li {padding:13px 0;border-top:1px solid #ffffff40}

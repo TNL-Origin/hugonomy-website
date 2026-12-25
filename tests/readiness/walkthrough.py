@@ -13,9 +13,9 @@ with sync_playwright() as p:
    c=browser.new_context(viewport={'width':width,'height':900});outside=[];errors=[]
    c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(BASE+'/') else (outside.append(r.request.url),r.abort())[-1])
    pg=c.new_page();pg.on('pageerror',lambda e:errors.append(str(e)))
+   pg.add_init_script(path=str(AXE))
    pg.goto(BASE+'/business/sebanori/',wait_until='networkidle')
    pg.get_by_role('button',name='Reject optional analytics',exact=True).click()
-   pg.add_script_tag(path=str(AXE))
    def check(label):
     bad=pg.evaluate('''async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)}));}''')
     assert not bad and not outside and not errors,(engine,width,label,bad,outside,errors)

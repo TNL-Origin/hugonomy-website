@@ -10,7 +10,7 @@
   html body .nav nav>a[href="/business/"]:nth-child(n){background:transparent;border-color:var(--line);box-shadow:none;color:inherit;padding:8px 12px;justify-content:center}
   html body.dark .nav nav>a[href="/business/"]{color:#dfe5e6}
   html body .nav nav>[aria-current]:nth-child(n){border-color:currentColor;background:#ffffff1f}
-  html body.dark .nav nav>[aria-current]:nth-child(n){color:var(--gold)}
+  html body.dark .nav nav>[aria-current]:nth-child(n){color:#f3d593}
   html body.light .nav nav>[aria-current]:nth-child(n){background:#ffffff8c}
   html body .nav nav>.current-section small{font-size:11px;font-weight:400;opacity:.85}
   html body .nav nav>:last-child:nth-child(odd):nth-child(n){grid-column:1/-1}

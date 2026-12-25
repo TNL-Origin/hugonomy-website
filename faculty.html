@@ -28,6 +28,19 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/styles.css">
   <style>
+    @media (max-width: 640px) {
+      #navLinks.open {
+        max-height: calc(100vh - 100%);
+        max-height: calc(100dvh - 100%);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--bg-dark, #050816);
+      }
+    }
+    @media (min-width: 641px) and (max-width: 800px) {
+      #navLinks { gap: 12px; }
+      .nav-inner .nav-logo-text { max-width: 90px; line-height: 1.12; }
+    }
     .faculty-hero { padding: 140px 24px 64px; text-align: center; position: relative; overflow: hidden; }
     .faculty-hero::before {
       content: ''; position: absolute; inset: 0;
@@ -47,7 +60,7 @@
     .faculty-asks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
     @media (max-width: 860px) { .faculty-asks-grid { grid-template-columns: 1fr; } }
     .faculty-ask-card { padding: 24px; background: var(--bg-soft); border: 1px solid var(--brand-border); border-radius: 14px; }
-    .faculty-ask-card h4 { font-size: 1rem; margin-bottom: 8px; color: var(--brand-blue); }
+    .faculty-ask-card h3 { font-size: 1rem; margin-bottom: 8px; color: var(--brand-blue); }
     .faculty-ask-card p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.55; }
     .faculty-cta-block {
       max-width: 640px; margin: 40px auto 0; text-align: center; padding: 32px;
@@ -61,30 +74,31 @@
 </head>
 <body data-src-default="faculty">
 
+<a href="#main-content" class="review-skip">Skip to main content</a>
 <nav aria-label="Site navigation">
   <div class="nav-inner">
     <a class='nav-logo' href='/'>
       <img src="assets/icons/icon128.png" alt="VibeAI FoldSpace icon">
       <span class="nav-logo-text">Hugonomy Systems</span>
     </a>
+    <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Site menu" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <div class="nav-links" id="navLinks">
       <a href='/'>Home</a>
       <a href='/vision'>Vision</a>
       <a href='/about'>About</a>
       <a href='/news'>News &amp; Media</a>
-      <a href='/shape'>Shape</a>
+      <a href='/foldspace#contact'>Contact</a>
       <a href='/privacy'>Privacy</a>
-      <a class='btn-nav' href='/#install-actions'>Install Free</a>
+      <a class='btn-nav' href='/foldspace#install-actions'>Install Free</a>
     </div>
-    <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false" onclick="toggleNav()">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </nav>
 
 <!-- ── Page section nav (in-page jump nav) ─────────────────────────────── -->
 <nav class="section-nav" id="sectionNav" aria-label="Page sections">
-  <button type="button" class="section-nav-toggle" id="sectionNavToggle" aria-expanded="false" aria-controls="sectionNavList" onclick="toggleSectionNav()">
+  <button type="button" class="section-nav-toggle" id="sectionNavToggle" aria-expanded="false" aria-controls="sectionNavList">
     <span class="section-nav-toggle-icon" aria-hidden="true">&#9776;</span>
     <span>Sections</span>
   </button>
@@ -96,6 +110,7 @@
 </nav>
 
 <!-- ── Hero ──────────────────────────────────────────────────────────── -->
+<main id="main-content" tabindex="-1">
 <section class="faculty-hero">
   <div class="container">
     <p class="section-label">For faculty &amp; researchers</p>
@@ -129,7 +144,7 @@
 <section class="faculty-section" id="why-now">
   <div class="container">
     <p class="section-label">Why this, why now</p>
-    <h2 class="section-title">The research signal exists. The real-time test doesn't — yet.</h2>
+    <h2 class="section-title">What happens when students rely on AI?</h2>
     <p class="section-sub">
       A peer-reviewed study of 666 participants (Gerlich, 2025) found a strong negative correlation
       (r = &minus;0.75) between AI offloading and independent critical-thinking scores. Kabashkin (2025)
@@ -139,14 +154,13 @@
       accuracy when exposed to confidently wrong AI output — despite being free to ignore it.
     </p>
     <p class="section-sub">
-      All of that research is correlational or measured after the fact. Nobody has tested whether
-      real-time awareness feedback changes engagement <em>while it's happening</em>. That's the gap
-      this pilot is designed to test.
+      These studies leave a question open. Can a prompt during an AI conversation help students
+      pause and check an answer for themselves? That’s what this pilot will test.
     </p>
 
     <div class="faculty-evidence-grid">
       <div class="research-card">
-        <h4>666 people. The data is unambiguous.</h4>
+        <h3>666 people. A strong correlation.</h3>
         <p>AI tool use correlated &minus;0.68 with critical thinking scores. Cognitive offloading
           correlated &minus;0.75. Significant at p &lt; 0.001.</p>
         <span class="research-year">Gerlich, 2025 — Societies (MDPI)</span>
@@ -154,15 +168,15 @@
            target="_blank" rel="noopener noreferrer" class="research-link">Read the paper &#x2197;</a>
       </div>
       <div class="research-card">
-        <h4>It starts as convenience. It ends as dependency.</h4>
+        <h3>A proposed path from convenience to dependency.</h3>
         <p>Kabashkin maps AI reliance as a 4-stage progression: tool &rarr; shortcut &rarr; bypass &rarr;
-          full cognitive externalization. Reflective use reverses it; passive use accelerates it.</p>
+          full cognitive externalization. In this model, reflective use could reduce reliance on AI, while passive use could increase it.</p>
         <span class="research-year">Kabashkin, 2025 — Information (MDPI)</span>
         <a href="https://www.mdpi.com/2078-2489/16/11/1009"
            target="_blank" rel="noopener noreferrer" class="research-link">Read the paper &#x2197;</a>
       </div>
       <div class="research-card">
-        <h4>14 points of accuracy lost — even after AI-literacy training.</h4>
+        <h3>14 points of accuracy lost — even after AI-literacy training.</h3>
         <p>Randomized trial, 44 physicians, all AI-literacy trained. Erroneous LLM suggestions cut
           diagnostic accuracy by 14 points (P&lt;0.0001) — even with full freedom to ignore the AI.</p>
         <span class="research-year">Qazi et al., 2026 — NEJM AI (RCT)</span>
@@ -181,26 +195,26 @@
 
     <div class="study-design-grid">
       <div class="study-design-card">
-        <h4>Study Design</h4>
+        <h3>Study Design</h3>
         <p><strong>2-week randomized pilot.</strong> Treatment group sees live Vibe<span class="vibe-ai">AI</span>
           FoldSpace cognitive feedback during AI conversations. Control group uses the same AI
           tools with no engagement feedback shown. Pre/post behavioral mapping.</p>
       </div>
       <div class="study-design-card">
-        <h4>Participants</h4>
+        <h3>Participants</h3>
         <p><strong>Recruit 60&ndash;70, target ~50 completing.</strong> University cohort using AI
           tools for coursework. Mixed AI usage frequency. Diverse academic backgrounds. Minimal
           risk — all data stays on device, local-first architecture.</p>
       </div>
       <div class="study-design-card">
-        <h4>What We Measure</h4>
+        <h3>What We Measure</h3>
         <p><strong>Primary (behavioral):</strong> active vs. passive engagement ratio, session
           persistence, message depth, reflection frequency.<br><br>
           <strong>Exploratory (self-reported, parallel forms):</strong> pre/post survey on AI
           overreliance, mindfulness, and metacognition.</p>
       </div>
       <div class="study-design-card">
-        <h4>What We're NOT Claiming</h4>
+        <h3>What We're NOT Claiming</h3>
         <p>We are not claiming this works. We are claiming it's worth testing — with enough
           rigor that the result, positive or negative, adds something real to the field. If
           real-time awareness doesn't change behavior, that finding matters just as much.</p>
@@ -216,17 +230,17 @@
     <h2 class="section-title">Three ways to get involved.</h2>
     <div class="faculty-asks-grid">
       <div class="faculty-ask-card">
-        <h4>Research partner</h4>
+        <h3>Research partner</h3>
         <p>Help design and run the pilot as a co-investigator. IRB-ready, consent-gated,
           local-first architecture. Co-authorship on any resulting publication.</p>
       </div>
       <div class="faculty-ask-card">
-        <h4>Teaching &amp; learning center (CITL)</h4>
+        <h3>Teaching &amp; learning center (CITL)</h3>
         <p>Help pilot FoldSpace in a classroom or advising context and critique the design
           before it scales. No cost — free for education, permanently.</p>
       </div>
       <div class="faculty-ask-card">
-        <h4>Classroom trial</h4>
+        <h3>Classroom trial</h3>
         <p>Try FoldSpace with your own students this term and tell me honestly what's wrong
           with it. Feedback shapes the next iteration more than any solo design pass would.</p>
       </div>
@@ -247,6 +261,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
@@ -283,66 +298,7 @@
 <p class="legacy-analytics"><button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics choices</button> · <a href="/website-notices.html#website-analytics">Website privacy notice</a></p>
 </footer>
 
-<script>
-function toggleNav() {
-  var links = document.getElementById('navLinks');
-  var btn = document.getElementById('navHamburger');
-  var open = links.classList.toggle('open');
-  btn.classList.toggle('open', open);
-  btn.setAttribute('aria-expanded', open);
-}
-document.addEventListener('click', function(e) {
-  var nav = document.querySelector('nav');
-  if (!nav.contains(e.target)) {
-    document.getElementById('navLinks').classList.remove('open');
-    var btn = document.getElementById('navHamburger');
-    btn.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  }
-});
-
-// Page section nav — mobile/tablet toggle + scrollspy active-state
-function toggleSectionNav() {
-  var nav = document.getElementById('sectionNav');
-  var btn = document.getElementById('sectionNavToggle');
-  var open = nav.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open);
-}
-document.addEventListener('click', function (e) {
-  var sectionNav = document.getElementById('sectionNav');
-  if (sectionNav && !sectionNav.contains(e.target)) {
-    sectionNav.classList.remove('open');
-    document.getElementById('sectionNavToggle').setAttribute('aria-expanded', 'false');
-  }
-});
-document.querySelectorAll('.section-nav-list a').forEach(function (link) {
-  link.addEventListener('click', function () {
-    var nav = document.getElementById('sectionNav');
-    nav.classList.remove('open');
-    document.getElementById('sectionNavToggle').setAttribute('aria-expanded', 'false');
-  });
-});
-(function () {
-  var links = document.querySelectorAll('.section-nav-list a[data-section]');
-  if (!links.length || !('IntersectionObserver' in window)) return;
-  var linkById = {};
-  links.forEach(function (l) { linkById[l.getAttribute('data-section')] = l; });
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      var link = linkById[entry.target.id];
-      if (!link) return;
-      if (entry.isIntersecting) {
-        links.forEach(function (l) { l.classList.remove('active'); });
-        link.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-110px 0px -75% 0px', threshold: 0 });
-  Object.keys(linkById).forEach(function (id) {
-    var section = document.getElementById(id);
-    if (section) observer.observe(section);
-  });
-})();
-</script>
+<script src="/assets/js/page-nav.js"></script>
 <script src="assets/js/attribution.js"></script>
 </body>
 </html>
