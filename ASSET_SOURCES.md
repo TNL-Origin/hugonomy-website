@@ -6,7 +6,8 @@ Reviewed November 17, 2026. These records describe sources and policies reviewed
 |---|---|
 | `assets/people-01.jpg`, `people-02.jpg`, `people-03.jpg`; matching SEBANORI slideshow copies | Supplied by Joseph Tingling, who identifies Google Flow as the generation product. Embedded credentials identify Google-generated media and SynthID. Original image bytes are retained; visible captions identify fictional AI illustrations. |
 | `business/sebanori/assets/sebanori-logo.png` | Embedded credentials identify ChatGPT/gpt-image. Original bytes retained; the product-page caption and alt text identify AI generation. |
-| `assets/systems-foldspace-hero.jpg` | Supplied concept render of FoldSpace. Described as a concept illustration that may differ from the released extension, not certified as a current screenshot. |
+| `assets/foldspace/calculus-hero.jpg` | Browser capture of the FoldSpace homework hero on December 24, 2026. It combines the AI-generated laptop scene with the recreated calculus chat and the upcoming 2.24 HUD. Used for the homepage Systems card and Systems link preview. |
+| `assets/systems-foldspace-hero.jpg` | Earlier concept render, retained for reference. |
 | Shared orbital h symbol and Business SVG marks | Existing code/vector artwork from the design workflow. The shared vector symbol is used beside the founder contact; a separate Microsoft-generated emblem copy is omitted from the new pages. Existing legacy assets are unchanged. |
 
 ## Primary sources checked

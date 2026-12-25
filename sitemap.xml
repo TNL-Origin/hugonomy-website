@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hugonomy.com/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://hugonomy.com/systems.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://hugonomy.com/business/</loc>
@@ -48,6 +48,6 @@
   </url>
   <url>
     <loc>https://hugonomy.com/website-notices.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>
