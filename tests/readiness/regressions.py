@@ -49,7 +49,7 @@ with sync_playwright() as p:
    assert bool(ga)==(choice=='accepted' and not gpc),(page,choice,gpc,req)
    assert not errors,(page,errors)
    assert pg.locator('[data-analytics-settings]').is_visible()
-   pg.locator('[data-analytics-settings]').click();assert pg.locator('dialog').is_visible();pg.keyboard.press('Escape')
+   pg.locator('[data-analytics-settings]').click();assert pg.locator('dialog.analytics-dialog').is_visible();pg.keyboard.press('Escape')
    rows.append({'test':'legacy consent','page':page,'choice':choice,'gpc':gpc});c.close()
  for channel in ['rpark0715','tiktok','faculty','nelson','mobile-bridge','homepage','reddit','invented','<script>','a'*100]:
   c,pg,req=context('rejected');pg.goto(BASE+'/foldspace?src='+channel,wait_until='networkidle')

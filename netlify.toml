@@ -14,8 +14,20 @@
 
 [[redirects]]
   from = "/contact"
-  to = "/about"
+  to = "/foldspace#contact"
   status = 301
+
+[[redirects]]
+  from = "/shape"
+  to = "/foldspace#contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shape.html"
+  to = "/foldspace#contact"
+  status = 301
+  force = true
 
 # Repository working files are not part of the website (Audit 028, F028-09). They stay in the repository;
 # the live site answers "not found" for them. force = true is needed because the files exist in the publish folder.
