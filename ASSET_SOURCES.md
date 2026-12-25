@@ -8,6 +8,8 @@ Reviewed November 17, 2026. These records describe sources and policies reviewed
 | `business/sebanori/assets/sebanori-logo.png` | Embedded credentials identify ChatGPT/gpt-image. Original bytes retained; the product-page caption and alt text identify AI generation. |
 | `assets/foldspace/calculus-hero.jpg` | Browser capture of the FoldSpace homework hero on December 24, 2026. It combines the AI-generated laptop scene with the recreated calculus chat and the upcoming 2.24 HUD. Used for the homepage Systems card and Systems link preview. |
 | `assets/systems-foldspace-hero.jpg` | Earlier concept render, retained for reference. |
+| `walkthrough-school.jpg` and `walkthrough-review.jpg` | Original Hugonomy Systems YouTube thumbnails for dm5iNIHTEfI and 3B4gPoZzEW4, saved locally on December 24, 2026. |
+| `walkthrough-passive.jpg` | Poster from the June FoldSpace 2.22 walkthrough at 40.8 seconds. |
 | Shared orbital h symbol and Business SVG marks | Existing code/vector artwork from the design workflow. The shared vector symbol is used beside the founder contact; a separate Microsoft-generated emblem copy is omitted from the new pages. Existing legacy assets are unchanged. |
 
 ## Primary sources checked

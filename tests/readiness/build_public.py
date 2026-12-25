@@ -4,6 +4,15 @@ import shutil
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'public-site'
 EXTENSIONS = {'.html','.css','.js','.svg','.png','.jpg','.jpeg','.ico','.mp4','.vtt','.pdf','.json'}
+# Exclude retired public files even if they remain in a local checkout.
+RETIRED = {
+    'demo.html',
+    'assets/images/screenshot-thinking-mirror.png',
+    'assets/images/screenshot-coach.png',
+    'assets/images/screenshot-claude.png',
+    'assets/images/screenshot-gemini.png',
+}
+
 def public_files():
     files = [p for p in ROOT.iterdir() if p.is_file() and p.suffix in {'.html','.css','.js','.ico'}]
     files += [ROOT/'robots.txt', ROOT/'sitemap.xml', ROOT/'.well-known/security.txt']
@@ -11,7 +20,7 @@ def public_files():
     files.append(ROOT/'assets/audio/babylon-cant-download-my-soul.mp3')
     for directory in ['assets','business']:
         files += [p for p in (ROOT/directory).rglob('*') if p.is_file() and p.suffix.lower() in EXTENSIONS and not any(x.startswith('.') for x in p.relative_to(ROOT).parts)]
-    return sorted(files)
+    return sorted(p for p in files if p.relative_to(ROOT).as_posix().lower() not in RETIRED)
 def build():
     assert OUT.resolve().parent == ROOT.resolve() and OUT.name == 'public-site'
     if OUT.exists():
