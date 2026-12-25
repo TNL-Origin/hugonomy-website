@@ -3,6 +3,42 @@
   publish = "public-site"
 
 [[redirects]]
+  from = "/demo"
+  to = "/foldspace#live-demo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/demo.html"
+  to = "/foldspace#live-demo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/assets/images/screenshot-thinking-mirror.png"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/images/screenshot-coach.png"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/images/screenshot-claude.png"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/images/screenshot-gemini.png"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/home"
   to = "/"
   status = 301

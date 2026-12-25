@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import re, subprocess, tomllib
-from build_public import ROOT, OUT, build
+from build_public import ROOT, OUT, RETIRED, build
 build()
 errors=[]
 class Links(HTMLParser):
@@ -24,6 +24,16 @@ for p in OUT.rglob('*.js'):
     if result.returncode: errors.append(result.stderr)
 cfg=tomllib.loads((ROOT/'netlify.toml').read_text())
 assert cfg['build']['publish']=='public-site'
+rules={entry['from']: entry for entry in cfg['redirects']}
+for path in RETIRED:
+    assert not (OUT/path).exists(), f'Retired file published: {path}'
+    if path.endswith('.png'):
+        rule=rules['/'+path]
+        assert rule['force'] and rule['status']==404 and rule['to']=='/404.html', path
+for path in ('/demo','/demo.html'):
+    rule=rules[path]
+    assert rule['force'] and rule['status']==301 and rule['to']=='/foldspace#live-demo', path
+assert 'id="live-demo"' in (OUT/'foldspace.html').read_text(encoding='utf-8')
 csp=cfg['headers'][0]['values']['Content-Security-Policy']
 assert "frame-ancestors 'self'" in csp and 'unsafe-eval' not in csp
 assert not any(p.suffix in {'.md','.py','.yml','.toml'} for p in OUT.rglob('*'))
