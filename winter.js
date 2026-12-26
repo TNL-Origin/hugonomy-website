@@ -117,8 +117,21 @@
   // Keep flakes off a film while it plays.
   const film = () => box.classList.toggle('film', [...document.querySelectorAll('video')].some(v => !v.paused && !v.ended));
   for (const type of ['play', 'pause', 'ended']) document.addEventListener(type, film, true);
+  // Never sit on an episode's own controls: move beside the film, or just above it where there is no room beside.
+  const films = [...main.querySelectorAll('.studio-film video')], row = main.querySelector('.studio-films');
+  let spot = '';
+  function dodge() {
+    const wide = document.documentElement.clientWidth, low = innerHeight - 14 - parseInt(globe.style.getPropertyValue('--winter-lift')), hit = films.map(v => v.getBoundingClientRect()).filter(r => r.left < wide - 10 && r.right > wide - 126 && r.top < low + 4 && r.bottom > low - 60);
+    const side = wide - Math.max(...hit.map(r => r.right)), next = !hit.length ? '' : side >= 44 || hit[0].top < 44 ? 'side' : 'above', from = globe.getBoundingClientRect();
+    if (next !== spot) { globe.classList.remove('winter-side', 'winter-above'); if (next) globe.classList.add('winter-' + next); }
+    globe.style.right = next === 'side' ? Math.max(4, (side - 40) / 2) + 'px' : ''; globe.style.bottom = next === 'side' && side < 44 ? '40vh' : '';
+    globe.style.top = next === 'above' ? hit[0].top - (globe.offsetParent || document.body).getBoundingClientRect().top - globe.offsetHeight - 1 + 'px' : '';
+    if (next !== spot && !calm.matches && globe.animate) { const to = globe.getBoundingClientRect(); globe.animate([{ transform: `translate(${from.right - to.right}px,${from.bottom - to.bottom}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); }
+    spot = next;
+  }
+  if (row) row.addEventListener('scroll', dodge, { passive: true });
   // Stay above the analytics notice while it is open, and park in the snow above the footer instead of covering it.
-  const lift = () => { const n = document.querySelector('.analytics-banner'), h = n && !n.hidden ? n.getBoundingClientRect().height : 0; globe.style.setProperty('--winter-lift', Math.round(Math.max(h, innerHeight - footer.getBoundingClientRect().top)) + 'px'); };
+  const lift = () => { const n = document.querySelector('.analytics-banner'), h = n && !n.hidden ? n.getBoundingClientRect().height : 0; globe.style.setProperty('--winter-lift', Math.round(Math.max(h, innerHeight - footer.getBoundingClientRect().top)) + 'px'); dodge(); };
   new MutationObserver(lift).observe(document.body, { childList: true, subtree: false }); document.addEventListener('click', () => setTimeout(lift, 60)); addEventListener('resize', () => { lift(); dress(); });
 
   dress(); lift(); setTimeout(lift, 400); new ResizeObserver(dress).observe(main); if (!paused) stir(1.1); run();
