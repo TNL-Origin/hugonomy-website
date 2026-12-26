@@ -85,6 +85,15 @@ identify the training program, the founder’s university profile, an Illinois
 news article and four publication records. They imply no institutional
 endorsement of SEBANORI.
 
+## Hugonomy Studios: The Last Mentor
+
+Jo asked for Episode 1, “The Lesson”, on the homepage on December 26, 2026. The source is
+the founder's final cut, `Final-Episodes/01-The-Lesson.mp4` (20 seconds, 1080 × 1920,
+SHA-256 `781ff51c9848577d6afd33c4b0150fcfe124b7304c511401d7b6616e14f35d57`). The site copy,
+`assets/video/studios/the-last-mentor-01-the-lesson.mp4`, is the same picture size and the
+same sound, compressed from 16 MB to 5.8 MB for phones. The cover is the frame at 0.8 seconds.
+It is AI-assisted anime, as its final card states. It loads only when a visitor presses play.
+
 ## Hugonomy Radio
 
 The founder supplied the one-minute recording of “Babylon Can’t Download My Soul”
