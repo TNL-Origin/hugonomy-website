@@ -53,7 +53,7 @@ main h1 em,main h2 em{color:#8f6527;font-style:italic}
 .hb-go{display:flex;align-items:center;gap:22px;margin-top:26px;flex-wrap:wrap}
 .hb-go p{font-size:15px;color:#39564a}
 
-.hb-more summary,.hb-papers summary,.hb-faq summary{cursor:pointer;font-weight:600;font-size:17px;color:var(--ink);min-height:44px;padding-block:10px;box-sizing:border-box}
+.hb-papers summary,.hb-faq summary{cursor:pointer;font-weight:600;font-size:17px;color:var(--ink);min-height:44px;padding-block:10px;box-sizing:border-box}
 
 .hb-charge{background:#123d33;color:#f7f4e8;padding-block:60px}
 .hb-charge h2{color:#fbf8ee}.hb-charge h2 em{color:#efcb84}
@@ -95,7 +95,10 @@ main :focus-visible{outline:3px solid #8f6527;outline-offset:3px}
 .hb-film{border-bottom:0;padding-block:62px 56px}
 .sf-shelf.hb-film h2{font:700 13px/1.45 "Segoe UI",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sf-ink);margin:0 0 8px}
 .hb-film .sf-actions button.sf-reel{background:none;min-height:44px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.hb-more{margin-top:20px;border-top:1px solid var(--sf-line)}.hb-more .sf-controls{justify-content:flex-end}
+/* The row of six films stays in view under the main film. */
+.hb-films{margin-top:26px}.hb-films .sf-controls{margin:0}
+.hb-films-title{margin:0 auto 0 0;font:400 26px/1.2 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.hb-films .sf-strip{margin-top:14px;margin-bottom:18px}
 .hb-papers{margin-top:4px}.hb-papers ol{margin:4px 0 0;padding-left:22px;font-size:15px;line-height:1.6}.hb-papers li{padding:6px 0}.hb-papers li span{display:block;font-size:14px;color:#4d6358}
 .hb-founder a,.hb-papers a,.hb-mail p a{color:var(--ink);text-underline-offset:4px}
 .hb-founder .hb-papers p{margin-top:0;font-size:16px}

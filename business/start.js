@@ -59,5 +59,4 @@
     chips.append(chip);
   }
   chips.hidden = false;
-  document.querySelector('.hb-more').hidden = false;
 })();
