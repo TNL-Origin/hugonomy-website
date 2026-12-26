@@ -20,9 +20,15 @@
 .winter-cap{position:absolute;overflow:visible;pointer-events:none;z-index:1;transform-origin:50% 100%}
 .winter-cap path{fill:#f7fafc}
 .winter-scene{left:0;width:100%;z-index:-1}
-.winter-globe{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + var(--winter-lift,0px));z-index:98;display:flex;gap:8px;align-items:center;pointer-events:auto}
-.winter-globe button{display:grid;place-items:center;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid #ecc67c;background:#101d2ae8;color:#f5f2e9;cursor:pointer;box-shadow:0 4px 18px #0006}
+.winter-globe{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + var(--winter-lift,0px));z-index:98;display:flex;gap:8px;align-items:center;pointer-events:none}
+.winter-globe button{pointer-events:auto;display:grid;place-items:center;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid #ecc67c;background:#101d2ae8;color:#f5f2e9;cursor:pointer;box-shadow:0 4px 18px #0006}
 .winter-globe .winter-pause{width:44px;height:44px;border-color:#ffffff59}
+.winter-globe.winter-side{flex-direction:column;gap:6px}
+.winter-globe.winter-above{position:absolute;bottom:auto;right:28px;gap:4px}
+.winter-globe:is(.winter-side,.winter-above) button{width:40px;height:40px;min-width:0;min-height:0}
+@media(min-width:761px){.winter-globe.winter-above button{width:36px;height:36px}}
+.winter-globe:is(.winter-side,.winter-above) .winter-shake svg{width:26px;height:26px}
+@media(max-width:760px){.winter-globe.winter-above{right:10px}}
 .winter-globe button:hover{background:#1b4a3e}
 .winter-globe button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .winter-globe svg{position:static;display:block}
