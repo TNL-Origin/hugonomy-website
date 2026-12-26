@@ -1,0 +1,33 @@
+/* Winter snow globe, homepage only. winter.js adds everything here and stops adding it on March 1, 2027.
+   To remove it early, delete winter.css, winter.js and the script tag in index.html. */
+.winter,.winter *{box-sizing:border-box}
+.winter{position:absolute;inset:0 0 auto;height:0;pointer-events:none}
+.winter canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.winter-back{z-index:-1}
+.winter-front{z-index:5;transition:opacity .6s}
+.winter.film .winter-front{opacity:0}
+.winter-frost{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 58%,#cfe6ff1c 100%)}
+.winter svg{position:absolute;overflow:visible}
+.winter-lights{left:0;width:100%;height:34px}
+.winter-lights path{fill:none;stroke:#ecc67c;stroke-opacity:.38}
+.winter-lights .glow{fill:#ecc67c;fill-opacity:.24}
+.winter-lights .bulb{fill:#ffe2a3}
+.winter-lights g{animation:winter-twinkle 4.6s ease-in-out infinite}
+.winter-lights g:nth-of-type(3n+2){animation-delay:-1.5s}
+.winter-lights g:nth-of-type(3n){animation-delay:-3.1s}
+.winter.paused .winter-lights g{animation-play-state:paused}
+@keyframes winter-twinkle{50%{opacity:.45}}
+.winter-cap{z-index:1;transform-origin:50% 100%}
+.winter-cap path{fill:#f7fafc}
+.winter-scene{left:0;width:100%;z-index:-1}
+.winter-globe{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + var(--winter-lift,0px));z-index:98;display:flex;gap:8px;align-items:center;pointer-events:auto}
+.winter-globe button{display:grid;place-items:center;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid #ecc67c;background:#101d2ae8;color:#f5f2e9;cursor:pointer;box-shadow:0 4px 18px #0006}
+.winter-globe .winter-pause{width:44px;height:44px;border-color:#ffffff59}
+.winter-globe button:hover{background:#1b4a3e}
+.winter-globe button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.winter-globe svg{position:static;display:block}
+.winter-shaking .winter-shake svg{animation:winter-shake .5s ease-in-out 2}
+@keyframes winter-shake{20%{transform:rotate(-18deg)}50%{transform:rotate(16deg)}80%{transform:rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){.winter-lights g,.winter-shaking .winter-shake svg{animation:none}.winter-front{transition:none}}
+@media print{.winter,.winter-globe{display:none}}
+@media(forced-colors:active){.winter,.winter-globe{display:none}}
