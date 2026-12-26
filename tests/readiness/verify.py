@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'.readiness-results';OUT.mkdir(exist_ok=True)
 BASE=os.environ.get('HUGONOMY_TEST_URL','http://127.0.0.1:5302');KEY='hugonomy.website.analytics.v1';ID='G-ZVT4SCXJSF'
-ROUTES=['/','/systems.html','/business/','/business/sebanori/','/website-notices.html']
+ROUTES=['/','/systems.html','/business/','/business/partners/','/business/sebanori/','/website-notices.html']
 results={'responsive':[],'consent':[],'limits':'Analytics loader/consent are tested with intercepted synthetic provider responses, not the live GA reporting account.'}
 with sync_playwright() as p:
  for engine in (sys.argv[1:] or ['chromium','firefox','webkit']):

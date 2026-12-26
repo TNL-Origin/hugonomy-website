@@ -4,7 +4,7 @@ import json,os,sys
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'.readiness-results';OUT.mkdir(exist_ok=True)
 AXE=Path(os.environ.get('HUGONOMY_AXE_PATH',str(ROOT/'.readiness-tools/node_modules/axe-core/axe.min.js')))
 BASE=os.environ.get('HUGONOMY_TEST_URL','http://127.0.0.1:5302')
-routes=['/','/systems.html','/business/','/business/sebanori/','/website-notices.html','/faculty','/foldspace']
+routes=['/','/systems.html','/business/','/business/partners/','/business/sebanori/','/website-notices.html','/faculty','/foldspace']
 out=[]
 with sync_playwright() as p:
  for engine in (sys.argv[1:] or ['chromium','firefox','webkit']):

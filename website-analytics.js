@@ -52,24 +52,31 @@
 
   const banner = document.createElement('section');
   banner.className = 'analytics-banner';
-  banner.setAttribute('aria-labelledby', 'analytics-banner-title');
+  banner.setAttribute('aria-label', 'Your analytics choice');
   const dialog = document.createElement('dialog');
   dialog.className = 'analytics-dialog';
   dialog.setAttribute('aria-labelledby', 'analytics-dialog-title');
-  function content(prefix) {
-    return '<h2 id="' + prefix + '-title">Your analytics choice</h2>' +
+  // The banner asks in one line and keeps the full explanation one tap away; the footer dialog always shows it.
+  const explanation =
       '<p>With your permission, we use Google Analytics cookies to understand visits to these Hugonomy pages and help improve the website. Google receives page-visit, browser/device and approximate location information. Optional Google Analytics stays off unless you accept.</p>' +
       '<p>You can browse without accepting and change your choice anytime using Analytics choices in the footer.</p>' +
-      '<p class="analytics-detail">This choice covers Google Analytics across the Hugonomy website, including the Systems and Business pages and the extension privacy page. Hosting request logs and Netlify performance monitoring are separate from this choice. <a href="/website-notices.html#website-analytics">Read the website notice</a>.</p>' +
-      '<p class="analytics-message" role="status"></p>' +
+      '<p class="analytics-detail">This choice covers Google Analytics across the Hugonomy website, including the Systems and Business pages and the extension privacy page. Hosting request logs and Netlify performance monitoring are separate from this choice. <a href="/website-notices.html#website-analytics">Read the website notice</a>.</p>';
+  const choices = '<p class="analytics-message" role="status"></p>' +
       '<div class="analytics-actions"><button type="button" data-analytics-choice="rejected">Reject optional analytics</button>' +
       '<button type="button" data-analytics-choice="accepted">Accept Google Analytics</button></div>';
-  }
-  banner.innerHTML = content('analytics-banner');
-  dialog.innerHTML = content('analytics-dialog') +
+  banner.innerHTML = '<p class="analytics-ask">Can we use Google Analytics cookies to see how people use this website? It stays off unless you accept. ' +
+    '<button type="button" class="analytics-more" aria-expanded="false" aria-controls="analytics-explanation">Details</button></p>' +
+    '<div id="analytics-explanation" hidden>' + explanation + '</div>' + choices;
+  dialog.innerHTML = '<h2 id="analytics-dialog-title">Your analytics choice</h2>' + explanation + choices +
     '<p class="analytics-detail">Changing an existing choice reloads this page and resets the sample walkthrough.</p>' +
     '<button type="button" class="analytics-close">Close analytics choices</button>';
   document.body.append(banner, dialog);
+  const more = banner.querySelector('.analytics-more');
+  more.addEventListener('click', () => {
+    const details = banner.querySelector('#analytics-explanation');
+    details.hidden = !details.hidden;
+    more.setAttribute('aria-expanded', String(!details.hidden));
+  });
   dialog.querySelector('.analytics-close').addEventListener('click', () => dialog.close());
 
   function hideBanner() {
