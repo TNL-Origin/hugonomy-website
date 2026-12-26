@@ -3,3 +3,10 @@
 /* Home only: keep commercial cards prominent without an oversized desktop image. */
 .homepage-paths{grid-template-columns:1fr}
 @media(min-width:761px){.homepage-paths .hero-path{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch}.homepage-paths .path-image{align-self:center}.homepage-paths .path-copy{justify-content:center}.homepage-paths .path-action{margin-top:auto}}
+
+/* Single, optional homepage media area. */
+.studios{padding-block:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.studios h2{font-size:clamp(30px,4vw,46px);line-height:1.2;margin:0 0 10px}
+.studios>p{color:var(--muted);max-width:680px;margin:0;font-size:15px}
+.studios [data-radio]{max-width:none;margin:22px 0 0}
+@media(max-width:760px){.studios{padding-block:30px}}
