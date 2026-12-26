@@ -94,6 +94,12 @@ SHA-256 `781ff51c9848577d6afd33c4b0150fcfe124b7304c511401d7b6616e14f35d57`). The
 same sound, compressed from 16 MB to 5.8 MB for phones. The cover is the frame at 0.8 seconds.
 It is AI-assisted anime, as its final card states. It loads only when a visitor presses play.
 
+Episodes 2 and 3 were added the same day, also at Jo's request, from the final cuts
+`02-The-Theft.mp4` (SHA-256 `ea04eac675f95646a6619d5bb90aabdb8c08a6a4e47bf24d814ad739c11bbd43`)
+and `03-Your-Turn.mp4` (SHA-256 `fac433bc0f064525e067b7a23df35272f858eb0128a4fd482f02342c94e224c3`).
+They are compressed the same way, from 16 MB to 5.7 MB and from 29 MB to 8.2 MB. All three were
+checked for rapid flashing: at most one flash in any second, against a limit of three.
+
 ## Hugonomy Radio
 
 The founder supplied the one-minute recording of “Babylon Can’t Download My Soul”

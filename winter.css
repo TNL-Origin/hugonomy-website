@@ -17,7 +17,7 @@
 .winter-lights g:nth-of-type(3n){animation-delay:-3.1s}
 .winter.paused .winter-lights g{animation-play-state:paused}
 @keyframes winter-twinkle{50%{opacity:.45}}
-.winter-cap{z-index:1;transform-origin:50% 100%}
+.winter-cap{position:absolute;overflow:visible;pointer-events:none;z-index:1;transform-origin:50% 100%}
 .winter-cap path{fill:#f7fafc}
 .winter-scene{left:0;width:100%;z-index:-1}
 .winter-globe{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + var(--winter-lift,0px));z-index:98;display:flex;gap:8px;align-items:center;pointer-events:auto}
@@ -29,5 +29,5 @@
 .winter-shaking .winter-shake svg{animation:winter-shake .5s ease-in-out 2}
 @keyframes winter-shake{20%{transform:rotate(-18deg)}50%{transform:rotate(16deg)}80%{transform:rotate(-9deg)}}
 @media(prefers-reduced-motion:reduce){.winter-lights g,.winter-shaking .winter-shake svg{animation:none}.winter-front{transition:none}}
-@media print{.winter,.winter-globe{display:none}}
-@media(forced-colors:active){.winter,.winter-globe{display:none}}
+@media print{.winter,.winter-globe,.winter-cap{display:none}}
+@media(forced-colors:active){.winter,.winter-globe,.winter-cap{display:none}}
