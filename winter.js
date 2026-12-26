@@ -72,10 +72,11 @@
     svg('path', { d: wire }, s);
     for (let i = 0; i < n; i++) for (const t of [.14, .32, .5, .68, .86]) { const at = { cx: ((i + t) * w).toFixed(1), cy: (4 * sag * t * (1 - t) + 3).toFixed(1) }, g = svg('g', {}, s); svg('circle', { ...at, r: 7, class: 'glow' }, g); svg('circle', { ...at, r: 2.4, class: 'bulb' }, g); }
   }
-  function cap(r, seed) {
+  // Episodes sit in a row that scrolls sideways on phones, so their snow lives inside each frame and moves with it.
+  function cap(r, seed, frame) {
     const w = r.width - 10, n = Math.max(3, Math.round(w / 52)), k = w / n, tall = W < 761 ? 13 : 19; let d = `M0 ${tall + 3}Q${-3} ${tall - 5} ${k * .3} ${tall - 6}`;
     for (let i = 0; i < n; i++) { const end = i === n - 1; d += `Q${((i + .55) * k).toFixed(1)} ${(tall * (.12 + .2 * Math.sin(i * 2.3 + seed))).toFixed(1)} ${(end ? w - k * .25 : (i + 1) * k).toFixed(1)} ${end ? tall - 6 : (tall * (.34 + .12 * Math.sin(i * 1.7 + seed))).toFixed(1)}`; }
-    const s = svg('svg', { class: 'winter-cap', width: w, height: tall + 3, style: `left:${r.left + 5}px;top:${r.top + scrollY - tall}px` }, box); svg('path', { d: d + `Q${w + 3} ${tall - 5} ${w} ${tall + 3}Z` }, s); return { svg: s };
+    const s = svg('svg', { class: 'winter-cap', width: w, height: tall + 3, 'aria-hidden': 'true', style: frame ? `left:5px;top:${-tall}px` : `left:${r.left + 5}px;top:${r.top + scrollY - tall}px` }, frame || box); svg('path', { d: d + `Q${w + 3} ${tall - 5} ${w} ${tall + 3}Z` }, s); return { svg: s };
   }
   function scene(top) {
     const small = W < 761, h = small ? 58 : 190, s = svg('svg', { class: 'winter-scene', width: W, height: h, viewBox: `0 0 ${W} ${h}`, style: `top:${top - h}px` }, box);
@@ -88,11 +89,11 @@
     hill(h - (small ? 8 : 14), small ? 8 : 24, '#dfeaf4');
   }
   function dress() {
-    size(); const cards = [...main.querySelectorAll('.hero-path, .featured, .studio-film video, [data-radio]')].filter(e => e.offsetParent && e.offsetHeight).map(e => e.getBoundingClientRect());
+    size(); const cards = [...main.querySelectorAll('.hero-path, .featured, .studio-film video, [data-radio]')].filter(e => e.offsetParent && e.offsetHeight), rects = cards.map(e => e.getBoundingClientRect());
     const head = header.getBoundingClientRect().bottom + scrollY, foot = footer.getBoundingClientRect().top + scrollY, studios = main.querySelector('.studios'), mid = studios ? studios.getBoundingClientRect().top + scrollY : 0;
     words = [...document.querySelectorAll('main p, main h1, main h2, main h3, main summary, footer p, footer a')].filter(e => e.offsetParent).flatMap(e => { const line = document.createRange(); line.selectNodeContents(e); return [...line.getClientRects()]; }).map(r => [r.left - 7, r.right + 7, r.top + scrollY - 5, r.bottom + scrollY + 5]);
-    const key = [W, head, foot, mid, ...cards.map(r => [r.left, r.top + scrollY, r.width])].map(v => Array.isArray(v) ? v.map(Math.round) : Math.round(v)).join(); if (key === placed) return; placed = key;
-    box.querySelectorAll('svg').forEach(s => s.remove()); lights(head); if (mid) lights(mid); scene(foot); caps = cards.map((r, i) => cap(r, i * 1.9)); heap(); if (!frame) draw();
+    const key = [W, head, foot, mid, ...rects.map((r, i) => [cards[i].closest('.studio-frame') ? 0 : r.left, r.top + scrollY, r.width])].map(v => Array.isArray(v) ? v.map(Math.round) : Math.round(v)).join(); if (key === placed) return; placed = key;
+    box.querySelectorAll('svg').forEach(s => s.remove()); caps.forEach(c => c.svg.remove()); lights(head); if (mid) lights(mid); scene(foot); caps = rects.map((r, i) => cap(r, i * 1.9, cards[i].closest('.studio-frame'))); heap(); if (!frame) draw();
   }
 
   /* The globe: shake it, or pause everything */

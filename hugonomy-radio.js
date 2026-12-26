@@ -160,6 +160,8 @@
       document.querySelectorAll('video').forEach(video => { if (!video.paused) video.pause(); });
     } else if (event.target instanceof HTMLVideoElement && !event.target.paused) {
       audio.pause();
+      // One Studios episode at a time.
+      document.querySelectorAll('.studio-film video').forEach(video => { if (video !== event.target && !video.paused) video.pause(); });
     }
   }, true);
   window.addEventListener('pagehide', () => audio.pause());
