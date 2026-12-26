@@ -21,14 +21,14 @@
     {
       key: 'analysis', label: 'Research', time: '1:10', weeklyReview: true,
       title: 'Which images belong in the analysis?',
-      synopsis: 'Sam and a colleague favour different images. Dr. Ellis shows Sam how the lab decided what to include before anyone saw the results.',
+      synopsis: 'Sam and a colleague favor different images. Dr. Ellis shows Sam how the lab decided what to include before anyone saw the results.',
       visual: 'Illustrations of neurons appear in pairs. The study list explains why B belongs in the first comparison and both C and D belong in the second. Dr. Ellis reviews Sam’s reasoning.'
     },
     {
       key: 'office', label: 'Office', time: '1:50',
       title: 'Which copy goes out?',
       synopsis: 'It’s five o’clock. Theo has two versions of the meeting notes. Mira shows him how to check which one the chair approved.',
-      visual: 'Two versions of meeting notes appear. Mira reviews a short guide and Theo practises with a diagram. The next day, Mira watches him check another set of notes.'
+      visual: 'Two versions of meeting notes appear. Mira reviews a short guide and Theo practices with a diagram. The next day, Mira watches him check another set of notes.'
     },
     {
       key: 'lab', label: 'Lab training', time: '1:50',
