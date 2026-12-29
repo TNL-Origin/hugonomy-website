@@ -26,6 +26,12 @@
 .studio-film details p{margin:0 0 10px}
 /* Phones: a swipe row that shows the edge of the next episode. */
 @media(max-width:760px){.studio-series>.studio-swipe{display:block;color:#ecc67c;margin:0}.studio-films{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(80%,300px);justify-content:start;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;-webkit-overflow-scrolling:touch}.studio-film{scroll-snap-align:start}}
+.studio-solo{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:26px clamp(28px,6vw,84px);align-items:center;padding-top:24px}
+.studio-solo .studio-frame{margin:0}
+.studio-solo h4{font-size:clamp(25px,3.2vw,40px);max-width:620px;margin:0 0 16px}
+.studio-solo-copy>p{color:var(--muted);font-size:16px;line-height:1.65;max-width:560px;margin:0 0 20px}
+.studio-solo details{max-width:620px;margin-top:12px}
+@media(max-width:760px){.studio-solo{grid-template-columns:minmax(0,1fr)}.studio-solo .studio-frame{max-width:300px}}
 
 /* SEBANORI branding on the homepage product card only. */
 .featured-copy .sebanori-card-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px}
