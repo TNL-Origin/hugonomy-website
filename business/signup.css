@@ -1,0 +1,30 @@
+/* Trial sign-up on the Business page. */
+.hb-signup{background:#123d33;color:#f7f4e8;padding-block:64px}
+.hb-signup .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.hb-signup h2{font-size:clamp(32px,3.4vw,48px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance;color:#fbf8ee}
+main .hb-signup h2 em{color:#efcb84}
+.hb-signup-copy p{font-size:18px;line-height:1.6;margin-top:18px;color:#e6efe8}
+.hb-signup-copy ol{list-style:none;counter-reset:step;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.hb-signup-copy li{counter-increment:step;display:grid;grid-template-columns:30px 1fr;gap:14px;font-size:17px;line-height:1.5;color:#e6efe8}
+.hb-signup-copy li:before{content:counter(step);width:30px;height:30px;border-radius:50%;background:#ecc67c;color:#153e34;display:grid;place-items:center;font-size:15px;font-weight:700}
+.hb-signup-card{background:#fffdf6;color:#153e34;border-radius:14px;padding:32px}
+.hb-signup form{display:grid;gap:18px}
+.hb-signup label{display:grid;gap:7px;font-weight:600;font-size:16px;line-height:1.4}
+.hb-signup label small{font-weight:400;font-size:14px;color:#4d6358;white-space:nowrap}
+.hb-signup textarea{resize:vertical}
+.hb-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hb-signup input,.hb-signup select,.hb-signup textarea{font:inherit;font-weight:400;font-size:17px;width:100%;min-height:50px;padding:11px 13px;border:1.5px solid #6d8478;border-radius:7px;background:#fff;color:#153e34}
+.hb-signup .button{font-size:17px;min-height:56px;cursor:pointer;font-family:inherit}
+.hb-signup .button[disabled]{opacity:.65;cursor:default}
+.hb-signup p.hb-fine{font-size:14px;line-height:1.55;color:#39564a;margin:0}
+.hb-signup-card a:not(.button){color:#153e34;font-weight:600;text-underline-offset:3px}
+.hb-signup p.hb-signup-error{margin:0;padding:12px 14px;border-left:4px solid #a3341f;background:#fbeae5;font-size:16px;color:#5c1c10}
+.hb-trap{position:absolute;left:-9999px;margin:0}
+.hb-thanks h3{font-family:var(--serif);font-size:32px;line-height:1.2;color:#153e34}
+.hb-thanks p{font-size:18px;line-height:1.6;margin:14px 0 24px}
+.hb-thanks:focus{outline:none}
+.hb-signup [hidden]{display:none}
+.hb-status a,.hb-faq details p a{color:inherit;font-weight:600;text-underline-offset:4px}
+@media(max-width:1000px){.hb-signup .wrap{grid-template-columns:1fr;gap:32px}}
+@media(max-width:760px){.hb-signup{padding-block:44px}.hb-signup-card{padding:22px 18px}.hb-signup .button{width:100%}}
+@media(max-width:520px){.hb-pair{grid-template-columns:1fr}}
