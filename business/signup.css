@@ -22,6 +22,8 @@ main .hb-signup h2 em{color:#efcb84}
 .hb-trap{position:absolute;left:-9999px;margin:0}
 .hb-thanks h3{font-family:var(--serif);font-size:32px;line-height:1.2;color:#153e34}
 .hb-thanks p{font-size:18px;line-height:1.6;margin:14px 0 24px}
+.hb-thanks-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hb-signup .button.hb-outline{background:transparent;color:#153e34;border:2px solid #153e34}
 .hb-thanks:focus{outline:none}
 .hb-signup [hidden]{display:none}
 .hb-status a,.hb-faq details p a{color:inherit;font-weight:600;text-underline-offset:4px}
