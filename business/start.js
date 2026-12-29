@@ -20,7 +20,10 @@
       skills: ['Find a table on the dining-room map', 'Observe the handoff from till to bar', 'Match a drink ticket to the pickup shelf', 'Hand over a table request to the floor lead']},
     dental: {label: 'Dental office', as: 'a dental office', shop: 'Maple Lane Dental',
       brief: 'I train people on the front desk. We practice with blank welcome packets and the office map so a new hire can greet a visitor and give directions.',
-      skills: ['Find the reception desk on the office map', 'Assemble a blank welcome packet', 'Practice welcoming a visitor', 'Route a front-desk question to the office lead']}
+      skills: ['Find the reception desk on the office map', 'Assemble a blank welcome packet', 'Practice welcoming a visitor', 'Route a front-desk question to the office lead']},
+    lab: {label: 'Research lab', as: 'a research lab', shop: 'The Third Floor Lab', place: 'lab',
+      brief: 'Somebody new starts every few months: a summer intern, a master’s student, a visiting tech. I show each one how we pick images for a study and when to ask before leaving one out.',
+      skills: ['Find the study’s image list', 'Pick sample images with the lab lead', 'Check each image label against the list', 'Ask the lab lead before leaving an image out']}
   };
   const marks = [['i', 'Independent, confirmed by Mira'], ['h', 'With help'], ['n', 'Not yet']];
   const el = (tag, className, text) => Object.assign(document.createElement(tag), {className: className || '', textContent: text || ''});
@@ -45,6 +48,7 @@
     const demo = find('[data-demo]');
     demo.textContent = other ? 'Try the grocery demo' : 'Try the demo as ' + example.as;
     demo.href = '/business/sebanori/?start&business=' + id + '#example';
+    find('[data-note]').textContent = 'Made-up ' + (example.place || 'shop') + ', made-up people. Nothing you type is saved.';
     find('[data-note]').hidden = other;
     find('[data-note-other]').hidden = !other;
     find('[data-said]').textContent = 'Showing ' + example.as + ' example: ' + example.shop + '.';

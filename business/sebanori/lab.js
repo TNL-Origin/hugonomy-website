@@ -24,6 +24,11 @@ const examples={
    name:'Maple Lane Dental', label:'Dental office',
    brief:'I train people on the front desk at a small dental office. We practice with blank welcome packets and the office map so a new teammate can greet a visitor, give directions and find the office lead.',
    skills:['Find the reception desk on the office map','Assemble a blank welcome packet','Practice welcoming an invented visitor','Route a front-desk question to the office lead']
+ },
+ lab:{
+   name:'The Third Floor Lab', label:'Research lab',
+   brief:'We’re a small research lab, and somebody new starts every few months: a summer intern, a master’s student, a visiting tech. I show each one where the study’s image list is, how we pick images and when to ask before leaving one out.',
+   skills:['Find the study’s image list','Pick sample images with the lab lead','Check each image label against the list','Ask the lab lead before leaving an image out']
  }
 };
 const initial=()=>({stage:0,example:'grocery',brief:examples.grocery.brief,skills:[],published:[],approved:false,pending:null,resource:false,accent:false,cards:false,selected:[],shared:[],sharing:false,detail:false,resourceOpen:false,notice:'',marks:new Map(),nextId:1});
