@@ -18,7 +18,7 @@ with sync_playwright() as p:
   c.route('**/*',intercept)
   return c,c.new_page(),requests
  for width in [320,390,1440]:
-  for example in ['grocery','bakery','deli','cafe','dental']:
+  for example in ['grocery','bakery','deli','cafe','dental','lab']:
    c,pg,req=context('rejected',width);errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
    pg.goto(BASE+'/business/sebanori/',wait_until='networkidle');pg.click('[data-example='+example+']');pg.click('#next-stage');pg.click('#next-stage')
    pg.click('[data-step="4"]');original=pg.locator('.lab-preview-skills').inner_text()
